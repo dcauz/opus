@@ -52,27 +52,25 @@ dumpToken( __FILE__, __LINE__, lval );
 
 	if( lval.id() == ID::COLON )
 	{
-		while(true)
+		lex( lval );
+		if(!parseType( lval, &base, ETC::LBRACE ) )
 		{
-			if(!parseType( lval, &base, ETC::COMMA_RBRACE ) )
-			{
 dumpToken( __FILE__, __LINE__, lval );
-				return false;
-			}
-			else
-			{
+			return false;
+		}
+		else
+		{
 printf( "%s:%d\n", __FILE__, __LINE__ ); fflush(stdout);
 printf( "%s:%d\n", __FILE__, __LINE__ ); fflush(stdout);
-					if( lval.id() == ID::LBRACE )
-						goto parseBody;
-					else if( lval.id() == ID::SCOLON )
-						goto parseDeclaration;
-					else
-						throw std::runtime_error( "Unexpected token found in enum definition");
-printf( "%s:%d\n", __FILE__, __LINE__ ); fflush(stdout);
-			}
+				if( lval.id() == ID::LBRACE )
+					goto parseBody;
+				else if( lval.id() == ID::SCOLON )
+					goto parseDeclaration;
+				else
+					throw std::runtime_error( "Unexpected token found in enum definition");
 printf( "%s:%d\n", __FILE__, __LINE__ ); fflush(stdout);
 		}
+printf( "%s:%d\n", __FILE__, __LINE__ ); fflush(stdout);
 printf( "%s:%d\n", __FILE__, __LINE__ ); fflush(stdout);
 	}
 

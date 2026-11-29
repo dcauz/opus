@@ -46,46 +46,90 @@ PENTER
 	int column;
 	std::vector<TemplateParam *> * tempParams;
 
-	while(true)
+	lex(token);
+	if( token.isId() )
 	{
-	  lex( token );
 dumpToken( __FILE__, __LINE__, token );
+		name = token.idLexium();
+		line = token.line();
+		column = token.column();
+		*clazz = new Class( line, column, name, nullptr, nullptr, nullptr );
+		currSymTbl->addType( *clazz );
+
+		lex(token);
 		if( token.id() == ID::LT )
 		{
 dumpToken( __FILE__, __LINE__, token );
 			if(!parseTypeParams( &tempParams ))
 			{
+dumpToken( __FILE__, __LINE__, token );
 				TODO
 			}
+			lex(token);
 		}
-		else if( token.is_extend() )
+	}
+	else
+	{
+dumpToken( __FILE__, __LINE__, token );
+TODO
+	}
+
+	while(true)
+	{
+		if( token.is_extend() )
 		{
 dumpToken( __FILE__, __LINE__, token );
-			Type	* bases;
-			lex(token);
-			if(!parseType( token, &bases, ETC::SCOLON_RBRACE_IMPLEMENT ) )
+			while( true )
 			{
-				TODO
-			}
+				Type	* bases;
+				lex(token);
+dumpToken( __FILE__, __LINE__, token );
+				if(!parseType( token, &bases, ETC::SCOLON_LBRACE_IMPLEMENT ) )
+				{
+dumpToken( __FILE__, __LINE__, token );
+					TODO
+				}
+dumpToken( __FILE__, __LINE__, token );
+				if( token.id() != ID::GT )
+				{
+						break;
+				}
+				else
+				{
+						lex(token);
+						if( token.id() != ID::COMMA )
+						{
+							break;
+						}
+				}
+			}			
 		}
 		else if( token.is_implement() )
 		{
 dumpToken( __FILE__, __LINE__, token );
-			Type	* interfaces;
-			lex(token);
-			if(!parseType( token, &interfaces, ETC::SCOLON_RBRACE_EXTEND ) )
+			while(true)
 			{
-				TODO
-			}
-		}
-		else if( token.isId() )
-		{
+				Type	* interfaces;
+				lex(token);
+				if(!parseType( token, &interfaces, ETC::SCOLON_LBRACE_EXTEND ) )
+				{
 dumpToken( __FILE__, __LINE__, token );
-			name = token.idLexium();
-			line = token.line();
-			column = token.column();
-			*clazz = new Class( line, column, name, nullptr, nullptr, nullptr );
-			currSymTbl->addType( *clazz );
+					TODO
+				}
+dumpToken( __FILE__, __LINE__, token );
+				if( token.id() != ID::GT )
+				{
+						break;
+				}
+				else
+				{
+						lex(token);
+						if( token.id() != ID::COMMA )
+						{
+							break;
+						}
+				}
+			}
 		}
 		else if( token.id() == ID::LBRACE )
 		{

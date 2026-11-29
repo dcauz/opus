@@ -149,6 +149,8 @@ dumpToken( __FILE__, __LINE__, token );
 					TODO
 				}
 			}
+			else if( token.id() == ID::ASSIGN )
+				state = assSeen;
 			else
 			{
 				dumpToken( __FILE__, __LINE__, token );

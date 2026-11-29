@@ -93,7 +93,7 @@ dumpToken( __FILE__, __LINE__, tok );
 		COLON			= 2,		// e1 ? e2 : e3
 		RPAREN		= 4,		// ( e1 )
 		SCOLON		= 8,		// e ;
-		RBRACE		= 16,		// }
+		LBRACE		= 16,		// {
 		RBRACKET	= 32,		// ]
 		BOR				= 64,		// | e |
 		GT				= 128,	// >
@@ -101,19 +101,20 @@ dumpToken( __FILE__, __LINE__, tok );
 		ID				= 512,	// identifier
 		IMPLEMENT = 1024,
 		EXTEND		= 2048,
+		RBRACE		= 4096,	// }
 
 		COMMA_RPAREN   					= COMMA | RPAREN,
 		COMMA_RBRACE   					= COMMA | RBRACE,
 		COMMA_SCOLON   					= COMMA | SCOLON,
 		COMMA_RBRACKET					= COMMA | RBRACKET,
 		COMMA_GT     		  			= COMMA | GT,
-		COMMA_COLON_RBRACE			= COMMA | COLON | RBRACE,
+		COMMA_COLON_LBRACE			= COMMA | COLON | LBRACE,
 		COMMA_GT_SRGHT					= COMMA | GT | SRGHT,
 
 		SCOLON_RPAREN						= SCOLON | RPAREN,
 
-		SCOLON_RBRACE_IMPLEMENT	= SCOLON | RBRACE | IMPLEMENT,
-		SCOLON_RBRACE_EXTEND		= SCOLON | RBRACE | EXTEND,
+		SCOLON_LBRACE_IMPLEMENT	= SCOLON | LBRACE | IMPLEMENT,
+		SCOLON_LBRACE_EXTEND		= SCOLON | LBRACE | EXTEND,
 	};
 
 	// Select expression terminating reserved words

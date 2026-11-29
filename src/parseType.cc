@@ -137,13 +137,6 @@ PENTER
 		bool	isSPtr = false;
 		bool	isWPtr = false;
 
-		lex( token );
-		while( token.isModifier() )
-		{
-			declarators += static_cast<unsigned>(token.id());
-			lex( token );
-		}
-
 		std::vector<up<Expr>>	dims;
 
 dumpToken( __FILE__, __LINE__, token );
@@ -155,20 +148,38 @@ dumpToken( __FILE__, __LINE__, token );
 TODO
 				break;
 			}
+			else if ( token.isModifier() )
+			{
+				declarators += static_cast<unsigned>(token.id());
+			}
 			else
 			{
       	Expr * expr;
 	      if( !parseExpr( &expr, et, STR::NONE, token, 0, 0 ))
- 	     {
- 	       dumpToken( __FILE__, __LINE__, token );
- 	       TODO
- 	     }
- 	     // todo: add expr
-				break;
-		}
-		case ID::LT:
-			TODO
+ 	     	{
+ 	      	dumpToken( __FILE__, __LINE__, token );
+ 	       	TODO
+ 	     	}
+			}
+ 	    // todo: add expr
 			break;
+		case ID::LT:
+		{
+			while(true)
+			{
+				Type * arg;
+				lex(token);
+        if( !parseType( token, &arg, ETC::COMMA_GT ))
+        {
+dumpToken( __FILE__, __LINE__, token );
+          TODO
+        }
+				
+				if( token.id() == ID::GT )
+					break;
+			}
+			break;
+		}
 		case ID::QUEST:
 			TODO
 			break;
@@ -223,7 +234,7 @@ TODO
     }
     else if( token.id() == ID::LBRACE )
     {
-      if( (int) et | (int)ETC::RBRACE )
+      if( (int) et | (int)ETC::LBRACE )
         return true;
       else
         TODO
@@ -252,6 +263,7 @@ TODO
         lex(token);
         if( !parseType( token, &innerArgs, ETC::COMMA_GT ))
         {
+dumpToken( __FILE__, __LINE__, token );
           TODO
         }
 
@@ -484,11 +496,38 @@ TODO
 		{
 			lex( token );
 
+			if( token.id() == ID::LT )
+			{
+				while(true)
+				{
+					Type *pType;
+					lex(token);
+					if( !parseType( token, &pType, ETC::COMMA_GT ))
+					{
+						dumpToken( __FILE__, __LINE__, token );
+						TODO // check for type parameters
+					}
+					else if( token.id() == ID::COMMA )
+					{
+						// todo: add param
+					}
+					else
+					{
+						return true;
+					}
+				}
+			}
 			if( token.id() == ID::GT )
 			{
 				// todo: build the template type
 				return true;
 			}
+			else if ( token.id() == ID::LBRACE && ((int)et | (int)ETC::LBRACE ))
+				return true;
+			else if( token.is_implement() && ((int)et | (int)ETC::IMPLEMENT))
+				return true;
+			else if( token.is_extend() && ((int)et | (int)ETC::EXTEND))
+				return true;
 			else
 			{
 				dumpToken( __FILE__, __LINE__, token );
