@@ -70,7 +70,7 @@ PENTER
 		  if(!parseBlock( & block ))
 		  {
 		    dumpToken( __FILE__, __LINE__, lval );
-            TODO
+				TODO
 		  }
 
 		  (*i)->addElse(block);
@@ -78,16 +78,16 @@ PENTER
 		}
 		else if( lval.id() == ID::IF )
 		{
-          dumpToken( __FILE__, __LINE__, lval );
+			dumpToken( __FILE__, __LINE__, lval );
 		  TODO
 		}
 		else
 		{
 		   ExprStatement * expr;
-           if(!parseExprStatement( &expr, lval ))
+       if(!parseExprStatement( &expr, lval ))
 		   {
-             dumpToken( __FILE__, __LINE__, lval );
-		     TODO
+					dumpToken( __FILE__, __LINE__, lval );
+		     	TODO
 		   }
 		}
 

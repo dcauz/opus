@@ -81,8 +81,8 @@ PENTER
 
 	while(true)
 	{
-printf( "%s:%d VF START state %d\n", __FILE__, __LINE__, state );
-dumpToken( __FILE__, __LINE__, token );
+// printf( "%s:%d VF START state %d\n", __FILE__, __LINE__, state );
+// dumpToken( __FILE__, __LINE__, token );
 		switch(state)
 		{
 		case start:
@@ -221,6 +221,7 @@ dumpToken( __FILE__, __LINE__, token );
 				Block * body;
 				if(!parseBlock( & body ))
 				{
+					dumpToken( __FILE__, __LINE__, token );
 					TODO
 				}
 				else

@@ -91,6 +91,7 @@ static Type * getType( Token & token )
 	switch(token.id())
 	{
 	default:
+ 		dumpToken( __FILE__, __LINE__, token );
 		TODO
 	case ID::AUTO:	type = new AutoType();		break;
 	case ID::BOOL:	type = new BoolType();		break;
@@ -265,13 +266,16 @@ static Type * getType( Token & token )
 	case ID::SET:
 	case ID::STACK:
 	case ID::Z:
+ 		dumpToken( __FILE__, __LINE__, token );
 		TODO
 		break;
 
 	case ID::Q:
+		dumpToken( __FILE__, __LINE__, token );
 		TODO
 		break;
 	case ID::TYPE_NAME:
+ 		dumpToken( __FILE__, __LINE__, token );
 		TODO
 		break;
 	}
@@ -318,11 +322,10 @@ PENTER
 			lex(token);
       if( !parseType( token, &arg, ETC::COMMA_GT ))
       {
-dumpToken( __FILE__, __LINE__, token );
+				dumpToken( __FILE__, __LINE__, token );
         TODO
       }
 				
-dumpToken( __FILE__, __LINE__, token );
 			if( token.id() == ID::GT )
 			{
 				lex(token);
@@ -336,7 +339,6 @@ dumpToken( __FILE__, __LINE__, token );
 	{
 		while(true)
 		{
-dumpToken( __FILE__, __LINE__, token );
 			// dims
 			// 	: dims '[' ']'
 			// 	| dims '[ dimList ']'
@@ -432,7 +434,10 @@ dumpToken( __FILE__, __LINE__, token );
       return true;
     }
     else
+		{
+   		dumpToken( __FILE__, __LINE__, token );
       TODO
+		}
 		break;
 	case ID::GT:
     if( (int)et | (int)ETC::GT )
@@ -440,21 +445,30 @@ dumpToken( __FILE__, __LINE__, token );
        return true;
 		}
     else
+		{
+   		dumpToken( __FILE__, __LINE__, token );
       TODO
+		}
 		break;
  	case ID::SCOLON:
   {
     if( (int) et | (int)ETC::SCOLON )
       return true;
     else
+		{
+   		dumpToken( __FILE__, __LINE__, token );
       TODO
+		}
   }
   case ID::LBRACE:
   {
     if( (int) et | (int)ETC::LBRACE )
       return true;
     else
+		{
+   		dumpToken( __FILE__, __LINE__, token );
       TODO
+		}
   }
   case ID::LPAREN:
 		if( ((int) et | (int)ETC::RPAREN ) )
@@ -469,7 +483,10 @@ dumpToken( __FILE__, __LINE__, token );
       return true;
     }
     else
+		{
+   		dumpToken( __FILE__, __LINE__, token );
       TODO
+		}
   }
   }
 

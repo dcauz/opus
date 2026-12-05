@@ -27,8 +27,8 @@ PENTER
 				Type * type;
    			if(!parseType( token, &type, ETC::COMMA_RPAREN ))
     		{
-dumpToken( __FILE__, __LINE__, token );
-TODO
+					dumpToken( __FILE__, __LINE__, token );
+					TODO
     		}
 		  	state = typeSeen;
 			}
@@ -74,7 +74,10 @@ TODO
 	    Expr * expr;
 
 			if(!parseExpr( &expr, et, STR::NONE, token, 0, 0 ))
+			{
+		 			dumpToken( __FILE__, __LINE__, token );
           TODO
+			}
 			else
 			{
 		  	Type * type;

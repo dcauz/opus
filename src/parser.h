@@ -77,7 +77,6 @@ public:
 
 	void pushLookahead( Token & tok )	
 	{ 
-dumpToken( __FILE__, __LINE__, tok );
 		lookahead.push(tok); 
 	}
 

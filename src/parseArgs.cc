@@ -70,8 +70,8 @@ PENTER
 
 		if(!parseType( lval, &type, ETC::COMMA_RPAREN ))
 		{
-dumpToken( __FILE__, __LINE__, lval );
-TODO
+			dumpToken( __FILE__, __LINE__, lval );
+			TODO
 		}
 
 		if( lval.id() == ID::COMMA )

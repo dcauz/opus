@@ -696,7 +696,7 @@ bool Parser::reduce( int initOpStack, int initExprStack, ID next )
 			}
 			else
 			{
-			dumpToken( __FILE__, __LINE__, op );
+				dumpToken( __FILE__, __LINE__, op );
 				TODO    
 			}
 		}
@@ -767,8 +767,8 @@ PENTER
 
 	while(true)
 	{
-printf( "\n%s:%d START state %s opS size %d exS size %d et %d str %d\n", __FILE__, __LINE__, st2str(state), (int)opStack.size(), (int)exprStack.size(), (int)et, (int)str );
-dumpToken( __FILE__, __LINE__, token );
+// printf( "\n%s:%d START state %s opS size %d exS size %d et %d str %d\n", __FILE__, __LINE__, st2str(state), (int)opStack.size(), (int)exprStack.size(), (int)et, (int)str );
+// dumpToken( __FILE__, __LINE__, token );
 		switch( state )
 		{
 		default:
@@ -925,7 +925,6 @@ dumpToken( __FILE__, __LINE__, token );
 			{
 				// .. , ... ]
 				Expr * ex;
-dumpToken( __FILE__, __LINE__, token );
 				if(!parseExpr( &ex, ETC::COMMA_RBRACKET, str, token, opStack.size(), exprStack.size() ))
 				{
 					dumpToken( __FILE__, __LINE__, token );
@@ -933,13 +932,11 @@ dumpToken( __FILE__, __LINE__, token );
 				}
 				seq.push_back(ex);
 
-dumpToken( __FILE__, __LINE__, token );
 				if( token.id() == ID::RBRACKET )
 				{
 					if( (int)et & (int) ETC::RBRACKET )
 					{
 						assert( (int)opStack.size() == initOpStack && (int)exprStack.size() == initExprStack );
-dumpToken( __FILE__, __LINE__, token );
 						return true;
 					}
 					break;
@@ -950,7 +947,6 @@ dumpToken( __FILE__, __LINE__, token );
 					TODO
 				}
 				lex(token);
-dumpToken( __FILE__, __LINE__, token );
 			}
 
 			Expr * vec = createLiteral(token, seq, ID::SEQ_LIT );

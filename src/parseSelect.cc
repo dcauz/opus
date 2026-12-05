@@ -129,16 +129,19 @@ PENTER
 			lex( token );
 			if( token.id() == ID::EQ )
 			{
+				dumpToken( __FILE__, __LINE__, token );
 				TODO
 			}
 			else
 			{
+				dumpToken( __FILE__, __LINE__, token );
 				TODO
 			}
 
 			lex( token );
 			if( token.isId() && isSelectReservedWord( token ) )
 			{
+				dumpToken( __FILE__, __LINE__, token );
 				TODO
 			}
 		}
@@ -203,11 +206,13 @@ PENTER
 			{
 				if( strncmp( lex, "on", 2 ) == 0 )
 				{
+					dumpToken( __FILE__, __LINE__, token );
 					TODO // handle on
 					return true;
 				}
 				else
 				{
+					dumpToken( __FILE__, __LINE__, token );
 					TODO // handle alias
 					return true;
 				}
@@ -218,8 +223,8 @@ PENTER
 							( strncmp( lex, "full", 4 ) == 0 ) ||
 							( strncmp( lex, "join", 4 ) == 0 ))
 			{
-dumpToken( __FILE__, __LINE__, token );
-TODO // handle join clause
+				dumpToken( __FILE__, __LINE__, token );
+				TODO // handle join clause
 				return true;
 			}
 			return true;
@@ -228,18 +233,18 @@ TODO // handle join clause
 			return true;
 		else
 		{
-dumpToken( __FILE__, __LINE__, token );
+			dumpToken( __FILE__, __LINE__, token );
 			TODO
 		}
 	}
 	else if( token.id() == ID::LPAREN )
 	{
-dumpToken( __FILE__, __LINE__, token );
+		dumpToken( __FILE__, __LINE__, token );
 		TODO
 	}
 	else
 	{
-dumpToken( __FILE__, __LINE__, token );
+		dumpToken( __FILE__, __LINE__, token );
 		TODO
 	}
 
@@ -273,7 +278,7 @@ PENTER
 		Expr * expr;
 		if(!parseExpr( &expr, etc, str, token, 0, 0 ))
 		{
-dumpToken( __FILE__, __LINE__, token );
+			dumpToken( __FILE__, __LINE__, token );
 			TODO
 		}
 		else
@@ -345,7 +350,7 @@ PENTER
 		Expr * expr;
 		if(!parseExpr( &expr, etc, STR::HAVING_ORDER_OFFSET_FETCH, token, 0, 0))
 		{
-dumpToken( __FILE__, __LINE__, token );
+			dumpToken( __FILE__, __LINE__, token );
 			TODO
 		}
 		else
@@ -383,6 +388,7 @@ PENTER
 
 	if(!parseColumnList( token, *select ) )
 	{
+		dumpToken( __FILE__, __LINE__, token );
 		TODO
 		return false;
 	}
@@ -391,12 +397,14 @@ PENTER
 	{
 		if(!parseTableId( token, et, *select, false ))
 		{
+			dumpToken( __FILE__, __LINE__, token );
 			TODO
 			return false;
 		}
 	}
 	else
 	{
+		dumpToken( __FILE__, __LINE__, token );
 		TODO
 		return false;
 	}
@@ -407,10 +415,12 @@ PENTER
 	{
 		if( !parseTableId( token, et, *select, true ))
 		{
+			dumpToken( __FILE__, __LINE__, token );
 			TODO
 		}
 		else
 		{
+			dumpToken( __FILE__, __LINE__, token );
 			TODO
 			return false;
 		}
@@ -422,6 +432,7 @@ PENTER
 		Expr * expr;
 		if(!parseExpr( &expr, et, STR::GROUP_HAVING_ORDER_OFFSET_FETCH, token, 0, 0))
 		{
+			dumpToken( __FILE__, __LINE__, token );
 			TODO
 			return false;
 		}
@@ -432,12 +443,14 @@ PENTER
 		lex(token );
 		if( !token.is_by())
 		{
+			dumpToken( __FILE__, __LINE__, token );
 			TODO
 			return false;
 		}
 
 		if(!parseGroupByColumns(token, et, *select ))
 		{
+			dumpToken( __FILE__, __LINE__, token );
 			TODO // get group by columns
 			return false;
 		}
@@ -449,6 +462,7 @@ PENTER
 		lex(token );
 		if(!parseExpr( &expr, et, STR::ORDER_OFFSET_FETCH, token, 0, 0))
 		{
+			dumpToken( __FILE__, __LINE__, token );
 			TODO
 			return false;
 		}
@@ -458,6 +472,7 @@ PENTER
 	{
 		if( ! parseSortByColumns( token, et, *select ))
 		{
+			dumpToken( __FILE__, __LINE__, token );
 			TODO // get sort by columns
 		}
 	}
@@ -470,6 +485,7 @@ PENTER
 		Expr * expr;
 		if(!parseExpr( &expr, et, STR::ROWS, token, 0, 0))
 		{
+			dumpToken( __FILE__, __LINE__, token );
 			TODO
 			return false;
 		}
@@ -485,6 +501,7 @@ PENTER
 		lex( token );
 		if( !token.is_first() )
 		{
+			dumpToken( __FILE__, __LINE__, token );
 			TODO
 		}
 	
@@ -492,6 +509,7 @@ PENTER
 		Expr * expr;
 		if(!parseExpr( &expr, et, STR::ROWS, token, 0, 0))
 		{
+			dumpToken( __FILE__, __LINE__, token );
 			TODO
 			return false;
 		}
@@ -499,6 +517,7 @@ PENTER
 		lex( token );
 		if( !token.is_only())
 		{
+			dumpToken( __FILE__, __LINE__, token );
 			TODO
 		}
 		// todo

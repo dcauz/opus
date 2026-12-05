@@ -38,14 +38,12 @@ PENTER
 
 	int s = lval.line();
 
-dumpToken( __FILE__, __LINE__, lval );
 	if( !lval.isId() )
 		throw std::runtime_error( "Expected name after enum keyword" );
 
 	std::string name = lval.idLexium();
 
 	lex( lval );
-dumpToken( __FILE__, __LINE__, lval );
 
 	Type * base = nullptr;
 	std::vector<Statement *> * sts = nullptr;
@@ -55,27 +53,19 @@ dumpToken( __FILE__, __LINE__, lval );
 		lex( lval );
 		if(!parseType( lval, &base, ETC::LBRACE ) )
 		{
-dumpToken( __FILE__, __LINE__, lval );
 			return false;
 		}
 		else
 		{
-printf( "%s:%d\n", __FILE__, __LINE__ ); fflush(stdout);
-printf( "%s:%d\n", __FILE__, __LINE__ ); fflush(stdout);
 				if( lval.id() == ID::LBRACE )
 					goto parseBody;
 				else if( lval.id() == ID::SCOLON )
 					goto parseDeclaration;
 				else
 					throw std::runtime_error( "Unexpected token found in enum definition");
-printf( "%s:%d\n", __FILE__, __LINE__ ); fflush(stdout);
 		}
-printf( "%s:%d\n", __FILE__, __LINE__ ); fflush(stdout);
-printf( "%s:%d\n", __FILE__, __LINE__ ); fflush(stdout);
 	}
 
-printf( "%s:%d\n", __FILE__, __LINE__ ); fflush(stdout);
-dumpToken( __FILE__, __LINE__, lval );
 	if( lval.id() == ID::LBRACE )
 	{
 parseBody:
@@ -92,7 +82,7 @@ parseBody:
 		while( true )
 		{
 			lex( lval );
-dumpToken( __FILE__, __LINE__, lval );
+
 			// name
 			if( !lval.isId() )
 				throw std::runtime_error( "Expected name after enum keyword" );
@@ -100,11 +90,11 @@ dumpToken( __FILE__, __LINE__, lval );
 
 			Expr	* expr = nullptr;
 			lex( lval );
-dumpToken( __FILE__, __LINE__, lval );
+
 			if( lval.id() == ID::ASSIGN )
 			{
 			    lex( lval );
-dumpToken( __FILE__, __LINE__, lval );
+
 				if( !parseExpr( &expr, ETC::COMMA_RBRACE, STR::NONE, lval, 0, 0 ) )
 					return false;	
 

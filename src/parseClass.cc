@@ -49,7 +49,6 @@ PENTER
 	lex(token);
 	if( token.isId() )
 	{
-dumpToken( __FILE__, __LINE__, token );
 		name = token.idLexium();
 		line = token.line();
 		column = token.column();
@@ -59,10 +58,9 @@ dumpToken( __FILE__, __LINE__, token );
 		lex(token);
 		if( token.id() == ID::LT )
 		{
-dumpToken( __FILE__, __LINE__, token );
 			if(!parseTypeParams( &tempParams ))
 			{
-dumpToken( __FILE__, __LINE__, token );
+				dumpToken( __FILE__, __LINE__, token );
 				TODO
 			}
 			lex(token);
@@ -70,26 +68,24 @@ dumpToken( __FILE__, __LINE__, token );
 	}
 	else
 	{
-dumpToken( __FILE__, __LINE__, token );
-TODO
+		dumpToken( __FILE__, __LINE__, token );
+		TODO
 	}
 
 	while(true)
 	{
 		if( token.is_extend() )
 		{
-dumpToken( __FILE__, __LINE__, token );
 			while( true )
 			{
 				Type	* bases;
 				lex(token);
-dumpToken( __FILE__, __LINE__, token );
 				if(!parseType( token, &bases, ETC::SCOLON_LBRACE_IMPLEMENT ) )
 				{
-dumpToken( __FILE__, __LINE__, token );
+					dumpToken( __FILE__, __LINE__, token );
 					TODO
 				}
-dumpToken( __FILE__, __LINE__, token );
+
 				if( token.id() != ID::GT )
 				{
 						break;
@@ -106,17 +102,15 @@ dumpToken( __FILE__, __LINE__, token );
 		}
 		else if( token.is_implement() )
 		{
-dumpToken( __FILE__, __LINE__, token );
 			while(true)
 			{
 				Type	* interfaces;
 				lex(token);
 				if(!parseType( token, &interfaces, ETC::SCOLON_LBRACE_EXTEND ) )
 				{
-dumpToken( __FILE__, __LINE__, token );
+					dumpToken( __FILE__, __LINE__, token );
 					TODO
 				}
-dumpToken( __FILE__, __LINE__, token );
 				if( token.id() != ID::GT )
 				{
 						break;
@@ -133,7 +127,6 @@ dumpToken( __FILE__, __LINE__, token );
 		}
 		else if( token.id() == ID::LBRACE )
 		{
-dumpToken( __FILE__, __LINE__, token );
 			Block * block;			
 			if( parseBlock( &block ) )
 			{
@@ -141,14 +134,14 @@ dumpToken( __FILE__, __LINE__, token );
 			}
 			else
 			{
-dumpToken( __FILE__, __LINE__, token );
-TODO
+				dumpToken( __FILE__, __LINE__, token );
+				TODO
 			}
 		}
 		else
 		{
-dumpToken( __FILE__, __LINE__, token );
-TODO
+			dumpToken( __FILE__, __LINE__, token );
+			TODO
 		}
 	}
 

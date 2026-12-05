@@ -15,25 +15,25 @@ PENTER
     lex( token );
     if( parseVarDefOrExpr( token, ETC::RPAREN, &vDef, &expr ))
     {
-	  Statement * stmt;
-	  if(parseStatement( &stmt ))
+		  Statement * stmt;
+		  if(parseStatement( &stmt ))
       {
         if(expr )
           *wStat = new While( token.line(), token.column(), expr, stmt );
-		else
+				else
           *wStat = new While( token.line(), token.column(), vDef, stmt );
       }
       else
-	  {
-	    dumpToken( __FILE__, __LINE__, token );
+	  	{
+		    dumpToken( __FILE__, __LINE__, token );
         TODO
-	  }
+	  	}
     }
     else
-	{
+		{
       dumpToken( __FILE__, __LINE__, token );
       TODO
-	}
+		}
   }
   else
   {
