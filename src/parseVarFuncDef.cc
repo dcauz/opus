@@ -42,26 +42,14 @@ PENTER
 	{
 		start					 	= 0,
 
-		modSeen				 	= 1,
 		typeSeen				= 2,
-		ptrSeen				 	= 3,
-		arrayOpenSeen	 	= 4,
-		arrayCloseSeen	= 5,
-		arrayPtrSeen		= 6,
-		refSeen				 	= 7,
 		idSeen					= 8,
 		assSeen				 	= 9,
 		exprSeen				= 10,
 
 		lParenSeen			= 11,
 
-		pModSeen				= 12,
 		pTypeSeen			 	= 13,
-		pPtrSeen				= 14,
-		pArrayOpenSeen	= 15,
-		pArrayCloseSeen	= 16,
-		pArrayPtrSeen		= 17,
-		pRefSeen				= 18,
 		pIdSeen				 	= 19,
 		pAssSeen				= 20,
 		pExprSeen			 	= 21,
@@ -99,27 +87,22 @@ dumpToken( __FILE__, __LINE__, token );
 		{
 		case start:
 			// id may name a type ...
-			if( token.isType() || token.isId())
+			if( token.isTypeDecl())
 			{
-				type = std::move(token);
+				Type	* tArgs;
+				if(!parseType( token, &tArgs, ETC::ID ))
+				{
+					dumpToken( __FILE__, __LINE__, token );
+					TODO
+				}
 				state = typeSeen;
-			}
-			else if( token.isModifier())
-			{
-				state = modSeen;
-				modifiers |= static_cast<unsigned int>(token.id());
+				pushLookahead( token );
 			}
 			else
 			{
 				dumpToken( __FILE__, __LINE__, token );
 				TODO
 			}
-			break;
-
-		case modSeen:
-			// modifer or type
-			dumpToken( __FILE__, __LINE__, token );
-			TODO
 			break;
 
 		case typeSeen:
@@ -128,105 +111,6 @@ dumpToken( __FILE__, __LINE__, token );
 				name = std::move(token);
 				state = idSeen;
 			}
-			else if( token.id() == ID::LBRACKET )
-				state = arrayOpenSeen;
-			else if( token.id() == ID::QUEST )
-			{
-				hasRef = true;
-				state = refSeen;
-			}
-			else if( token.isPointer() )
-			{
-				ptr = token.id();
-				state = ptrSeen;
-			}
-			else if( token.id() == ID::LT )
-			{
-				Type	* tArgs;
-				if(!parseType( token, &tArgs, ETC::ID ))
-				{
-					dumpToken( __FILE__, __LINE__, token );
-					TODO
-				}
-			}
-			else if( token.id() == ID::ASSIGN )
-				state = assSeen;
-			else
-			{
-				dumpToken( __FILE__, __LINE__, token );
-				TODO
-			}
-			break;
-
-		case ptrSeen:
-			if( token.isId())
-			{
-				name = std::move(token);
-				state = idSeen;
-			}
-			else
-			{
-				dumpToken( __FILE__, __LINE__, token );
-				TODO
-				}
-			break;
-
-		case arrayOpenSeen:
-			if( token.id() == ID::RBRACKET )
-				state = arrayCloseSeen;
-			else
-			{
-				// get dims
-				if(!parseExpr( &dim, ETC::COMMA_RBRACKET, STR::NONE, token, 0, 0 ))
-				{
-					dumpToken( __FILE__, __LINE__, token );
-					TODO
-				}
-				if( token.id() == ID::RBRACKET )
-					state = arrayCloseSeen;
-			}
-			break;
-
-		case arrayCloseSeen:
-			if( token.isId() )
-				state = idSeen;
-			else if( token.id() == ID::QUEST )
-			{
-				hasRef = true;
-				state = refSeen;
-			}
-			else if( token.isPointer() )
-			{
-				state = arrayPtrSeen;
-				aPtr = token.id();
-			}
-			else if( token.id() == ID::LBRACKET )
-				state = arrayOpenSeen;
-			else
-			{
-				dumpToken( __FILE__, __LINE__, token );
-				TODO
-			}
-			break;
-
-		case arrayPtrSeen:
-			if( token.isId() )
-				state = idSeen;
-			else if( token.id() == ID::QUEST )
-			{
-				hasRef = true;
-				state = refSeen;
-			}
-			else
-			{
-				dumpToken( __FILE__, __LINE__, token );
-				TODO
-			}
-			break;
-
-		case refSeen:
-			if( token.isId() )
-				state = idSeen;
 			else
 			{
 				dumpToken( __FILE__, __LINE__, token );
@@ -265,38 +149,21 @@ dumpToken( __FILE__, __LINE__, token );
 			break;
 
 		case lParenSeen:
-			if( token.isType() )
+			if( token.isTypeDecl() )
 			{
-				pType = std::move(token);
+				Type	* pArgs;
+				if(!parseType( token, &pArgs, ETC::COMMA_ID_ASSIGN ))
+				{
+					dumpToken( __FILE__, __LINE__, token );
+					TODO
+				}
+				pushLookahead( token );
 				state = pTypeSeen;
-			}
-			else if( token.isModifier())
-			{
-				state = pModSeen;
-				pModifiers |= static_cast<unsigned>(token.id());
 			}
 			else
 			{
 				// Declaration only
 				return true;
-			}
-			break;
-
-		case pModSeen:
-			if( token.isType() )
-			{
-				pType = std::move(token);
-				state = pTypeSeen;
-			}
-			else if( token.isModifier())
-			{
-				state = pModSeen;
-				pModifiers |= static_cast<unsigned>(token.id());
-			}
-			else
-			{
-				dumpToken( __FILE__, __LINE__, token );
-				TODO
 			}
 			break;
 
@@ -307,71 +174,11 @@ dumpToken( __FILE__, __LINE__, token );
 				pName = std::move(token);
 				state = pIdSeen;
 			}
-			else if( token.id() == ID::LBRACKET )
-				state = pArrayOpenSeen;
-			else if( token.id() == ID::BAND )
-				state = pRefSeen;
-			else if( token.isPointer() )
-			{
-				state = pPtrSeen;
-				pPtr = token.id();
-			}
 			else
 			{
 				dumpToken( __FILE__, __LINE__, token );
 				TODO
 			}
-			break;
-
-		case pPtrSeen:
-			// lbracket ref id , ) ...
-			dumpToken( __FILE__, __LINE__, token );
-			TODO
-			break;
-
-		case pArrayOpenSeen:
-			if( token.id() == ID::RBRACKET )
-			{
-				state = pArrayCloseSeen;
-			}
-			else 
-			{
-				// get dims
-				dumpToken( __FILE__, __LINE__, token );
-				TODO
-			}
-			break;
-
-		case pArrayCloseSeen:
-			if( token.isId() )
-				state = pIdSeen;
-			else if( token.id() == ID::BAND )
-			{
-				pHasRef = true;
-				state = pRefSeen;
-			}
-			else if( token.isPointer() )
-			{
-				state = pArrayPtrSeen;
-				paPtr = token.id();
-			}
-			else
-			{
-				dumpToken( __FILE__, __LINE__, token );
-				TODO
-			}
-			break;
-
-		case pArrayPtrSeen:
-			// ref id , ) ...
-						dumpToken( __FILE__, __LINE__, token );
-			TODO
-			break;
-
-		case pRefSeen:
-			// id , ) ...
-			dumpToken( __FILE__, __LINE__, token );
-			TODO
 			break;
 
 		case pIdSeen:

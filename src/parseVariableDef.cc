@@ -22,77 +22,70 @@ PENTER
 	  {
 	  case start:
 	  {
-	    if(token.isType())
-		{
-		  state = typeSeen;
-		}
-		else if( token.id() == ID::FINAL )
-		{
-		  finalSeen = true;
-		}
-		else
-		{
-		  dumpToken( __FILE__, __LINE__, token );
-		  TODO
-		}
+	    if(token.isTypeDecl())
+			{
+				Type * type;
+   			if(!parseType( token, &type, ETC::COMMA_RPAREN ))
+    		{
+dumpToken( __FILE__, __LINE__, token );
+TODO
+    		}
+		  	state = typeSeen;
+			}
 	    break;
 	  }
 	  case typeSeen:
 	  {
-        if( token.isId())
-		{
-		  name = token.idLexium();
-		  state = nameSeen;
-		}
-		else if( token.id() == ID::BAND )
-		{
-		  refSeen = true;
-		}
-		else
-		{
-		  dumpToken( __FILE__, __LINE__, token );
-		  TODO
-		}
+			if( token.isId())
+			{
+		  	name = token.idLexium();
+		  	state = nameSeen;
+			}
+			else
+			{
+		 		dumpToken( __FILE__, __LINE__, token );
+		  	TODO
+			}
+  		lex( token );
 	    break;
 	  }
-      case nameSeen:
+    case nameSeen:
 	  {
 	    if( token.id() == ID::ASSIGN )
-        {
-		  state = assignSeen;
-		}
-		else if( token.id() == ID::COLON || token.id() == ID::RPAREN )
-		{
-		   Type * type;
-		   *varDef = new VarDef( token.line(), token.column(), type, name.c_str(), 0 );
-		   return true;
-		}
-		else
-		{
-		  dumpToken( __FILE__, __LINE__, token );
-		  TODO
-		}
+      {
+		  	state = assignSeen;
+			}
+			else if( token.id() == ID::COLON || token.id() == ID::RPAREN )
+			{
+		   	Type * type;
+		   	*varDef = new VarDef( token.line(), token.column(), type, name.c_str(), 0 );
+		   	return true;
+			}
+			else
+			{
+		  	dumpToken( __FILE__, __LINE__, token );
+		  	TODO
+			}
+  		lex( token );
 	    break;
 	  }
 	  case assignSeen:
 	  {
 	    Expr * expr;
 
-		if(!parseExpr( &expr, et, STR::NONE, token, 0, 0 ))
+			if(!parseExpr( &expr, et, STR::NONE, token, 0, 0 ))
           TODO
-		else
-		{
-		   Type * type;
-		   *varDef = new VarDef( token.line(), token.column(), type, name.c_str(), 0, expr );
-		   return true;
-		}
-        dumpToken( __FILE__, __LINE__, token );
-        TODO
+			else
+			{
+		  	Type * type;
+		  	*varDef = new VarDef( token.line(), token.column(), type, name.c_str(), 0, expr );
+		   	return true;
+			}
+      dumpToken( __FILE__, __LINE__, token );
+      TODO
 	    break;
 	  }
 	  }
-
-	  lex( token );
 	}
 
 	return false;

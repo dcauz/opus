@@ -17,7 +17,7 @@ PENTER
 		{
 		case start:
 		{
-		  if(token.isType() || token.id() == ID::FINAL )
+		  if(token.isTypeDecl() || token.id() == ID::FINAL )
 			{
 		    VarDef * varDef;
 		    if(!parseVariableDef( token, et, &varDef ))

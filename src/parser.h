@@ -102,6 +102,7 @@ dumpToken( __FILE__, __LINE__, tok );
 		IMPLEMENT = 1024,
 		EXTEND		= 2048,
 		RBRACE		= 4096,	// }
+		ASSIGN		= 8192, // =
 
 		COMMA_RPAREN   					= COMMA | RPAREN,
 		COMMA_RBRACE   					= COMMA | RBRACE,
@@ -110,6 +111,7 @@ dumpToken( __FILE__, __LINE__, tok );
 		COMMA_GT     		  			= COMMA | GT,
 		COMMA_COLON_LBRACE			= COMMA | COLON | LBRACE,
 		COMMA_GT_SRGHT					= COMMA | GT | SRGHT,
+		COMMA_ID_ASSIGN         = COMMA | ID | ASSIGN,
 
 		SCOLON_RPAREN						= SCOLON | RPAREN,
 
@@ -155,7 +157,7 @@ private:
 	void parserError( const char * );
 
 	bool parseArgs( Token &, std::vector<Arg *> ** );
-	bool parseExpr( Expr ** expr, ETC et, STR set, Token &, int, int );
+	bool parseExpr( Expr ** expr, ETC et, STR set, Token &, int = 0, int  = 0);
 	bool parseSelect( Select **, ETC et );
 	bool parseIdMapping( std::map<std::string,std::string> & mapping );
 	bool parseColumnList( Token & token, Select * select );

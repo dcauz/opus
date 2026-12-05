@@ -781,7 +781,6 @@ dumpToken( __FILE__, __LINE__, token );
 			// 1212 or true, etc
 			if( isLiteral( token.id() ))
 			{
-SNAT
 				Expr * lit = createLiteral( token );
 				exprStack.push(lit);
 				state = valueSeen;
@@ -789,14 +788,12 @@ SNAT
 			// id
 			else if( token.isId() )
 			{
-SNAT
 				Expr * name = new Name( token.line(), token.column(),  token.str() );
 				exprStack.push(name);
 				state = valueSeen;
 			}
 			else if( token.id() == ID::SELECT )
 			{
-SNAT
 				Select * select;
 				if(!parseSelect( &select, et ))
 				{
@@ -811,7 +808,6 @@ SNAT
 			}
 			else if( token.id() == ID::FUNCTION_NAME )
 			{
-SNAT
 				Expr * name = new Name( token.line(), token.column(),  token.str() );
 				exprStack.push(name);
 				state = funcNameSeen;
@@ -819,7 +815,6 @@ SNAT
 			// ++ . or -- . , etc
 			else if( isPrefixOp( token.id() ))
 			{
-SNAT
 				mapPrefixOp( token );
 				opStack.push(token);
 				state = prefixSeen;
@@ -827,36 +822,22 @@ SNAT
 			// [ ... ]
 			else if( token.id() == ID::LBRACKET )
 			{
-SNAT
 				// Vector literal
 				state = vecBeginSeen;
 			}
 			// { ... }
 			else if( token.id() == ID::LBRACE )
 			{
-SNAT
 				// Associative collection literal
 				state = assocBeginSeen;
 			}
 			// ( ... )
 			else if (token.id() == ID::LPAREN )
 			{
-SNAT
 				state = lparenSeen;
-			}
-			// | ... |
-			else if( token.id() == ID::BOR )
-			{
-SNAT
-				state = absSeen;
-			}
-			else if( token.id() == ID::NEW )
-			{
-				state = newSeen;
 			}
 			else if( token.id() == ID::RPAREN )
 			{
-SNAT
 				if( notIn(ETC::RPAREN, et) )
 				{
 					dumpToken( __FILE__, __LINE__, token );
@@ -864,6 +845,15 @@ SNAT
 				}
 				*expr = nullptr;
 				return true;
+			}
+			// | ... |
+			else if( token.id() == ID::BOR )
+			{
+				state = absSeen;
+			}
+			else if( token.id() == ID::NEW )
+			{
+				state = newSeen;
 			}
 			else
 			{
@@ -917,33 +907,61 @@ SNAT
 		}
 		case vecBeginSeen:
 		{
-			// .. , ... ]
-			Expr * ex;
-			if(!parseExpr( &ex, ETC::COMMA_RBRACKET, str, token, opStack.size(), exprStack.size() ))
+			if( token.id() == ID::RBRACKET )
 			{
-				dumpToken( __FILE__, __LINE__, token );
-				TODO
+				if( (int)et & (int)ETC::RBRACKET )
+				{
+					assert( (int)opStack.size() == initOpStack && (int)exprStack.size() == initExprStack );
+					return true;
+				}
+				else
+				{
+					dumpToken( __FILE__, __LINE__, token );
+					TODO
+				}
 			}
 
-			if( token.id() == ID::COMMA )
+			while(true)
+			{
+				// .. , ... ]
+				Expr * ex;
+dumpToken( __FILE__, __LINE__, token );
+				if(!parseExpr( &ex, ETC::COMMA_RBRACKET, str, token, opStack.size(), exprStack.size() ))
+				{
+					dumpToken( __FILE__, __LINE__, token );
+					TODO
+				}
 				seq.push_back(ex);
-			// ]
-			else if( token.id() == ID::RBRACKET )
-			{
-				state = valueSeen;
-				Expr * vec = createLiteral(token, seq, ID::SEQ_LIT );
-				exprStack.push(vec);
+
+dumpToken( __FILE__, __LINE__, token );
+				if( token.id() == ID::RBRACKET )
+				{
+					if( (int)et & (int) ETC::RBRACKET )
+					{
+						assert( (int)opStack.size() == initOpStack && (int)exprStack.size() == initExprStack );
+dumpToken( __FILE__, __LINE__, token );
+						return true;
+					}
+					break;
+			  }
+				else if( token.id() != ID::COMMA )
+				{
+					dumpToken( __FILE__, __LINE__, token );
+					TODO
+				}
+				lex(token);
+dumpToken( __FILE__, __LINE__, token );
 			}
-			else
-			{
-				dumpToken( __FILE__, __LINE__, token );
-				TODO
-			}
+
+			Expr * vec = createLiteral(token, seq, ID::SEQ_LIT );
+			seq.clear();
+			exprStack.push(vec);
+			state = valueSeen;
 			break;
 		}
 		case assocBeginSeen:
 		{
-			// .. , ... }
+			// .. , ... 
 			Expr * ex;
 			if( !parseExpr( &ex, ETC::COMMA_RBRACE, str, token, opStack.size(), exprStack.size() ) )
 			{
@@ -955,7 +973,6 @@ SNAT
 			{
 				seq.push_back(ex);
 			}
-			// }
 			else if( token.id() == ID::RBRACE )
 			{
 				seq.push_back(ex);
@@ -1052,14 +1069,12 @@ SNAT
 		{
 			if( token.isId() && isTerminateWord(  token.idLexium(), str ))
 			{
-SNAT
 				bool rc = reduceAndPop( this, expr, initOpStack, initExprStack );
 				assert( (int)opStack.size() == initOpStack && (int)exprStack.size() == initExprStack );
 				return rc;
 			}
 			else if( token.id() == ID::SCOLON)
 			{
-SNAT
 				if( notIn(ETC::SCOLON, et ))
 				{
 					dumpToken( __FILE__, __LINE__, token );
@@ -1072,7 +1087,6 @@ SNAT
 			}
 			else if( token.id() == ID::COMMA)
 			{
-SNAT
 				if( notIn(ETC::COMMA, et) )
 				{
 					dumpToken( __FILE__, __LINE__, token );
@@ -1086,7 +1100,6 @@ SNAT
 			}
 			else if( token.id() == ID::RBRACKET)
 			{
-SNAT
 				if( notIn( ETC::RBRACKET, et ))
 				{
 					dumpToken( __FILE__, __LINE__, token );
@@ -1099,18 +1112,18 @@ SNAT
 			}
 			else if( token.id() == ID::RPAREN)
 			{
-SNAT
 				if( notIn(ETC::RPAREN, et ))
 				{
 					dumpToken( __FILE__, __LINE__, token );
 					TODO
 				}
 
-				return reduceAndPop( this, expr, initOpStack, initExprStack );
+				bool rc = reduceAndPop( this, expr, initOpStack, initExprStack );
+				assert( (int)opStack.size() == initOpStack && (int)exprStack.size() == initExprStack );
+				return rc;
 			}
 			else if( token.id() == ID::RBRACE)
 			{
-SNAT
 				if( notIn(ETC::RBRACE, et ))
 				{
 					dumpToken( __FILE__, __LINE__, token );
@@ -1123,7 +1136,6 @@ SNAT
 			}
 			else if( token.id() == ID::COLON )
 			{
-SNAT
 				if( !notIn(ETC::COLON, et) )
 				{
 					bool rc = reduce( initOpStack, initExprStack, ID::COLON );
@@ -1145,11 +1157,11 @@ SNAT
 					exprStack.pop();
 					*expr = new KeyValue( token.line(), token.column(), key, value );
 				}
+				assert( (int)opStack.size() == initOpStack && (int)exprStack.size() == initExprStack );
 				return true; 
 			}
 			else if( token.id() == ID::LPAREN )
 			{
-SNAT
 				while(true)
 				{
 					Expr * ex;
@@ -1182,13 +1194,11 @@ SNAT
 			}
 			else if( token.id() == ID::LBRACKET)
 			{
-SNAT
 				opStack.push(token);
 				state = arrayIndexSeen;
 			}
 			else if( token.id() == ID::BOR )
 			{
-SNAT
 				if( !notIn(ETC::BOR, et) )
 				{
 					bool rc = reduceAndPop( this, expr, initOpStack, initExprStack );
@@ -1217,7 +1227,6 @@ SNAT
 			}
 			else if( isBinaryOp( token.id() ) )
 			{
-SNAT
 				// This is a special case of an expression in a template arg
 				if( token.id() == ID::GT && !notIn(ETC::GT, et) )
 				{
@@ -1226,6 +1235,7 @@ SNAT
 						dumpToken( __FILE__, __LINE__, token );
 						TODO
 					}
+					assert( (int)opStack.size() == initOpStack && (int)exprStack.size() == initExprStack );
 					return true;
 				}
 
@@ -1248,7 +1258,6 @@ SNAT
 			}
 			else if( isPostOp( token.id() ))
 			{
-SNAT
 				mapPostOp( token );
 				
 				if(!reduce( initOpStack, initExprStack, token.id()))
@@ -1259,7 +1268,6 @@ SNAT
 			}
 			else if( token.id() == ID::QUEST )
 			{
-SNAT
 				if(!reduce( initOpStack, initExprStack, ID::QUEST ))
 				{
 					dumpToken( __FILE__, __LINE__, token );
@@ -1271,7 +1279,6 @@ SNAT
 			}
 			else
 			{
-SNAT
 				dumpToken( __FILE__, __LINE__, token );
 				TODO
 			}
@@ -1435,20 +1442,18 @@ SNAT
 			state = valueSeen;
 			break;
 		}
-
 		case newSeen:
 		{
-			if( token.isId() )
-			{
-				Expr * ctorCall = new CtorCall( token.line(), token.column(), token.idLexium(), false ); 
-				exprStack.push(ctorCall);
-				state = ctorSeen;
-			}
-			else if(token.isType() )
+			if(token.isType() )
 			{
 				Expr * ctorCall = new CtorCall( token.line(), token.column(), token.idLexium(), true ); 
 				exprStack.push(ctorCall);
 				state = ctorSeen;
+			}
+			else
+			{
+				dumpToken( __FILE__, __LINE__, token );
+				TODO
 			}
 			break;
 		}
@@ -1549,6 +1554,5 @@ SNAT
 	}
 
 	assert( (int)opStack.size() == initOpStack && (int)exprStack.size() == initExprStack );
-
 	return false;
 }

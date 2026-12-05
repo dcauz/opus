@@ -75,7 +75,7 @@ dumpToken( __FILE__, __LINE__, token );
 				TODO
 			}
 		}
-		else if( token.isType() )
+		else if( token.isTypeDecl() )
 		{
 			lex( token );
 

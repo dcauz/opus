@@ -68,7 +68,11 @@ PENTER
 			pushLookahead(lval);
 		}
 
-		bool rc = parseType( lval, &type, ETC::COMMA_RPAREN );
+		if(!parseType( lval, &type, ETC::COMMA_RPAREN ))
+		{
+dumpToken( __FILE__, __LINE__, lval );
+TODO
+		}
 
 		if( lval.id() == ID::COMMA )
 		{
@@ -88,7 +92,7 @@ PENTER
 			if( lval.id() == ID::ASSIGN )
 			{
 				Token tt;
-				rc = parseExpr( &expr, ETC::COMMA_RPAREN, STR::NONE, tt, 0, 0 );
+				bool rc = parseExpr( &expr, ETC::COMMA_RPAREN, STR::NONE, tt, 0, 0 );
 
 				if(!rc)
 					return false;
