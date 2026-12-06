@@ -39,6 +39,8 @@ i32 main( i32 argc, final string [] argv )
 	mmapping.add( "a", "b" );
 	mmapping.add( "a", "b" );
 
+	bool isIn = "a" -> mmapping;
+
 	////////////////////////////////
 	list<i32>		listI;
 
