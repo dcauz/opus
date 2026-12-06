@@ -45,4 +45,3 @@ class F3 implement I<i32>, J<10*20> extend U
 {
 	string whatever;
 }
-

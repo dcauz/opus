@@ -16,7 +16,7 @@ PENTER
 	Token    token;
 	unsigned declarators;
 
-	bool rc = parseType( token, &type, ETC::ID );
+	bool rc = parseType( token, &type, ETC::ID, false );
 	if(!rc)
 		return rc;
 

@@ -25,7 +25,7 @@ PENTER
 	    if(token.isTypeDecl())
 			{
 				Type * type;
-   			if(!parseType( token, &type, ETC::COMMA_RPAREN ))
+   			if(!parseType( token, &type, ETC::COMMA_RPAREN, false ))
     		{
 					dumpToken( __FILE__, __LINE__, token );
 					TODO

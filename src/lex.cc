@@ -946,6 +946,21 @@ void Parser::nextToken( Token & tok )
         tok.set( lineNo, columnNo, ID::SUB_ASS );
         return;
       }
+			else if( n == '>' )
+			{
+				char n2 = nextChar( this );
+				if( n2 == '*' )
+				{
+        	tok.set( lineNo, columnNo, ID::MPTR );
+        	return;
+				}
+				else
+				{
+        	charLookahead[0] = n2;
+        	tok.set( lineNo, columnNo, ID::PTR );
+        	return;
+				}
+			}
       else if( n == '-' )
       {
         tok.set( lineNo, columnNo, ID::DEC );
@@ -1008,6 +1023,11 @@ void Parser::nextToken( Token & tok )
           tok.set( lineNo, columnNo, ID::DOT_DOT );
         }
       }
+			else if(n == '*' )
+			{
+        tok.set( lineNo, columnNo, ID::DOT_ASK );
+        return;
+			}
       else
       {
         charLookahead[0] = n;
@@ -1033,23 +1053,24 @@ void Parser::nextToken( Token & tok )
 
     // <
     // <=  LE
+		// <-  IN
     // <<  SHIFTL
     // <<=  SL_ASS
     case '<':
     {
       char n = nextChar( this );
       if( n == '=')
-	  {
+	  	{
         char n2 = nextChar( this );
 
-		if( n2 == '>' )
+				if( n2 == '>' )
           tok.set( lineNo, columnNo, ID::SS );
-		else
-		{
+				else
+				{
           charLookahead[0] = n2;
           tok.set( lineNo, columnNo, ID::LE );
-		}
-	  }
+				}
+	  	}
       else if( n == '<')
       {
         char n2 = nextChar( this );
@@ -1062,6 +1083,10 @@ void Parser::nextToken( Token & tok )
           tok.set( lineNo, columnNo, ID::SLFT );
         }
       }
+			else if( n == '-' )
+			{
+				tok.set( lineNo, columnNo, ID::IN );
+			}
       else
       {
         charLookahead[0] = n;

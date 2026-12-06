@@ -303,7 +303,6 @@ public:
 	ptrType_(pt),
 	init_(iv)
 	{
-printf( "%s:%d %s this %p\n", __FILE__, __LINE__, __func__, this );
 	}
 
 	bool genCode( GenCodeContext & ) const final;
@@ -392,7 +391,6 @@ public:
 			Executable(s,e,bl),
 			FunctionType(dec, n, t, args )
 	{
-printf( "%s:%d %s this %p\n", __FILE__, __LINE__, __func__, this );
 	}
 	~FunctionDef();
 

@@ -88,20 +88,21 @@ public:
 	// Expression terminating characters
 	enum class ETC
 	{
-		COMMA			= 1,		// e1 , e2 , ...
-		COLON			= 2,		// e1 ? e2 : e3
-		RPAREN		= 4,		// ( e1 )
-		SCOLON		= 8,		// e ;
-		LBRACE		= 16,		// {
-		RBRACKET	= 32,		// ]
-		BOR				= 64,		// | e |
-		GT				= 128,	// >
-		SRGHT			= 256,	// >>
-		ID				= 512,	// identifier
+		COMMA     = 1,      // e1 , e2 , ...
+		COLON     = 2,      // e1 ? e2 : e3
+		RPAREN    = 4,      // ( e1 )
+		SCOLON    = 8,      // e ;
+		LBRACE    = 16,     // {
+		RBRACKET  = 32,     // ]
+		BOR       = 64,     // | e |
+		GT        = 128,    // >
+		SRGHT     = 256,    // >>
+		ID        = 512,    // identifier
 		IMPLEMENT = 1024,
-		EXTEND		= 2048,
-		RBRACE		= 4096,	// }
-		ASSIGN		= 8192, // =
+		EXTEND    = 2048,
+		RBRACE    = 4096,   // }
+		ASSIGN    = 8192,   // =
+		LPAREN    = 16384,  // (
 
 		COMMA_RPAREN   					= COMMA | RPAREN,
 		COMMA_RBRACE   					= COMMA | RBRACE,
@@ -114,8 +115,8 @@ public:
 
 		SCOLON_RPAREN						= SCOLON | RPAREN,
 
-		SCOLON_LBRACE_IMPLEMENT	= SCOLON | LBRACE | IMPLEMENT,
-		SCOLON_LBRACE_EXTEND		= SCOLON | LBRACE | EXTEND,
+		COMMA_SCOLON_LBRACE_IMPLEMENT	= COMMA | SCOLON | LBRACE | IMPLEMENT,
+		COMMA_SCOLON_LBRACE_EXTEND    = COMMA | SCOLON | LBRACE | EXTEND,
 	};
 
 	// Select expression terminating reserved words
@@ -165,7 +166,7 @@ private:
 	bool parseSortByColumns( Token & token, ETC, Select * select );
 
 	bool parseStatement( Statement ** );
-	bool parseType( Token &, Type **, ETC et );
+	bool parseType( Token &, Type **, ETC et, bool );
 	bool parseTypeParams( std::vector<TemplateParam *> ** );
 	bool parseVarDefOrExpr( Token & , ETC, VarDef ** variableDef, Expr ** initExpr );
 	bool parseVariableDef( Token & token, ETC et, VarDef ** variableDef );

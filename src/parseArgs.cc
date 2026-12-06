@@ -68,7 +68,7 @@ PENTER
 			pushLookahead(lval);
 		}
 
-		if(!parseType( lval, &type, ETC::COMMA_RPAREN ))
+		if(!parseType( lval, &type, ETC::COMMA_RPAREN, false ))
 		{
 			dumpToken( __FILE__, __LINE__, lval );
 			TODO

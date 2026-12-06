@@ -48,23 +48,19 @@ Type * Block::semCheck( SemCheckContext & scc ) const
 {
 PENTER
 	scc.pushBlockOwner(BlockOwner::None);
-SNAT
 	if( scc.validBlockNesting() )
 		return errorType;
 
 	auto i = statements_->begin();
 	auto e = statements_->end();
 
-SNAT
 	while( i != e )
 	{
-SNAT
 		if( (*i)->semCheck( scc ) == errorType )
 			return errorType;
 		++i;
 	}
 
-SNAT
 	scc.popBlockOwner();
 
 	return voidType;
@@ -222,8 +218,8 @@ PENTER
 
 	if( !scc.validBlockNesting() )
 		return errorType;
+
 	Block * block = dynamic_cast<Block *>(body_);
-printf( "%s:%d %p %p\n", __FILE__, body_, block );
 	Type * stype = errorType;
 	if( block )
 			stype = block->semCheck(scc);

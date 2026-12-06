@@ -283,7 +283,7 @@ static Type * getType( Token & token )
 	return type;
 }
 
-bool Parser::parseType( Token & token, Type ** type, ETC et )
+bool Parser::parseType( Token & token, Type ** type, ETC et, bool ctorCall )
 {
 PENTER
 	int declarators = 0;
@@ -309,8 +309,14 @@ PENTER
 	}
 	else
 	{
-   	dumpToken( __FILE__, __LINE__, token );
-   	TODO
+		Expr * expr;
+		if( !parseExpr( &expr, et, STR::NONE, token ))
+    {
+			dumpToken( __FILE__, __LINE__, token );
+      TODO
+    }
+
+		// todo:
  	}
 
 	// tempArgs 
@@ -320,7 +326,7 @@ PENTER
 		{
 			Type * arg;
 			lex(token);
-      if( !parseType( token, &arg, ETC::COMMA_GT ))
+      if( !parseType( token, &arg, ETC::COMMA_GT, false ))
       {
 				dumpToken( __FILE__, __LINE__, token );
         TODO
@@ -410,7 +416,7 @@ PENTER
 	}
 		
 	// ( params )
-	if( token.id() == ID::LPAREN )
+	if( token.id() == ID::LPAREN && !ctorCall )
 	{
    	dumpToken( __FILE__, __LINE__, token );
   	TODO

@@ -42,6 +42,7 @@ private:
 class UnknownType: public Type
 {
 public:
+	UnknownType( const std::string & n ): Type( n ) {}
 
 	bool eqCompareTo( Type * ) const override;
 	bool compareTo( Type * ) const override;

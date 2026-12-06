@@ -90,7 +90,7 @@ PENTER
 			if( token.isTypeDecl())
 			{
 				Type	* tArgs;
-				if(!parseType( token, &tArgs, ETC::ID ))
+				if(!parseType( token, &tArgs, ETC::ID, false ))
 				{
 					dumpToken( __FILE__, __LINE__, token );
 					TODO
@@ -152,7 +152,7 @@ PENTER
 			if( token.isTypeDecl() )
 			{
 				Type	* pArgs;
-				if(!parseType( token, &pArgs, ETC::COMMA_ID_ASSIGN ))
+				if(!parseType( token, &pArgs, ETC::COMMA_ID_ASSIGN, false ))
 				{
 					dumpToken( __FILE__, __LINE__, token );
 					TODO
@@ -238,7 +238,7 @@ PENTER
 			break;
 		}
 
-printf( "\n%s:%d VF UPDATED state %d\n\n", __FILE__, __LINE__, state );
+//printf( "\n%s:%d VF UPDATED state %d\n\n", __FILE__, __LINE__, state );
 		lex( token );
 	}
 

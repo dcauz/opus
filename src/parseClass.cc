@@ -80,24 +80,20 @@ PENTER
 			{
 				Type	* bases;
 				lex(token);
-				if(!parseType( token, &bases, ETC::SCOLON_LBRACE_IMPLEMENT ) )
+
+				if(!parseType( token, &bases, ETC::COMMA_SCOLON_LBRACE_IMPLEMENT, false )) 
 				{
 					dumpToken( __FILE__, __LINE__, token );
 					TODO
 				}
 
-				if( token.id() != ID::GT )
-				{
-						break;
-				}
+				if( token.id() == ID::COMMA )
+					continue;
+	
+				if( token.id() == ID::SCOLON )
+					return true;
 				else
-				{
-						lex(token);
-						if( token.id() != ID::COMMA )
-						{
-							break;
-						}
-				}
+					break;
 			}			
 		}
 		else if( token.is_implement() )
@@ -106,23 +102,18 @@ PENTER
 			{
 				Type	* interfaces;
 				lex(token);
-				if(!parseType( token, &interfaces, ETC::SCOLON_LBRACE_EXTEND ) )
+				if(!parseType( token, &interfaces, ETC::COMMA_SCOLON_LBRACE_EXTEND, false ) )
 				{
 					dumpToken( __FILE__, __LINE__, token );
 					TODO
 				}
-				if( token.id() != ID::GT )
-				{
-						break;
-				}
+				if( token.id() == ID::COMMA )
+					continue;
+	
+				if( token.id() == ID::SCOLON )
+					return true;
 				else
-				{
-						lex(token);
-						if( token.id() != ID::COMMA )
-						{
-							break;
-						}
-				}
+					break;
 			}
 		}
 		else if( token.id() == ID::LBRACE )
@@ -147,4 +138,3 @@ PENTER
 
 	return false;
 }
-

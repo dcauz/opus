@@ -720,7 +720,6 @@ enum State
 	lparenSeen,
 	absSeen,
 	newSeen,
-	ctorSeen,
 	inCallSeen,
 	questSeen,
 	colonSeen,
@@ -742,7 +741,6 @@ static const char * st2str( State s )
 	case lparenSeen:    return "lparenSeen";
 	case absSeen:       return "absSeen";
 	case newSeen:       return "newSeen";
-	case ctorSeen:      return "ctorSeen";
 	case inCallSeen:    return "inCallSeen";
 	case questSeen:     return "questSeen";
 	case colonSeen:     return "colonSeen";
@@ -1226,13 +1224,9 @@ PENTER
 				// This is a special case of an expression in a template arg
 				if( token.id() == ID::GT && !notIn(ETC::GT, et) )
 				{
-					if(!reduce( initOpStack, initExprStack, token.id() ))
-					{
-						dumpToken( __FILE__, __LINE__, token );
-						TODO
-					}
+					bool rc = reduceAndPop( this, expr, initOpStack, initExprStack );
 					assert( (int)opStack.size() == initOpStack && (int)exprStack.size() == initExprStack );
-					return true;
+					return rc;
 				}
 
 				if( static_cast<int>(opStack.size()) > initOpStack )
@@ -1442,9 +1436,16 @@ PENTER
 		{
 			if(token.isType() )
 			{
+				Type * type;
+				if(!parseType(token, &type, ETC::LPAREN, true ) )
+				{
+					dumpToken( __FILE__, __LINE__, token );
+					TODO
+				}
+				
 				Expr * ctorCall = new CtorCall( token.line(), token.column(), token.idLexium(), true ); 
 				exprStack.push(ctorCall);
-				state = ctorSeen;
+				state = inCallSeen;
 			}
 			else
 			{
@@ -1452,24 +1453,6 @@ PENTER
 				TODO
 			}
 			break;
-		}
-		case ctorSeen:
-		{
-				if( token.id() == ID::LPAREN )
-				{
-						state = inCallSeen;
-				}
-				else if( token.id() == ID::LT )
-				{
-					dumpToken( __FILE__, __LINE__, token );
-					TODO
-				}
-				else
-				{
-					dumpToken( __FILE__, __LINE__, token );
-					TODO
-				}
-				break;
 		}
 		case inCallSeen:
 		{

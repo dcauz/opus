@@ -51,7 +51,7 @@ PENTER
 	if( lval.id() == ID::COLON )
 	{
 		lex( lval );
-		if(!parseType( lval, &base, ETC::LBRACE ) )
+		if(!parseType( lval, &base, ETC::LBRACE, false ) )
 		{
 			return false;
 		}

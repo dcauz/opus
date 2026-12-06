@@ -48,7 +48,6 @@ class SymbolTable
 public:
 	SymbolTable( SymbolTable * p = nullptr, const std::string & n  = "" ):parent_(p),scopeName_(n)
 	{
-printf( "%s:%d this %p parent %p\n", __FILE__, __LINE__, this, p ); fflush(stdout);
 	}
 	~SymbolTable();
 

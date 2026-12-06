@@ -1,5 +1,6 @@
 #include "parser.h"
 #include "token.h"
+#include "type.h"
 
 
 /**
@@ -98,8 +99,7 @@ PENTER
 			if( token.isId() )
 			{
 			  name = token.idLexium();
-
-				// TODO: set type
+				currSymTbl->addType( new UnknownType( name ) );
 			}
 			else
 			{
