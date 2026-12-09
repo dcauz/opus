@@ -31,7 +31,7 @@
 // dotDotDot
 //	 ...
 //
-bool Parser::parseVarFuncDef( Token & token, VarDef ** vd, Executable ** ex )
+bool Parser::parseVarFuncDef( Token & token, Definition ** def )
 {
 PENTER
 	//int typeId;
@@ -89,8 +89,7 @@ PENTER
 			// id may name a type ...
 			if( token.isTypeDecl())
 			{
-				Type	* tArgs;
-				if(!parseType( token, &tArgs, ETC::ID, false ))
+				if(!parseType( token, &returnType, ETC::ID, false ))
 				{
 					dumpToken( __FILE__, __LINE__, token );
 					TODO
@@ -124,7 +123,10 @@ PENTER
 			else if( token.id() == ID::ASSIGN )
 				state = assSeen;
 			else if( token.id() == ID::SCOLON )
+			{
+				*def = new VarDef ( s, s, returnType, name.idLexium() );
 				return true;
+			}
 			else
 			{
 				dumpToken( __FILE__, __LINE__, token );
@@ -140,6 +142,7 @@ PENTER
 				dumpToken( __FILE__, __LINE__, token );
 				TODO
 			}
+			*def = new VarDef ( s, s, returnType, name.idLexium(), expr );
 			return true;
 		}
 		case exprSeen:
@@ -163,6 +166,7 @@ PENTER
 			else
 			{
 				// Declaration only
+				*def = new VarDef ( s, s, returnType, name.idLexium() );
 				return true;
 			}
 			break;
@@ -226,7 +230,7 @@ PENTER
 				}
 				else
 				{
-					*ex = new FunctionDef(  s, -1, 0, returnType, name.idLexium(), args,  body );
+					*def = new FunctionDef(  s, -1, 0, returnType, name.idLexium(), args,  body );
 					return true;
 				}
 			}

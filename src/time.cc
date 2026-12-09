@@ -10,7 +10,7 @@ bool Time::genCode( GenCodeContext & ) const
 	return false;
 }
 
-Type * Time::semCheck( SemCheckContext & ) const
+const Type * Time::semCheck( SemCheckContext & ) const
 {
 	TODO
 	return errorType;
@@ -18,19 +18,19 @@ Type * Time::semCheck( SemCheckContext & ) const
 
 ///////////////////////////////////////////////////////////
 
-bool TimeType::eqCompareTo( Type * ) const
+bool TimeType::eqCompareTo( const Type * ) const
 {
 	TODO
 	return false;
 }
 
-bool TimeType::compareTo( Type * ) const
+bool TimeType::compareTo( const Type * ) const
 {
 	TODO
 	return false;
 }
 
-bool TimeType::assignableTo( Type * ) const
+bool TimeType::assignableTo( const Type * ) const
 {
 	TODO
 	return false;
@@ -48,7 +48,7 @@ bool Hour::genCode( GenCodeContext & ) const
 	return false;
 }
 
-Type * Hour::semCheck( SemCheckContext & ) const
+const Type * Hour::semCheck( SemCheckContext & ) const
 {
 	TODO
 	return errorType;
@@ -66,7 +66,7 @@ bool Minute::genCode( GenCodeContext & ) const
 	return false;
 }
 
-Type * Minute::semCheck( SemCheckContext & ) const
+const Type * Minute::semCheck( SemCheckContext & ) const
 {
 	TODO
 	return errorType;
@@ -84,7 +84,7 @@ bool Second::genCode( GenCodeContext & ) const
 	return false;
 }
 
-Type * Second::semCheck( SemCheckContext & ) const
+const Type * Second::semCheck( SemCheckContext & ) const
 {
 	TODO
 	return errorType;

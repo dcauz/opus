@@ -12,25 +12,25 @@ bool String::genCode( GenCodeContext & ) const
 	return false;
 }
 
-Type * String::semCheck( SemCheckContext & ) const
+const Type * String::semCheck( SemCheckContext & ) const
 {
  TODO // semCheck
 	return errorType;
 }
 
-bool StringType::eqCompareTo( Type * t ) const
+bool StringType::eqCompareTo( const Type * t ) const
 {
-	return dynamic_cast<StringType *>(t) != nullptr;
+	return dynamic_cast<const StringType *>(t) != nullptr;
 }
 
-bool StringType::compareTo( Type * t )  const
+bool StringType::compareTo( const Type * t )  const
 {
-	return dynamic_cast<StringType *>(t) != nullptr;
+	return dynamic_cast<const StringType *>(t) != nullptr;
 }
 
-bool StringType::assignableTo( Type * t ) const
+bool StringType::assignableTo( const Type * t ) const
 {
-	return dynamic_cast<StringType *>(t) != nullptr;
+	return dynamic_cast<const StringType *>(t) != nullptr;
 }
 
 ///////////////////////////////////
@@ -47,7 +47,7 @@ bool LString::genCode( GenCodeContext & ) const
 	return false;
 }
 
-Type * LString::semCheck( SemCheckContext & ) const
+const Type * LString::semCheck( SemCheckContext & ) const
 {
  TODO // semCheck
 	return errorType;
@@ -65,7 +65,7 @@ bool LTString::genCode( GenCodeContext & ) const
 	return false;
 }
 
-Type * LTString::semCheck( SemCheckContext & ) const
+const Type * LTString::semCheck( SemCheckContext & ) const
 {
  TODO // semCheck
 	return errorType;

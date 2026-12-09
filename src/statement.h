@@ -21,7 +21,7 @@ public:
 	virtual ~Statement() {}
 
 	virtual bool genCode( GenCodeContext & ) const = 0;
-	virtual Type * semCheck( SemCheckContext & )  const= 0;
+	virtual const Type * semCheck( SemCheckContext & )  const= 0;
 	
 protected:
 	int	startLine_;
@@ -36,7 +36,7 @@ public:
 	Empty( int s):Statement(s,s) {}
 
 	bool genCode( GenCodeContext & ) const final;
-	Type * semCheck( SemCheckContext & ) const final;
+	const Type * semCheck( SemCheckContext & ) const final;
 };
 
 class Block: public Statement
@@ -49,7 +49,7 @@ public:
 		Statement(s,e), statements_(sts) {}
 
 	bool genCode( GenCodeContext & ) const final;
-	Type * semCheck( SemCheckContext & ) const final;
+	const Type * semCheck( SemCheckContext & ) const final;
 
 	std::vector<Statement *>::iterator begin() { return statements_->begin();}
 	std::vector<Statement *>::iterator end()   { return statements_->end(); }
@@ -68,7 +68,7 @@ public:
 		Statement(s,e), block_(static_cast<Block *>(st)) {}
 
 	bool genCode( GenCodeContext & ) const final;
-	Type * semCheck( SemCheckContext & ) const final;
+	const Type * semCheck( SemCheckContext & ) const final;
 
 private:
 	Block * block_;
@@ -80,7 +80,7 @@ public:
 	ExprStatement( int s, int e, Expr * ex ):Statement(s,e), expr_(ex) {}
 
 	bool genCode( GenCodeContext & ) const final;
-	Type * semCheck( SemCheckContext & ) const final;
+	const Type * semCheck( SemCheckContext & ) const final;
 
 private:
 	Expr * expr_;
@@ -102,7 +102,7 @@ public:
 	Private( int s, int e ):Definition(s,e) {}
 
 	bool genCode( GenCodeContext & ) const final;
-	Type * semCheck( SemCheckContext & ) const final;
+	const Type * semCheck( SemCheckContext & ) const final;
 };
 
 class TemplateParam;
@@ -197,7 +197,7 @@ public:
     }
 
 	bool genCode( GenCodeContext & ) const final;
-	Type * semCheck( SemCheckContext & ) const final;
+	const Type * semCheck( SemCheckContext & ) const final;
 
 private:
     Expr * value_;
@@ -223,11 +223,11 @@ public:
 	{}
 
 	bool genCode( GenCodeContext & ) const final;
-	Type * semCheck( SemCheckContext & ) const final;
+	const Type * semCheck( SemCheckContext & ) const final;
 
-	bool eqCompareTo( Type * ) const final;
-	bool compareTo( Type * ) const final;
-	bool assignableTo( Type * ) const final;
+	bool eqCompareTo( const Type * ) const final;
+	bool compareTo( const Type * ) const final;
+	bool assignableTo( const Type * ) const final;
 
 private:
 	Type	* base_;
@@ -249,11 +249,11 @@ public:
 	{}
 
 	bool genCode( GenCodeContext & ) const final;
-	Type * semCheck( SemCheckContext & ) const final;
+	const Type * semCheck( SemCheckContext & ) const final;
 
-	bool eqCompareTo( Type * ) const final;
-	bool compareTo( Type * ) const final;
-	bool assignableTo( Type * ) const final;
+	bool eqCompareTo( const Type * ) const final;
+	bool compareTo( const Type * ) const final;
+	bool assignableTo( const Type * ) const final;
 
 	enum CType	{ isClass, isInterface, isUnion };
 
@@ -279,11 +279,11 @@ public:
 	{}
 
 	bool genCode( GenCodeContext & ) const final;
-	Type * semCheck( SemCheckContext & ) const final;
+	const Type * semCheck( SemCheckContext & ) const final;
 
-	bool eqCompareTo( Type * ) const final;
-	bool compareTo( Type * ) const final;
-	bool assignableTo( Type * ) const final;
+	bool eqCompareTo( const Type * ) const final;
+	bool compareTo( const Type * ) const final;
+	bool assignableTo( const Type * ) const final;
 
 private:
 	
@@ -293,27 +293,24 @@ class VarDef: public Definition, public Variable
 {
 public:
 	VarDef( int s, int e, 
-		Type *     t, 
+		Type       * t, 
 		const char * n, 
-		int          pt=0,
-		Expr       * iv =nullptr ): 
+		Expr       * iv = nullptr ): 
 	Definition(s,e), 
 	Variable(n),
 	type_(t),
-	ptrType_(pt),
 	init_(iv)
 	{
 	}
 
 	bool genCode( GenCodeContext & ) const final;
-	Type * semCheck( SemCheckContext & ) const final;
+	const Type * semCheck( SemCheckContext & ) const final;
 
 	Type * type() const { return type_; }
 
 private:
   Type *    type_;
   std::string from_;
-  int         ptrType_;
   Expr      * init_;
 };
 
@@ -329,7 +326,7 @@ public:
 	}
 
 	bool genCode( GenCodeContext & ) const final;
-	Type * semCheck( SemCheckContext & ) const final;
+	const Type * semCheck( SemCheckContext & ) const final;
 
 private:
 	Type   * type_;
@@ -347,7 +344,7 @@ public:
 		Variable(n), line_(s), type_(t) {}
 
 	bool genCode( GenCodeContext & ) const;
-	Type * semCheck( SemCheckContext & ) const;
+	const Type * semCheck( SemCheckContext & ) const;
 
 	Type	* type() { return type_; }
 
@@ -395,7 +392,7 @@ public:
 	~FunctionDef();
 
 	bool genCode( GenCodeContext & ) const final;
-	Type * semCheck( SemCheckContext & ) const final;
+	const Type * semCheck( SemCheckContext & ) const final;
 };
 
 class PureFuncDef: public Executable, public FunctionType
@@ -414,7 +411,7 @@ public:
 	}
 
 	bool genCode( GenCodeContext & ) const final;
-	Type * semCheck( SemCheckContext & ) const final;
+	const Type * semCheck( SemCheckContext & ) const final;
 };
 
 class OperatorDef: public Executable, public FunctionType
@@ -433,7 +430,7 @@ public:
 	}
 
 	bool genCode( GenCodeContext & ) const final;
-	Type * semCheck( SemCheckContext & ) const final;
+	const Type * semCheck( SemCheckContext & ) const final;
 
 private:
 	const char * opName( ID );
@@ -454,7 +451,7 @@ public:
 	}
 
 	bool genCode( GenCodeContext & ) const final;
-	Type * semCheck( SemCheckContext & ) const final;
+	const Type * semCheck( SemCheckContext & ) const final;
 };
 
 class Alias: public Definition, public Symbol
@@ -464,7 +461,7 @@ public:
 	Alias( int s, int e, const std::string & n, Type * t ): Definition(s,e), Symbol(n), type_(t) {} 
 
 	bool genCode( GenCodeContext & ) const final;
-	Type * semCheck( SemCheckContext & ) const final;
+	const Type * semCheck( SemCheckContext & ) const final;
 
 private:
    Type * type_;
@@ -508,7 +505,7 @@ public:
 	}
 
 	bool genCode( GenCodeContext & ) const final;
-	Type * semCheck( SemCheckContext & ) const final;
+	const Type * semCheck( SemCheckContext & ) const final;
 
 	void addElse( Statement * s ) { else_ = s; }
 private:
@@ -540,7 +537,7 @@ public:
 	}
 
 	bool genCode( GenCodeContext & ) const final;
-	Type * semCheck( SemCheckContext & ) const final;
+	const Type * semCheck( SemCheckContext & ) const final;
 
 private:
 
@@ -557,7 +554,7 @@ public:
 	Default( int s, int e ):Statement(s,e) {}
 
 	bool genCode( GenCodeContext & ) const final;
-	Type * semCheck( SemCheckContext & ) const final;
+	const Type * semCheck( SemCheckContext & ) const final;
 };
 
 class Continue: public Statement
@@ -566,7 +563,7 @@ public:
 	Continue( int s ):Statement(s,s) {}
 
 	bool genCode( GenCodeContext & ) const final;
-	Type * semCheck( SemCheckContext & ) const final;
+	const Type * semCheck( SemCheckContext & ) const final;
 };
 
 class Break: public Statement
@@ -575,7 +572,7 @@ public:
 	Break( int s ):Statement(s,s) {}
 
 	bool genCode( GenCodeContext & ) const final;
-	Type * semCheck( SemCheckContext & ) const final;
+	const Type * semCheck( SemCheckContext & ) const final;
 };
 
 class Return: public Statement
@@ -584,7 +581,7 @@ public:
 	Return( int s, int e, Expr * v ):Statement(s,e), value_(v) {}
 
 	bool genCode( GenCodeContext & ) const final;
-	Type * semCheck( SemCheckContext & ) const final;
+	const Type * semCheck( SemCheckContext & ) const final;
 
 private:
 	Expr * value_;
@@ -598,7 +595,7 @@ public:
 	}
 	
 	bool genCode( GenCodeContext & ) const final;
-	Type * semCheck( SemCheckContext & ) const final;
+	const Type * semCheck( SemCheckContext & ) const final;
 
 private:
 	Expr * expr_;
@@ -613,7 +610,7 @@ public:
 	}
 	
 	bool genCode( GenCodeContext & ) const final;
-	Type * semCheck( SemCheckContext & ) const final;
+	const Type * semCheck( SemCheckContext & ) const final;
 
 private:
 	Expr * expr_;
@@ -632,7 +629,7 @@ public:
 	}
 
 	bool genCode( GenCodeContext & ) const final;
-	Type * semCheck( SemCheckContext & ) const final;
+	const Type * semCheck( SemCheckContext & ) const final;
 
 private:
 	Expr 			* cond_;
@@ -650,7 +647,7 @@ public:
 	}
 
 	bool genCode( GenCodeContext & ) const final;
-	Type * semCheck( SemCheckContext & ) const final;
+	const Type * semCheck( SemCheckContext & ) const final;
 
 private:
 	Statement	* var_;
@@ -666,7 +663,7 @@ public:
 	Statement(e,s), block_(static_cast<Block *>(sl)), catchBlocks_(cbs) {}
 
 	bool genCode( GenCodeContext & ) const final;
-	Type * semCheck( SemCheckContext & ) const final;
+	const Type * semCheck( SemCheckContext & ) const final;
 
 	void addCatchBlock( CatchBlock * );
 
@@ -692,7 +689,7 @@ public:
 	}
 
 	bool genCode( GenCodeContext & ) const final;
-	Type * semCheck( SemCheckContext & ) const final;
+	const Type * semCheck( SemCheckContext & ) const final;
 
 private:
 
@@ -712,7 +709,7 @@ public:
 	}
 
 	bool genCode( GenCodeContext & ) const final;
-	Type * semCheck( SemCheckContext & ) const final;
+	const Type * semCheck( SemCheckContext & ) const final;
 
 private:
 

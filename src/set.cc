@@ -12,20 +12,20 @@ TODO // genCode
 	return false;
 }
 
-Type * Set::semCheck( SemCheckContext & ) const
+const Type * Set::semCheck( SemCheckContext & ) const
 {
 TODO // semCheck
 	return nullptr;
 }
 
-bool SetType::eqCompareTo( Type * t ) const
+bool SetType::eqCompareTo( const Type * t ) const
 {
-	SetType * st = dynamic_cast<SetType *>(t);
+	const SetType * st = dynamic_cast<const SetType *>(t);
 	Type * ele;
 	
 	if( st != nullptr )
 		ele = st->ele();
-	else if( MultisetType * mt = dynamic_cast<MultisetType *>(t))
+	else if( const MultisetType * mt = dynamic_cast<const MultisetType *>(t))
 		ele = mt->ele();
 	else
 		return false;
@@ -33,14 +33,14 @@ bool SetType::eqCompareTo( Type * t ) const
 	return ele_->eqCompareTo( ele );
 }
 
-bool SetType::compareTo( Type * t )  const
+bool SetType::compareTo( const Type * t )  const
 {
-	SetType * st = dynamic_cast<SetType *>(t);
+	const SetType * st = dynamic_cast<const SetType *>(t);
 	Type * ele;
 	
 	if( st != nullptr )
 		ele = st->ele();
-	else if( MultisetType * mt = dynamic_cast<MultisetType *>(t))
+	else if( const MultisetType * mt = dynamic_cast<const MultisetType *>(t))
 		ele = mt->ele();
 	else
 		return false;
@@ -48,14 +48,14 @@ bool SetType::compareTo( Type * t )  const
 	return ele_->compareTo( ele );
 }
 
-bool SetType::assignableTo( Type * t ) const
+bool SetType::assignableTo( const Type * t ) const
 {
-	SetType * st = dynamic_cast<SetType *>(t);
+	const SetType * st = dynamic_cast<const SetType *>(t);
 	Type * ele;
 	
 	if( st != nullptr )
 		ele = st->ele();
-	else if( MultisetType * mt = dynamic_cast<MultisetType *>(t))
+	else if( const MultisetType * mt = dynamic_cast<const MultisetType *>(t))
 		ele = mt->ele();
 	else
 		return false;

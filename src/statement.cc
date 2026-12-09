@@ -15,18 +15,18 @@
 
 /////////////////////////////////////////////////////////////////
 
-Type * Empty::semCheck( SemCheckContext & ) const 
+const Type * Empty::semCheck( SemCheckContext & ) const 
 {
 PENTER
 	return voidType;
 }
 
-Type * AtomicBlock::semCheck( SemCheckContext & scc ) const 
+const Type * AtomicBlock::semCheck( SemCheckContext & scc ) const 
 {
 PENTER
 	scc.pushBlockOwner(BlockOwner::Atomic);
 
-	if( scc.validBlockNesting() )
+	if( !scc.validBlockNesting() )
 		return errorType;
 
 	auto i = block_->begin();
@@ -44,16 +44,18 @@ PENTER
 	return voidType;
 }
 
-Type * Block::semCheck( SemCheckContext & scc ) const 
+const Type * Block::semCheck( SemCheckContext & scc ) const 
 {
 PENTER
 	scc.pushBlockOwner(BlockOwner::None);
-	if( scc.validBlockNesting() )
+
+	if( !scc.validBlockNesting() )
+	{
 		return errorType;
+	}
 
 	auto i = statements_->begin();
 	auto e = statements_->end();
-
 	while( i != e )
 	{
 		if( (*i)->semCheck( scc ) == errorType )
@@ -66,7 +68,7 @@ PENTER
 	return voidType;
 }
 
-Type * CatchBlock::semCheck( SemCheckContext & scc ) const 
+const Type * CatchBlock::semCheck( SemCheckContext & scc ) const 
 {
 PENTER
 	if( errorType == var_->semCheck( scc ) )
@@ -74,7 +76,7 @@ PENTER
 	
 	scc.pushBlockOwner(BlockOwner::Catch);
 
-	if( scc.validBlockNesting() )
+	if( !scc.validBlockNesting() )
 		return errorType;
 
 	auto i = block_->begin();
@@ -94,12 +96,12 @@ PENTER
 	return voidType;
 }
 
-Type * Try::semCheck( SemCheckContext & scc ) const 
+const Type * Try::semCheck( SemCheckContext & scc ) const 
 {
 PENTER
 	scc.pushBlockOwner(BlockOwner::Try);
 
-	if( scc.validBlockNesting() )
+	if( !scc.validBlockNesting() )
 		return errorType;
 
 	auto i = block_->begin();
@@ -129,20 +131,20 @@ PENTER
 	return voidType;
 }
 
-Type * EnumMember::semCheck( SemCheckContext & ) const 
+const Type * EnumMember::semCheck( SemCheckContext & ) const 
 {
 PENTER
 TODO // semCheck
 	return voidType;
 }
 
-Type * ExprStatement::semCheck( SemCheckContext & scc ) const 
+const Type * ExprStatement::semCheck( SemCheckContext & scc ) const 
 {
 PENTER
 	return expr_->semCheck( scc );
 }
 
-Type * Enum::semCheck( SemCheckContext & ) const 
+const Type * Enum::semCheck( SemCheckContext & ) const 
 {
 PENTER
 	TODO // semCheck
@@ -150,12 +152,12 @@ PENTER
 }
 
 /*
-Type * Type::semCheck( SemCheckContext & scc ) const 
+const Type * Type::semCheck( SemCheckContext & scc ) const 
 {
 PENTER
 	scc.pushBlockOwner(BlockOwner::Class);
 
-	if( scc.validBlockNesting() )
+	if( !scc.validBlockNesting() )
 		return errorType;
 
 	TODO // semCheck
@@ -166,12 +168,12 @@ PENTER
 }
 */
 
-Type * Class::semCheck( SemCheckContext & scc ) const 
+const Type * Class::semCheck( SemCheckContext & scc ) const 
 {
 PENTER
 	scc.pushBlockOwner(BlockOwner::Interface);
 
-	if( scc.validBlockNesting() )
+	if( !scc.validBlockNesting() )
 		return errorType;
 
 	TODO // semCheck
@@ -183,7 +185,7 @@ PENTER
 
 // Must be contained directly in class, interface or union definition
 //
-Type * Private::semCheck( SemCheckContext & scc ) const 
+const Type * Private::semCheck( SemCheckContext & scc ) const 
 {
 PENTER
 	if( !scc.inTypeDef() )
@@ -194,12 +196,12 @@ PENTER
 	return voidType;
 }
 
-Type * OperatorDef::semCheck( SemCheckContext & scc ) const 
+const Type * OperatorDef::semCheck( SemCheckContext & scc ) const 
 {
 PENTER
 	scc.pushBlockOwner(BlockOwner::Operator);
 
-	if( scc.validBlockNesting() )
+	if( !scc.validBlockNesting() )
 		return errorType;
 
 	TODO // semCheck
@@ -211,7 +213,7 @@ FunctionDef::~FunctionDef()
 {
 }
 
-Type * FunctionDef::semCheck( SemCheckContext & scc ) const 
+const Type * FunctionDef::semCheck( SemCheckContext & scc ) const 
 {
 PENTER
 	scc.pushBlockOwner(BlockOwner::Routine);
@@ -220,7 +222,7 @@ PENTER
 		return errorType;
 
 	Block * block = dynamic_cast<Block *>(body_);
-	Type * stype = errorType;
+	const Type * stype = errorType;
 	if( block )
 			stype = block->semCheck(scc);
 	
@@ -228,19 +230,19 @@ PENTER
 	return stype;
 }
 
-Type * PureFuncDef::semCheck( SemCheckContext & ) const 
+const Type * PureFuncDef::semCheck( SemCheckContext & ) const 
 {
 PENTER
 	TODO // semCheck
 	return errorType;
 }
 
-Type * CtorDef::semCheck( SemCheckContext & scc ) const 
+const Type * CtorDef::semCheck( SemCheckContext & scc ) const 
 {
 PENTER
 	scc.pushBlockOwner(BlockOwner::Ctor);
 
-	if( scc.validBlockNesting() )
+	if( !scc.validBlockNesting() )
 		return errorType;
 
 	TODO // semCheck
@@ -248,21 +250,31 @@ PENTER
 	return errorType;
 }
 
-Type * VarDef::semCheck( SemCheckContext & ) const 
+const Type * VarDef::semCheck( SemCheckContext & scc ) const 
+{
+PENTER
+	if( init_ )
+	{
+		const Type * iType = init_->semCheck( scc );
+		
+		if( !type_->assignableTo( iType ))
+		{
+// todo
+				return errorType;
+		}
+	}
+	
+	return voidType;
+}
+
+const Type * Alias::semCheck( SemCheckContext & ) const 
 {
 PENTER
 	TODO // semCheck
 	return errorType;
 }
 
-Type * Alias::semCheck( SemCheckContext & ) const 
-{
-PENTER
-	TODO // semCheck
-	return errorType;
-}
-
-Type * If::semCheck( SemCheckContext & scc ) const 
+const Type * If::semCheck( SemCheckContext & scc ) const 
 {
 PENTER
 	if( cond_->semCheck( scc ) != boolType )
@@ -275,7 +287,7 @@ PENTER
 	{
 		scc.pushBlockOwner(BlockOwner::If);
 
-		if( scc.validBlockNesting() )
+		if( !scc.validBlockNesting() )
 			return errorType;
 
 		TODO // semCheck
@@ -294,7 +306,7 @@ PENTER
 		{
 			scc.pushBlockOwner(BlockOwner::Else);
 
-			if( scc.validBlockNesting() )
+			if( !scc.validBlockNesting() )
 				return errorType;
 
 			TODO // semCheck
@@ -310,12 +322,12 @@ PENTER
 	return errorType;
 }
 
-Type * For::semCheck( SemCheckContext & scc ) const 
+const Type * For::semCheck( SemCheckContext & scc ) const 
 {
 PENTER
 	scc.pushBlockOwner(BlockOwner::For);
 
-	if( scc.validBlockNesting() )
+	if( !scc.validBlockNesting() )
 		return errorType;
 
 	TODO // semCheck
@@ -324,7 +336,7 @@ PENTER
 	return errorType;
 }
 
-Type * While::semCheck( SemCheckContext & scc ) const 
+const Type * While::semCheck( SemCheckContext & scc ) const 
 {
 PENTER
 	Block * block = dynamic_cast<Block *>(statement_);
@@ -333,7 +345,7 @@ PENTER
 	{
 		scc.pushBlockOwner(BlockOwner::While);
 
-		if( scc.validBlockNesting() )
+		if( !scc.validBlockNesting() )
 			return errorType;
 
 		TODO // semCheck
@@ -348,12 +360,12 @@ PENTER
 	return errorType;
 }
 
-Type * Do::semCheck( SemCheckContext & scc ) const 
+const Type * Do::semCheck( SemCheckContext & scc ) const 
 {
 PENTER
 	scc.pushBlockOwner(BlockOwner::Until);
 
-	if( scc.validBlockNesting() )
+	if( !scc.validBlockNesting() )
 		return errorType;
 
 	TODO // semCheck
@@ -363,7 +375,7 @@ PENTER
 	return errorType;
 }
 
-Type * Default::semCheck( SemCheckContext & scc ) const 
+const Type * Default::semCheck( SemCheckContext & scc ) const 
 {
 PENTER
 	if( !scc.canDefault() )
@@ -375,7 +387,7 @@ PENTER
 	return voidType;
 }
 
-Type * Continue::semCheck( SemCheckContext & scc ) const 
+const Type * Continue::semCheck( SemCheckContext & scc ) const 
 {
 PENTER
 	if( !scc.canContinue())
@@ -386,7 +398,7 @@ PENTER
 	return voidType;
 }
 
-Type * Break::semCheck( SemCheckContext & scc ) const 
+const Type * Break::semCheck( SemCheckContext & scc ) const 
 {
 PENTER
 	if( !scc.canBreak())
@@ -397,26 +409,26 @@ PENTER
 	return voidType;
 }
 
-Type * Return::semCheck( SemCheckContext & ) const 
+const Type * Return::semCheck( SemCheckContext & ) const 
 {
 PENTER
 	TODO // semCheck
 	return errorType;
 }
 
-Type * Case::semCheck( SemCheckContext & ) const 
+const Type * Case::semCheck( SemCheckContext & ) const 
 {
 PENTER
 	TODO // semCheck
 	return errorType;
 }
 
-Type * Switch::semCheck( SemCheckContext & scc ) const 
+const Type * Switch::semCheck( SemCheckContext & scc ) const 
 {
 PENTER
 	scc.pushBlockOwner(BlockOwner::Switch);
 
-	if( scc.validBlockNesting() )
+	if( !scc.validBlockNesting() )
 		return errorType;
 
 	if( cond_ )
@@ -641,55 +653,55 @@ bool EnumMember::genCode( GenCodeContext & ) const
 	return false;
 }
 
-bool Class::eqCompareTo(Type*) const
+bool Class::eqCompareTo( const Type*) const
 {
 	TODO
 	return false;
 }
 
-bool Class::compareTo(Type*) const
+bool Class::compareTo( const Type*) const
 {
 	TODO
 	return false;
 }
 
-bool Class::assignableTo(Type*) const
+bool Class::assignableTo( const Type*) const
 {
 	TODO
 	return false;
 }
 
-bool Type::eqCompareTo(Type*) const
+bool Type::eqCompareTo( const Type*) const
 {
 	TODO
 	return false;
 }
 
-bool Type::compareTo(Type*) const
+bool Type::compareTo( const Type*) const
 {
 	TODO
 	return false;
 }
 
-bool Type::assignableTo(Type*) const
+bool Type::assignableTo( const Type*) const
 {
 	TODO
 	return false;
 }
 
-bool Enum::eqCompareTo(Type*) const
+bool Enum::eqCompareTo( const Type*) const
 {
 	TODO
 	return false;
 }
 
-bool Enum::compareTo(Type*) const
+bool Enum::compareTo( const Type*) const
 {
 	TODO
 	return false;
 }
 
-bool Enum::assignableTo(Type*) const
+bool Enum::assignableTo( const Type*) const
 {
 	TODO
 	return false;
@@ -701,7 +713,7 @@ bool Arg::genCode( GenCodeContext & ) const
 	return false;
 }
 
-Type * Arg::semCheck( SemCheckContext & ) const
+const Type * Arg::semCheck( SemCheckContext & ) const
 {
 PENTER
 	TODO
@@ -714,7 +726,7 @@ bool TemplateParam::genCode( GenCodeContext & ) const
 	return false;
 }
 
-Type * TemplateParam::semCheck( SemCheckContext & ) const
+const Type * TemplateParam::semCheck( SemCheckContext & ) const
 {
 PENTER
 	TODO

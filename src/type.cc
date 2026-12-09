@@ -4,52 +4,52 @@
 
 ErrorType *	errorType(new ErrorType);
 
-bool Nullable::eqCompareTo( Type * ) const
+bool Nullable::eqCompareTo( const Type * ) const
 {	
 	TODO // comp/assign
 	return false;
 }
 
-bool Nullable::compareTo( Type * ) const
+bool Nullable::compareTo( const Type * ) const
 {	
 	TODO // comp/assign
 	return false;
 }
 
-bool Nullable::assignableTo( Type * ) const
+bool Nullable::assignableTo( const Type * ) const
 {	
 	TODO // comp/assign
 	return false;
 }
 
 
-bool UnknownType::eqCompareTo( Type * ) const
+bool UnknownType::eqCompareTo( const Type * ) const
 {	
 	return false;
 }
 
-bool UnknownType::compareTo( Type * ) const
+bool UnknownType::compareTo( const Type * ) const
 {	
 	return false;
 }
 
-bool UnknownType::assignableTo( Type * ) const
+bool UnknownType::assignableTo( const Type * ) const
 {	
 	return false;
 }
 
 
-bool ErrorType::eqCompareTo( Type * ) const
+bool ErrorType::eqCompareTo( const Type * ) const
 {	
 	return false;
 }
 
-bool ErrorType::compareTo( Type * ) const
+bool ErrorType::compareTo( const Type * ) const
 {	
 	return false;
 }
 
-bool ErrorType::assignableTo( Type * ) const
+bool ErrorType::assignableTo( const Type * ) const
 {	
 	return false;
 }
@@ -67,19 +67,19 @@ FunctionType::~FunctionType()
 {
 }
 
-bool FunctionType::eqCompareTo( Type * ) const
+bool FunctionType::eqCompareTo( const Type * ) const
 {
 	TODO
 	return false;
 }
 
-bool FunctionType::compareTo( Type * ) const
+bool FunctionType::compareTo( const Type * ) const
 {
 	TODO
 	return false;
 }
 
-bool FunctionType::assignableTo( Type * ) const
+bool FunctionType::assignableTo( const Type * ) const
 {
 	TODO
 	return false;

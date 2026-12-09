@@ -18,35 +18,35 @@ bool Complex::genCode( GenCodeContext & ) const
 	return false;
 }
 
-Type * Complex::semCheck( SemCheckContext & ) const
+const Type * Complex::semCheck( SemCheckContext & ) const
 {
 	TODO // semCheck
 	return errorType;
 }
 
-bool ComplexType::eqCompareTo( Type * t ) const
+bool ComplexType::eqCompareTo( const Type * t ) const
 {
-	return (nullptr != dynamic_cast<ComplexType *>(t) ) ||
-		(nullptr != dynamic_cast<Float64Type *>(t) ) ||
-		(nullptr != dynamic_cast<IntegerType *>(t) ) ||
-		(nullptr != dynamic_cast<RationalType *>(t) ) ||
-		(nullptr != dynamic_cast<RealType *>(t) );
+	return (nullptr != dynamic_cast<const ComplexType *>(t) ) ||
+		(nullptr != dynamic_cast<const Float64Type *>(t) ) ||
+		(nullptr != dynamic_cast<const IntegerType *>(t) ) ||
+		(nullptr != dynamic_cast<const RationalType *>(t) ) ||
+		(nullptr != dynamic_cast<const RealType *>(t) );
 }
 
-bool ComplexType::compareTo( Type * t ) const
+bool ComplexType::compareTo( const Type * t ) const
 {
-	return (nullptr != dynamic_cast<ComplexType *>(t) ) ||
-		(nullptr != dynamic_cast<Float64Type *>(t) ) ||
-		(nullptr != dynamic_cast<IntegerType *>(t) ) ||
-		(nullptr != dynamic_cast<RationalType *>(t) ) ||
-		(nullptr != dynamic_cast<RealType *>(t) );
+	return (nullptr != dynamic_cast<const ComplexType *>(t) ) ||
+		(nullptr != dynamic_cast<const Float64Type *>(t) ) ||
+		(nullptr != dynamic_cast<const IntegerType *>(t) ) ||
+		(nullptr != dynamic_cast<const RationalType *>(t) ) ||
+		(nullptr != dynamic_cast<const RealType *>(t) );
 }
 
-bool ComplexType::assignableTo( Type * t ) const
+bool ComplexType::assignableTo( const Type * t ) const
 {
-	return (nullptr != dynamic_cast<ComplexType *>(t) ) ||
-		(nullptr != dynamic_cast<Float64Type *>(t) ) ||
-		(nullptr != dynamic_cast<IntegerType *>(t) ) ||
-		(nullptr != dynamic_cast<RationalType *>(t) ) ||
-		(nullptr != dynamic_cast<RealType *>(t) );
+	return (nullptr != dynamic_cast<const ComplexType *>(t) ) ||
+		(nullptr != dynamic_cast<const Float64Type *>(t) ) ||
+		(nullptr != dynamic_cast<const IntegerType *>(t) ) ||
+		(nullptr != dynamic_cast<const RationalType *>(t) ) ||
+		(nullptr != dynamic_cast<const RealType *>(t) );
 }

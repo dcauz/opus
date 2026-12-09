@@ -8,7 +8,7 @@ bool FunctionRef::genCode( GenCodeContext & ) const
 	return false;
 }
 
-Type * FunctionRef::semCheck( SemCheckContext & ) const
+const Type * FunctionRef::semCheck( SemCheckContext & ) const
 {
 	TODO
 	return nullptr;
@@ -22,7 +22,7 @@ bool VariableRef::genCode( GenCodeContext & ) const
 	return false;
 }
 
-Type * VariableRef::semCheck( SemCheckContext & ) const
+const Type * VariableRef::semCheck( SemCheckContext & ) const
 {
 	TODO
 	return nullptr;
@@ -44,7 +44,7 @@ bool Vector::genCode( GenCodeContext & ) const
 	return false;
 }
 
-Type * Vector::semCheck( SemCheckContext & ) const
+const Type * Vector::semCheck( SemCheckContext & ) const
 {
 	TODO
 	return nullptr;
@@ -66,7 +66,7 @@ bool MSet::genCode( GenCodeContext & ) const
 	return false;
 }
 
-Type * MSet::semCheck( SemCheckContext & ) const
+const Type * MSet::semCheck( SemCheckContext & ) const
 {
 	TODO
 	return nullptr;

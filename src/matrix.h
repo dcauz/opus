@@ -13,9 +13,9 @@ public:
 	MatrixType( Type * ele, int r, int c ):CollectionType(ele), 
 		rows_(r), cols_(c) {}
 
-    bool eqCompareTo( Type * ) const override;
-    bool compareTo( Type * ) const override;
-    bool assignableTo( Type * ) const override;
+    bool eqCompareTo( const Type * ) const override;
+    bool compareTo( const Type * ) const override;
+    bool assignableTo( const Type * ) const override;
 
 	int rows() const { return rows_; }
 	int cols() const { return cols_; }
@@ -30,7 +30,7 @@ class Matrix: public Value
 public:
 
 	bool genCode( GenCodeContext & gcc ) const override;
-	Type * semCheck( SemCheckContext & scc ) const override;
+	const Type * semCheck( SemCheckContext & scc ) const override;
 
 private:
 	MatrixType * type_;

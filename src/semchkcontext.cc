@@ -149,10 +149,14 @@ bool SemCheckContext::canCase() const
 
 bool SemCheckContext::validBlockNesting() const
 {
+SNAT
 	size_t top = blockOwners_.size();
 
 	if(top == 0 )
+	{
+SNAT
 		return true;
+	}
 
 	BlockOwner bo = blockOwners_[top-1];
 
@@ -161,11 +165,16 @@ bool SemCheckContext::validBlockNesting() const
 	(bo == BlockOwner::If) || (bo == BlockOwner::Else) ||
 	(bo == BlockOwner::For) || (bo == BlockOwner::Switch) ||
 	(bo == BlockOwner::Until) || (bo == BlockOwner::While) )
+	{
+SNAT
 		return true;
+	}
 
+SNAT
 	// Blocks nested within the root
 	if( top == 1 )
 	{
+SNAT
 		if((bo == BlockOwner::Class) ||
 			(bo == BlockOwner::Union) || 
 			(bo == BlockOwner::Interface) ||
@@ -180,12 +189,16 @@ bool SemCheckContext::validBlockNesting() const
 			(bo == BlockOwner::Switch) || 
 			(bo == BlockOwner::Until) ||
 			(bo == BlockOwner::While))
+		{
+SNAT
 			return true;
+		}
 	}
 	else
 	{
 		BlockOwner ebo = blockOwners_[top-1];
 
+SNAT
 		switch(bo)
 		{
 		case BlockOwner::Atomic:
@@ -199,43 +212,67 @@ bool SemCheckContext::validBlockNesting() const
 		case BlockOwner::Until:
 		case BlockOwner::While:
 				// TODO
+SNAT
 				return false;
 
 		case BlockOwner::Class:
 			if((ebo == BlockOwner::Class) ||
 			   (ebo == BlockOwner::Union))
+			{
+SNAT
 				return true;
+			}
 			break;
 		case BlockOwner::Union:
 			if((ebo == BlockOwner::Class) ||
 			   (ebo == BlockOwner::Union))
+			{
+SNAT
 				return true;
+			}
 			break;
 		case BlockOwner::Interface:
 			if((ebo == BlockOwner::Interface) ||
 			   (ebo == BlockOwner::Class))
+			{
+SNAT
 				return true;
+			}
 			break;
 		case BlockOwner::Operator:
 			if((ebo == BlockOwner::Class) ||
 			   (ebo == BlockOwner::Interface))
+			{
+SNAT
 				return true;
+			}
 			break;
 		case BlockOwner::Routine:
 			if(ebo == BlockOwner::Class)
+			{
+SNAT
 				return true;
+			}
 			break;
 		case BlockOwner::Dtor:
 			if(ebo == BlockOwner::Class)
+			{
+SNAT
 				return true;
+			}
 			break;
 		case BlockOwner::Ctor:
 			if(ebo == BlockOwner::Class)
+			{
+SNAT
 				return true;
+			}
 			break;
 		}
+SNAT
 		return true;
 	}
 
+SNAT
 	return false;
 }

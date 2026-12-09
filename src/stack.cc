@@ -1,18 +1,18 @@
 #include "stack.h"
 
-bool StackType::eqCompareTo( Type * ) const
+bool StackType::eqCompareTo( const Type * ) const
 {
 	TODO // comp/assign
 	return false;
 }
 
-bool StackType::compareTo( Type * )  const
+bool StackType::compareTo( const Type * )  const
 {
 	TODO // comp/assign
 	return false;
 }
 
-bool StackType::assignableTo( Type * ) const
+bool StackType::assignableTo( const Type * ) const
 {
 	TODO // comp/assign
 	return false;

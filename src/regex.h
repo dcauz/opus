@@ -11,7 +11,7 @@ public:
     RegExp( const char * cp ): value_(cp) {}
 
     bool genCode( GenCodeContext & gcc ) const override;
-    Type * semCheck( SemCheckContext & scc ) const override;
+    const Type * semCheck( SemCheckContext & scc ) const override;
 
     friend bool operator < ( const RegExp &, const RegExp & );
     friend bool operator > ( const RegExp &, const RegExp & );
@@ -39,7 +39,7 @@ class RegExpType: public Type
 {
 public:
 
-    bool eqCompareTo( Type * ) const override;
-    bool compareTo( Type * ) const override;
-    bool assignableTo( Type * ) const override;
+    bool eqCompareTo( const Type * ) const override;
+    bool compareTo( const Type * ) const override;
+    bool assignableTo( const Type * ) const override;
 };

@@ -12,20 +12,20 @@ TODO // genCode
 	return false;
 }
 
-Type * Map::semCheck( SemCheckContext & ) const
+const Type * Map::semCheck( SemCheckContext & ) const
 {
 TODO // semCheck
 	return nullptr;
 }
 
-bool MapType::eqCompareTo( Type * t ) const
+bool MapType::eqCompareTo( const Type * t ) const
 {
-	MapType * st = dynamic_cast<MapType *>(t);
+	const MapType * st = dynamic_cast<const MapType *>(t);
 	Type * ele;
 	
 	if( st != nullptr )
 		ele = st->ele();
-	else if( MultisetType * mt = dynamic_cast<MultisetType *>(t))
+	else if( const MultisetType * mt = dynamic_cast<const MultisetType *>(t))
 		ele = mt->ele();
 	else
 		return false;
@@ -33,14 +33,14 @@ bool MapType::eqCompareTo( Type * t ) const
 	return ele_->eqCompareTo( ele );
 }
 
-bool MapType::compareTo( Type * t )  const
+bool MapType::compareTo( const Type * t )  const
 {
-	MapType * st = dynamic_cast<MapType *>(t);
+	const MapType * st = dynamic_cast<const MapType *>(t);
 	Type * ele;
 	
 	if( st != nullptr )
 		ele = st->ele();
-	else if( MultisetType * mt = dynamic_cast<MultisetType *>(t))
+	else if( const MultisetType * mt = dynamic_cast<const MultisetType *>(t))
 		ele = mt->ele();
 	else
 		return false;
@@ -48,14 +48,14 @@ bool MapType::compareTo( Type * t )  const
 	return ele_->compareTo( ele );
 }
 
-bool MapType::assignableTo( Type * t ) const
+bool MapType::assignableTo( const Type * t ) const
 {
-	MapType * st = dynamic_cast<MapType *>(t);
+	const MapType * st = dynamic_cast<const MapType *>(t);
 	Type * ele;
 	
 	if( st != nullptr )
 		ele = st->ele();
-	else if( MultisetType * mt = dynamic_cast<MultisetType *>(t))
+	else if( const MultisetType * mt = dynamic_cast<const MultisetType *>(t))
 		ele = mt->ele();
 	else
 		return false;

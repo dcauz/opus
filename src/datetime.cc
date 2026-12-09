@@ -14,7 +14,7 @@ bool Datetime::genCode( GenCodeContext & ) const
 	return false;
 }
 
-Type * Datetime::semCheck( SemCheckContext & ) const
+const Type * Datetime::semCheck( SemCheckContext & ) const
 {
 	TODO
 	return errorType;
@@ -22,19 +22,19 @@ Type * Datetime::semCheck( SemCheckContext & ) const
 
 ///////////////////////////////////////////////////////////
 
-bool DatetimeType::eqCompareTo( Type * ) const
+bool DatetimeType::eqCompareTo( const Type * ) const
 {
 	TODO
 	return false;
 }
 
-bool DatetimeType::compareTo( Type * ) const
+bool DatetimeType::compareTo( const Type * ) const
 {
 	TODO
 	return false;
 }
 
-bool DatetimeType::assignableTo( Type * ) const
+bool DatetimeType::assignableTo( const Type * ) const
 {
 	TODO
 	return false;

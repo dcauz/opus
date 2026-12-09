@@ -1,18 +1,18 @@
 #include "heap.h"
 
-bool HeapType::eqCompareTo( Type * ) const
+bool HeapType::eqCompareTo( const Type * ) const
 {
 	TODO // comp/assign
 	return false;
 }
 
-bool HeapType::compareTo( Type * )  const
+bool HeapType::compareTo( const Type * )  const
 {
 	TODO // comp/assign
 	return false;
 }
 
-bool HeapType::assignableTo( Type * ) const
+bool HeapType::assignableTo( const Type * ) const
 {
 	TODO // comp/assign
 	return false;

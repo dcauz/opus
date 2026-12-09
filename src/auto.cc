@@ -3,17 +3,17 @@
 
 AutoType	autoType;
 
-bool AutoType::eqCompareTo( Type * ) const
+bool AutoType::eqCompareTo( const Type * ) const
 {
 	return true;
 }
 
-bool AutoType::compareTo( Type * )  const
+bool AutoType::compareTo( const Type * )  const
 {
 	return true;
 }
 
-bool AutoType::assignableTo( Type * ) const
+bool AutoType::assignableTo( const Type * ) const
 {
 	return true;
 }

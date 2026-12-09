@@ -39,11 +39,15 @@ PENTER
 				break;
 
 			statements->push_back(statement);
+SNAT
 		}	
 	}
 
 	if(rc)
+	{
 		*block = new Block( 0, 0, statements );
+SNAT
+	}
 	
 	return rc;
 }

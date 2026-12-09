@@ -3,17 +3,17 @@
 
 ObjectType	objectType;
 
-bool ObjectType::eqCompareTo( Type * ) const
+bool ObjectType::eqCompareTo( const Type * ) const
 {
 	return true;
 }
 
-bool ObjectType::compareTo( Type * )  const
+bool ObjectType::compareTo( const Type * )  const
 {
 	return true;
 }
 
-bool ObjectType::assignableTo( Type * ) const
+bool ObjectType::assignableTo( const Type * ) const
 {
 	return true;
 }

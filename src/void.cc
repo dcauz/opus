@@ -14,22 +14,22 @@ bool Null::genCode( GenCodeContext & ) const
 	return true;
 }
 
-Type * Null::semCheck( SemCheckContext & ) const
+const Type * Null::semCheck( SemCheckContext & ) const
 {
 	return voidType;
 }
 
-bool VoidType::eqCompareTo( Type * ) const
+bool VoidType::eqCompareTo( const Type * ) const
 {
 	return false;
 }
 
-bool VoidType::compareTo( Type * )  const
+bool VoidType::compareTo( const Type * )  const
 {
 	return false;
 }
 
-bool VoidType::assignableTo( Type * ) const
+bool VoidType::assignableTo( const Type * ) const
 {
 	return false;
 }

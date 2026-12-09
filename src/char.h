@@ -10,7 +10,7 @@ public:
 	Char( char c ): c_(c) {}
 
 	bool genCode( GenCodeContext & gcc ) const override;
-	Type * semCheck( SemCheckContext & scc ) const override;
+	const Type * semCheck( SemCheckContext & scc ) const override;
 
 private:
 	char c_;
@@ -20,9 +20,9 @@ class CharType: public Type
 {
 public:
 
-    bool eqCompareTo( Type * ) const override;
-    bool compareTo( Type * ) const override;
-    bool assignableTo( Type * ) const override;
+    bool eqCompareTo( const Type * ) const override;
+    bool compareTo( const Type * ) const override;
+    bool assignableTo( const Type * ) const override;
 };
 
 extern CharType   charType;

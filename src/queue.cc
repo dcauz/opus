@@ -1,18 +1,18 @@
 #include "queue.h"
 
-bool QueueType::eqCompareTo( Type * ) const
+bool QueueType::eqCompareTo( const Type * ) const
 {
 	TODO // comp/assign
 	return false;
 }
 
-bool QueueType::compareTo( Type * )  const
+bool QueueType::compareTo( const Type * )  const
 {
 	TODO // comp/assign
 	return false;
 }
 
-bool QueueType::assignableTo( Type * ) const
+bool QueueType::assignableTo( const Type * ) const
 {
 	TODO // comp/assign
 	return false;

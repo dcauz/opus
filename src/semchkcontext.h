@@ -49,7 +49,7 @@ public:
 
 	SymbolTable * topSymTbl() { return symtbl_; }
 
-	void pushSwitchCondType( Type * ct ){ switchCondType_.push(ct); }
+	void pushSwitchCondType( const Type * ct ){ switchCondType_.push(ct); }
 	void popSwitchCondType()			  		{ switchCondType_.pop(); }
 	const Type * switchCondType() const { return switchCondType_.top(); }
 
@@ -58,5 +58,5 @@ private:
 	std::vector<BlockOwner> blockOwners_;
 
 	SymbolTable * symtbl_;
-	std::stack<Type * > switchCondType_;
+	std::stack<const Type * > switchCondType_;
 };

@@ -13,22 +13,22 @@ bool Bool::genCode( GenCodeContext & ) const
 	return false;
 }
 
-Type * Bool::semCheck( SemCheckContext & ) const
+const Type * Bool::semCheck( SemCheckContext & ) const
 {
 	return boolType;
 }
 
-bool BoolType::eqCompareTo( Type * t ) const
+bool BoolType::eqCompareTo( const Type * t ) const
 {
-	return dynamic_cast<BoolType *>(t) != nullptr;
+	return dynamic_cast<const BoolType *>(t) != nullptr;
 }
 
-bool BoolType::compareTo( Type * )  const
+bool BoolType::compareTo( const Type * )  const
 {
 	return false;
 }
 
-bool BoolType::assignableTo( Type * t ) const
+bool BoolType::assignableTo( const Type * t ) const
 {
-	return dynamic_cast<BoolType *>(t) != nullptr;
+	return dynamic_cast<const BoolType *>(t) != nullptr;
 }

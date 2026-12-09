@@ -188,7 +188,7 @@ private:
 	bool parseReturn(  Return ** );
 	bool parseSwitch( Switch ** );
 	bool parseTry( Try ** );
-	bool parseVarFuncDef( Token & token, VarDef ** variableDef, Executable ** );
+	bool parseVarFuncDef( Token & token, Definition ** def );
 	bool parseWhile( While ** );
 
 	void nextToken( Token & tok );

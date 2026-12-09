@@ -18,9 +18,9 @@ public:
 	}
 	virtual ~Type() {}
 
-	virtual bool eqCompareTo( Type * ) const = 0;
-	virtual bool compareTo( Type * ) const = 0;
-	virtual bool assignableTo( Type * ) const = 0;
+	virtual bool eqCompareTo( const Type * ) const = 0;
+	virtual bool compareTo( const Type * ) const = 0;
+	virtual bool assignableTo( const Type * ) const = 0;
 };
 
 
@@ -31,12 +31,12 @@ public:
 	{
 	}
 
-	bool eqCompareTo( Type * ) const override;
-	bool compareTo( Type * ) const override;
-	bool assignableTo( Type * ) const override;
+	bool eqCompareTo( const Type * ) const override;
+	bool compareTo( const Type * ) const override;
+	bool assignableTo( const Type * ) const override;
 
 private:
-	Type	* base_;
+	const Type	* base_;
 };
 
 class UnknownType: public Type
@@ -44,9 +44,9 @@ class UnknownType: public Type
 public:
 	UnknownType( const std::string & n ): Type( n ) {}
 
-	bool eqCompareTo( Type * ) const override;
-	bool compareTo( Type * ) const override;
-	bool assignableTo( Type * ) const override;
+	bool eqCompareTo( const Type * ) const override;
+	bool compareTo( const Type * ) const override;
+	bool assignableTo( const Type * ) const override;
 };
 
 extern UnknownType * unknownType;
@@ -55,9 +55,9 @@ class ErrorType: public Type
 {
 public:
 
-	bool eqCompareTo( Type * ) const override;
-	bool compareTo( Type * ) const override;
-	bool assignableTo( Type * ) const override;
+	bool eqCompareTo( const Type * ) const override;
+	bool compareTo( const Type * ) const override;
+	bool assignableTo( const Type * ) const override;
 };
 
 extern ErrorType * errorType;
@@ -70,9 +70,9 @@ public:
 	FunctionType( int decls, const char * name, Type * rt, std::vector<Arg *> * args );
 	~FunctionType();
 
-	bool eqCompareTo( Type * ) const final;
-	bool compareTo( Type * ) const final;
-	bool assignableTo( Type * ) const final;
+	bool eqCompareTo( const Type * ) const final;
+	bool compareTo( const Type * ) const final;
+	bool assignableTo( const Type * ) const final;
 
 private:
 	Type * return_;

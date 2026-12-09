@@ -17,7 +17,7 @@ public:
 	~Tuple();
 
 	bool genCode( GenCodeContext & gcc ) const override;
-	Type * semCheck( SemCheckContext & scc ) const override;
+	const Type * semCheck( SemCheckContext & scc ) const override;
 
 	SymbolTable & symbolTable() { return symbolTable_; }
 

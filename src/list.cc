@@ -1,19 +1,19 @@
 #include "list.h"
 
 
-bool ListType::eqCompareTo( Type * ) const 
+bool ListType::eqCompareTo( const Type * ) const 
 {
 	TODO
 	return false;
 }
 
-bool ListType::compareTo( Type * ) const
+bool ListType::compareTo( const Type * ) const
 {
 	TODO
 	return false;
 }
 
-bool ListType::assignableTo( Type * ) const
+bool ListType::assignableTo( const Type * ) const
 {
 	TODO
 	return false;

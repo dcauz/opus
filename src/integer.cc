@@ -82,7 +82,7 @@ bool Integer::genCode( GenCodeContext & ) const
 	return false;
 }
 
-Type * Integer::semCheck( SemCheckContext & ) const
+const Type * Integer::semCheck( SemCheckContext & ) const
 {
 	TODO // semCheck
 	return errorType;
@@ -96,7 +96,7 @@ bool Int8::genCode( GenCodeContext & ) const
 	return false;
 }
 
-Type * Int8::semCheck( SemCheckContext & ) const 
+const Type * Int8::semCheck( SemCheckContext & ) const 
 {
 	TODO // semCheck
 	return errorType;
@@ -110,7 +110,7 @@ bool Int16::genCode( GenCodeContext & ) const
 	return false;
 }
 
-Type * Int16::semCheck( SemCheckContext & ) const 
+const Type * Int16::semCheck( SemCheckContext & ) const 
 {
 	TODO // semCheck
 	return errorType;
@@ -124,10 +124,9 @@ bool Int32::genCode( GenCodeContext & ) const
 	return false;
 }
 
-Type * Int32::semCheck( SemCheckContext & ) const 
+const Type * Int32::semCheck( SemCheckContext & ) const 
 {
-	TODO // semCheck
-	return errorType;
+	return new IntegerType();
 }
 
 ///////////////////////////////////////////////////////////////////
@@ -138,7 +137,7 @@ bool Int64::genCode( GenCodeContext & ) const
 	return false;
 }
 
-Type * Int64::semCheck( SemCheckContext & ) const 
+const Type * Int64::semCheck( SemCheckContext & ) const 
 {
 	TODO // semCheck
 	return errorType;
@@ -152,7 +151,7 @@ bool Int128::genCode( GenCodeContext & ) const
 	return false;
 }
 
-Type * Int128::semCheck( SemCheckContext & ) const 
+const Type * Int128::semCheck( SemCheckContext & ) const 
 {
 	TODO // semCheck
 	return errorType;
@@ -166,7 +165,7 @@ bool Uint8::genCode( GenCodeContext & ) const
 	return false;
 }
 
-Type * Uint8::semCheck( SemCheckContext & ) const 
+const Type * Uint8::semCheck( SemCheckContext & ) const 
 {
 	TODO // semCheck
 	return errorType;
@@ -180,7 +179,7 @@ bool Uint16::genCode( GenCodeContext & ) const
 	return false;
 }
 
-Type * Uint16::semCheck( SemCheckContext & ) const 
+const Type * Uint16::semCheck( SemCheckContext & ) const 
 {
 	TODO // semCheck
 	return errorType;
@@ -194,7 +193,7 @@ bool Uint32::genCode( GenCodeContext & ) const
 	return false;
 }
 
-Type * Uint32::semCheck( SemCheckContext & ) const 
+const Type * Uint32::semCheck( SemCheckContext & ) const 
 {
 	TODO // semCheck
 	return errorType;
@@ -208,7 +207,7 @@ bool Uint64::genCode( GenCodeContext & ) const
 	return false;
 }
 
-Type * Uint64::semCheck( SemCheckContext & ) const 
+const Type * Uint64::semCheck( SemCheckContext & ) const 
 {
 	TODO // semCheck
 	return errorType;
@@ -222,7 +221,7 @@ bool Uint128::genCode( GenCodeContext & ) const
 	return false;
 }
 
-Type * Uint128::semCheck( SemCheckContext & ) const 
+const Type * Uint128::semCheck( SemCheckContext & ) const 
 {
 	TODO // semCheck
 	return errorType;
@@ -230,58 +229,58 @@ Type * Uint128::semCheck( SemCheckContext & ) const
 
 ///////////////////////////////////////////////////////////////////
 
-bool IntegerType::eqCompareTo( Type * t ) const
+bool IntegerType::eqCompareTo( const Type * t ) const
 {
-	return (nullptr != dynamic_cast<ComplexType *>(t) ) ||
-		(nullptr != dynamic_cast<Float64Type *>(t) ) ||
-		(nullptr != dynamic_cast<IntegerType *>(t) ) ||
-		(nullptr != dynamic_cast<RationalType *>(t) ) ||
-		(nullptr != dynamic_cast<RealType *>(t) );
+	return (nullptr != dynamic_cast<const ComplexType *>(t) ) ||
+		(nullptr != dynamic_cast<const Float64Type *>(t) ) ||
+		(nullptr != dynamic_cast<const IntegerType *>(t) ) ||
+		(nullptr != dynamic_cast<const RationalType *>(t) ) ||
+		(nullptr != dynamic_cast<const RealType *>(t) );
 }
 
-bool IntegerType::compareTo( Type * t )  const
+bool IntegerType::compareTo( const Type * t )  const
 {
-	return (nullptr != dynamic_cast<ComplexType *>(t) ) ||
-		(nullptr != dynamic_cast<Float64Type *>(t) ) ||
-		(nullptr != dynamic_cast<IntegerType *>(t) ) ||
-		(nullptr != dynamic_cast<RationalType *>(t) ) ||
-		(nullptr != dynamic_cast<RealType *>(t) );
+	return (nullptr != dynamic_cast<const ComplexType *>(t) ) ||
+		(nullptr != dynamic_cast<const Float64Type *>(t) ) ||
+		(nullptr != dynamic_cast<const IntegerType *>(t) ) ||
+		(nullptr != dynamic_cast<const RationalType *>(t) ) ||
+		(nullptr != dynamic_cast<const RealType *>(t) );
 }
 
-bool IntegerType::assignableTo( Type * t ) const
+bool IntegerType::assignableTo( const Type * t ) const
 {
-	return (nullptr != dynamic_cast<ComplexType *>(t) ) ||
-		(nullptr != dynamic_cast<Float64Type *>(t) ) ||
-		(nullptr != dynamic_cast<IntegerType *>(t) ) ||
-		(nullptr != dynamic_cast<RationalType *>(t) ) ||
-		(nullptr != dynamic_cast<RealType *>(t) );
+	return (nullptr != dynamic_cast<const ComplexType *>(t) ) ||
+		(nullptr != dynamic_cast<const Float64Type *>(t) ) ||
+		(nullptr != dynamic_cast<const IntegerType *>(t) ) ||
+		(nullptr != dynamic_cast<const RationalType *>(t) ) ||
+		(nullptr != dynamic_cast<const RealType *>(t) );
 }
 
 ///////////////////////////////////////////////////////////////////
 
-bool NaturalType::eqCompareTo( Type * t ) const
+bool NaturalType::eqCompareTo( const Type * t ) const
 {
-	return (nullptr != dynamic_cast<ComplexType *>(t) ) ||
-		(nullptr != dynamic_cast<Float64Type *>(t) ) ||
-		(nullptr != dynamic_cast<IntegerType *>(t) ) ||
-		(nullptr != dynamic_cast<RationalType *>(t) ) ||
-		(nullptr != dynamic_cast<RealType *>(t) );
+	return (nullptr != dynamic_cast<const ComplexType *>(t) ) ||
+		(nullptr != dynamic_cast<const Float64Type *>(t) ) ||
+		(nullptr != dynamic_cast<const IntegerType *>(t) ) ||
+		(nullptr != dynamic_cast<const RationalType *>(t) ) ||
+		(nullptr != dynamic_cast<const RealType *>(t) );
 }
 
-bool NaturalType::compareTo( Type * t )  const
+bool NaturalType::compareTo( const Type * t )  const
 {
-	return (nullptr != dynamic_cast<ComplexType *>(t) ) ||
-		(nullptr != dynamic_cast<Float64Type *>(t) ) ||
-		(nullptr != dynamic_cast<IntegerType *>(t) ) ||
-		(nullptr != dynamic_cast<RationalType *>(t) ) ||
-		(nullptr != dynamic_cast<RealType *>(t) );
+	return (nullptr != dynamic_cast<const ComplexType *>(t) ) ||
+		(nullptr != dynamic_cast<const Float64Type *>(t) ) ||
+		(nullptr != dynamic_cast<const IntegerType *>(t) ) ||
+		(nullptr != dynamic_cast<const RationalType *>(t) ) ||
+		(nullptr != dynamic_cast<const RealType *>(t) );
 }
 
-bool NaturalType::assignableTo( Type * t ) const
+bool NaturalType::assignableTo( const Type * t ) const
 {
-	return (nullptr != dynamic_cast<ComplexType *>(t) ) ||
-		(nullptr != dynamic_cast<Float64Type *>(t) ) ||
-		(nullptr != dynamic_cast<IntegerType *>(t) ) ||
-		(nullptr != dynamic_cast<RationalType *>(t) ) ||
-		(nullptr != dynamic_cast<RealType *>(t) );
+	return (nullptr != dynamic_cast<const ComplexType *>(t) ) ||
+		(nullptr != dynamic_cast<const Float64Type *>(t) ) ||
+		(nullptr != dynamic_cast<const IntegerType *>(t) ) ||
+		(nullptr != dynamic_cast<const RationalType *>(t) ) ||
+		(nullptr != dynamic_cast<const RealType *>(t) );
 }

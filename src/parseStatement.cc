@@ -36,14 +36,11 @@ PENTER
 				// statement as a declaration
 				if( next.isId())
 				{
-					VarDef * vd = nullptr;
-					Executable * ex = nullptr;
 				  pushLookahead(next);
-					rc = parseVarFuncDef( val, &vd, &ex );
-					if( ex )
-						*statement = ex;
-					else
-						*statement = vd;
+					
+					Definition * def = nullptr;
+					rc = parseVarFuncDef( val, &def );
+					*statement = def;
 				}
 				else
 				{
@@ -170,10 +167,15 @@ PENTER
 
 		case ID::Z:			// Z
 		{
-			VarDef * vd;
-			Executable * ex;
-			rc = parseVarFuncDef( val, &vd, &ex );
-			*statement = ex;
+			Definition * def = nullptr;
+
+			rc = parseVarFuncDef( val, &def );
+			if(rc)
+				*statement = def;
+			else
+			{
+				TODO
+			}
 			break;
 		}
 	

@@ -1,8 +1,8 @@
 #include "matrix.h"
 
-bool MatrixType::eqCompareTo( Type * t ) const
+bool MatrixType::eqCompareTo( const Type * t ) const
 {
-	MatrixType * mt = dynamic_cast<MatrixType *>(t);
+	const MatrixType * mt = dynamic_cast<const MatrixType *>(t);
 
 	if( mt == nullptr )
 		return false;
@@ -11,9 +11,9 @@ bool MatrixType::eqCompareTo( Type * t ) const
 	return false;
 }
 
-bool MatrixType::compareTo( Type * t )  const
+bool MatrixType::compareTo( const Type * t )  const
 {
-	MatrixType * mt = dynamic_cast<MatrixType *>(t);
+	const MatrixType * mt = dynamic_cast<const MatrixType *>(t);
 
 	if( mt == nullptr )
 		return false;
@@ -22,9 +22,9 @@ bool MatrixType::compareTo( Type * t )  const
 	return false;
 }
 
-bool MatrixType::assignableTo( Type * t ) const
+bool MatrixType::assignableTo( const Type * t ) const
 {
-	MatrixType * mt = dynamic_cast<MatrixType *>(t);
+	const MatrixType * mt = dynamic_cast<const MatrixType *>(t);
 
 	if( mt == nullptr )
 		return false;

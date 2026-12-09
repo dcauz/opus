@@ -11,7 +11,7 @@ bool Date::genCode( GenCodeContext & ) const
 	return false;
 }
 
-Type * Date::semCheck( SemCheckContext & ) const
+const Type * Date::semCheck( SemCheckContext & ) const
 {
 	TODO
 	return errorType;
@@ -19,19 +19,19 @@ Type * Date::semCheck( SemCheckContext & ) const
 
 ///////////////////////////////////////////////////////////
 
-bool DateType::eqCompareTo( Type * ) const
+bool DateType::eqCompareTo( const Type * ) const
 {
 	TODO
 	return false;
 }
 
-bool DateType::compareTo( Type * ) const
+bool DateType::compareTo( const Type * ) const
 {
 	TODO
 	return false;
 }
 
-bool DateType::assignableTo( Type * ) const
+bool DateType::assignableTo( const Type * ) const
 {
 	TODO
 	return false;
@@ -49,7 +49,7 @@ bool Year::genCode( GenCodeContext & ) const
 	return false;
 }
 
-Type * Year::semCheck( SemCheckContext & ) const
+const Type * Year::semCheck( SemCheckContext & ) const
 {
 	TODO
 	return errorType;
@@ -67,7 +67,7 @@ bool Month::genCode( GenCodeContext & ) const
 	return false;
 }
 
-Type * Month::semCheck( SemCheckContext & ) const
+const Type * Month::semCheck( SemCheckContext & ) const
 {
 	TODO
 	return errorType;
@@ -85,7 +85,7 @@ bool Day::genCode( GenCodeContext & ) const
 	return false;
 }
 
-Type * Day::semCheck( SemCheckContext & ) const
+const Type * Day::semCheck( SemCheckContext & ) const
 {
 	TODO
 	return errorType;

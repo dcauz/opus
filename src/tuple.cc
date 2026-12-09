@@ -16,7 +16,7 @@ TODO // genCode
 	return false;
 }
 
-Type * Tuple::semCheck( SemCheckContext & ) const
+const Type * Tuple::semCheck( SemCheckContext & ) const
 {
 TODO // semCheck
 	return errorType;

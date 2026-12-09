@@ -10,7 +10,7 @@ public:
 	String( const char * cp ): value_(cp) {}
 
 	bool genCode( GenCodeContext & gcc ) const override;
-	Type * semCheck( SemCheckContext & scc ) const override;
+	const Type * semCheck( SemCheckContext & scc ) const override;
 
 	friend bool operator < ( const String &, const String & );
 	friend bool operator > ( const String &, const String & );
@@ -37,9 +37,9 @@ class StringType: public Type
 {
 public:
 
-    bool eqCompareTo( Type * ) const override;
-    bool compareTo( Type * ) const override;
-    bool assignableTo( Type * ) const override;
+    bool eqCompareTo( const Type * ) const override;
+    bool compareTo( const Type * ) const override;
+    bool assignableTo( const Type * ) const override;
 };
 
 
@@ -50,7 +50,7 @@ public:
 	virtual ~LString() { delete value_; }
 
 	bool genCode( GenCodeContext & gcc ) const override;
-	Type * semCheck( SemCheckContext & scc ) const override;
+	const Type * semCheck( SemCheckContext & scc ) const override;
 
 	friend bool operator < ( const LString &, const LString & );
 	friend bool operator > ( const LString &, const LString & );
@@ -78,9 +78,9 @@ class LStringType: public Type
 {
 public:
 
-    bool eqCompareTo( Type * ) const override;
-    bool compareTo( Type * ) const override;
-    bool assignableTo( Type * ) const override;
+    bool eqCompareTo( const Type * ) const override;
+    bool compareTo( const Type * ) const override;
+    bool assignableTo( const Type * ) const override;
 };
 
 
@@ -91,7 +91,7 @@ public:
 	~LTString() = default;
 
 	bool genCode( GenCodeContext & gcc ) const override;
-	Type * semCheck( SemCheckContext & scc ) const override;
+	const Type * semCheck( SemCheckContext & scc ) const override;
 
 	friend bool operator < ( const LTString &, const LTString & );
 	friend bool operator > ( const LTString &, const LTString & );
@@ -119,7 +119,7 @@ class LTStringType: public Type
 {
 public:
 
-    bool eqCompareTo( Type * ) const override;
-    bool compareTo( Type * ) const override;
-    bool assignableTo( Type * ) const override;
+    bool eqCompareTo( const Type * ) const override;
+    bool compareTo( const Type * ) const override;
+    bool assignableTo( const Type * ) const override;
 };

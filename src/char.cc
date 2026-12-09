@@ -10,24 +10,24 @@ bool Char::genCode( GenCodeContext & ) const
     return false;
 }
 
-Type * Char::semCheck( SemCheckContext & ) const
+const Type * Char::semCheck( SemCheckContext & ) const
 {
  TODO // semCheck
     return errorType;
 }
 
-bool CharType::eqCompareTo( Type * t ) const
+bool CharType::eqCompareTo( const Type * t ) const
 {
-    return dynamic_cast<CharType *>(t) != nullptr;
+    return dynamic_cast<const CharType *>(t) != nullptr;
 }
 
-bool CharType::compareTo( Type * t )  const
+bool CharType::compareTo( const Type * t )  const
 {
-    return dynamic_cast<CharType *>(t) != nullptr;
+    return dynamic_cast<const CharType *>(t) != nullptr;
 }
 
-bool CharType::assignableTo( Type * t ) const
+bool CharType::assignableTo( const Type * t ) const
 {
-    return dynamic_cast<CharType *>(t) != nullptr;
+    return dynamic_cast<const CharType *>(t) != nullptr;
 }
 

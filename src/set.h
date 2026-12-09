@@ -9,9 +9,9 @@ class SetType: public CollectionType
 public:
 	SetType( Type * ele ):CollectionType(ele) {}
 
-    bool eqCompareTo( Type * ) const override;
-    bool compareTo( Type * ) const override;
-    bool assignableTo( Type * ) const override;
+    bool eqCompareTo( const Type * ) const override;
+    bool compareTo( const Type * ) const override;
+    bool assignableTo( const Type * ) const override;
 };
 
 class Set: public Value
@@ -20,7 +20,7 @@ public:
 	Set( std::vector<Value *> * );
 
 	bool genCode( GenCodeContext & gcc ) const override;
-	Type * semCheck( SemCheckContext & scc ) const override;
+	const Type * semCheck( SemCheckContext & scc ) const override;
 
 private:
 	std::vector<Value *> * values_;

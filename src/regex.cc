@@ -3,23 +3,23 @@
 
 sp<RegExpType>	regexType(new RegExpType);
 
-bool RegExpType::eqCompareTo( Type * t ) const
+bool RegExpType::eqCompareTo( const Type * t ) const
 {
-	RegExpType * re = dynamic_cast<RegExpType *>(t);
+	const RegExpType * re = dynamic_cast<const RegExpType *>(t);
 
 	return nullptr != re;
 }
 
-bool RegExpType::compareTo( Type * t )  const
+bool RegExpType::compareTo( const Type * t )  const
 {
-	RegExpType * re = dynamic_cast<RegExpType *>(t);
+	const RegExpType * re = dynamic_cast<const RegExpType *>(t);
 
 	return nullptr != re;
 }
 
-bool RegExpType::assignableTo( Type * t ) const
+bool RegExpType::assignableTo( const Type * t ) const
 {
-	RegExpType * re = dynamic_cast<RegExpType *>(t);
+	const RegExpType * re = dynamic_cast<const RegExpType *>(t);
 
 	return nullptr != re;
 }
@@ -33,7 +33,7 @@ bool RegExp::genCode( GenCodeContext & ) const
 	return false;
 }
 
-Type * RegExp::semCheck( SemCheckContext & ) const
+const Type * RegExp::semCheck( SemCheckContext & ) const
 {
 	TODO
 	 return errorType;

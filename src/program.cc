@@ -39,7 +39,7 @@ bool Program::semCheck() const
 	while( i != e )
 	{
 		Statement * def = *i;
-		Type * type = def->semCheck( context );
+		const Type * type = def->semCheck( context );
 		if( type == errorType )
 			return false;
 

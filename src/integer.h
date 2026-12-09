@@ -17,7 +17,7 @@ public:
 	~Int8() {}
 
 	bool genCode( GenCodeContext & gcc ) const override;
-	Type * semCheck( SemCheckContext & scc ) const override;
+	const Type * semCheck( SemCheckContext & scc ) const override;
 
 private:
 	signed char	data_;
@@ -30,7 +30,7 @@ public:
 	~Uint8() {}
 
 	bool genCode( GenCodeContext & gcc ) const override;
-	Type * semCheck( SemCheckContext & scc ) const override;
+	const Type * semCheck( SemCheckContext & scc ) const override;
 
 private:
 	unsigned char	data_;
@@ -43,7 +43,7 @@ public:
 	~Int16() {}
 
 	bool genCode( GenCodeContext & gcc ) const override;
-	Type * semCheck( SemCheckContext & scc ) const override;
+	const Type * semCheck( SemCheckContext & scc ) const override;
 
 private:
 	short	data_;
@@ -56,7 +56,7 @@ public:
 	~Uint16() {}
 
 	bool genCode( GenCodeContext & gcc ) const override;
-	Type * semCheck( SemCheckContext & scc ) const override;
+	const Type * semCheck( SemCheckContext & scc ) const override;
 
 private:
 	unsigned short	data_;
@@ -68,7 +68,7 @@ public:
 	Int32( int i ): data_(i) {}
 
 	bool genCode( GenCodeContext & gcc ) const override;
-	Type * semCheck( SemCheckContext & scc ) const override;
+	const Type * semCheck( SemCheckContext & scc ) const override;
 
 private:
 	int	data_;
@@ -80,7 +80,7 @@ public:
 	Uint32( int i ): data_(i) {}
 
 	bool genCode( GenCodeContext & gcc ) const override;
-	Type * semCheck( SemCheckContext & scc ) const override;
+	const Type * semCheck( SemCheckContext & scc ) const override;
 
 private:
 	unsigned int	data_;
@@ -92,7 +92,7 @@ public:
 	Int64( long long ll ): data_(ll) {}
 
 	bool genCode( GenCodeContext & gcc ) const override;
-	Type * semCheck( SemCheckContext & scc ) const override;
+	const Type * semCheck( SemCheckContext & scc ) const override;
 private:
 	long long	data_;
 };
@@ -103,7 +103,7 @@ public:
 	Uint64( long long ll ): data_(ll) {}
 
 	bool genCode( GenCodeContext & gcc ) const override;
-	Type * semCheck( SemCheckContext & scc ) const override;
+	const Type * semCheck( SemCheckContext & scc ) const override;
 private:
 	unsigned long long	data_;
 };
@@ -114,7 +114,7 @@ public:
 	Int128( __int128_t l ): data_(l) {}
 
 	bool genCode( GenCodeContext & gcc ) const override;
-	Type * semCheck( SemCheckContext & scc ) const override;
+	const Type * semCheck( SemCheckContext & scc ) const override;
 private:
 	__int128_t data_;
 };
@@ -125,7 +125,7 @@ public:
 	Uint128( __uint128_t l ): data_(l) {}
 
 	bool genCode( GenCodeContext & gcc ) const override;
-	Type * semCheck( SemCheckContext & scc ) const override;
+	const Type * semCheck( SemCheckContext & scc ) const override;
 private:
 	__uint128_t data_;
 };
@@ -147,7 +147,7 @@ public:
 	~Integer();
 
 	bool genCode( GenCodeContext & gcc ) const override;
-	Type * semCheck( SemCheckContext & scc ) const override;
+	const Type * semCheck( SemCheckContext & scc ) const override;
 
 	void addChunk( const char * start, const char * end );
 
@@ -162,17 +162,17 @@ template <int B> class InType : public Type
 public:
 	InType() {}
 
-    bool eqCompareTo( Type * ) const override
+    bool eqCompareTo( const Type * ) const override
 	{
       TODO
       return false;
     }
-    bool compareTo( Type * ) const override
+    bool compareTo( const Type * ) const override
 	{
       TODO
       return false;
     }
-    bool assignableTo( Type * ) const override
+    bool assignableTo( const Type * ) const override
 	{
       TODO
       return false;
@@ -186,17 +186,17 @@ template <int B> class UnType : public Type
 public:
 	UnType() {}
 
-    bool eqCompareTo( Type * ) const override
+    bool eqCompareTo( const Type * ) const override
 	{
       TODO
       return false;
     }
-    bool compareTo( Type * ) const override
+    bool compareTo( const Type * ) const override
 	{
       TODO
       return false;
     }
-    bool assignableTo( Type * ) const override
+    bool assignableTo( const Type * ) const override
 	{
       TODO
       return false;
@@ -210,17 +210,17 @@ template <int B> class NnType : public Type
 public:
 	NnType() {}
 
-    bool eqCompareTo( Type * ) const override
+    bool eqCompareTo( const Type * ) const override
 	{
       TODO
       return false;
     }
-    bool compareTo( Type * ) const override
+    bool compareTo( const Type * ) const override
 	{
       TODO
       return false;
     }
-    bool assignableTo( Type * ) const override
+    bool assignableTo( const Type * ) const override
 	{
       TODO
       return false;
@@ -234,17 +234,17 @@ template <int B> class ZnType : public Type
 public:
 	ZnType() {}
 
-    bool eqCompareTo( Type * ) const override
+    bool eqCompareTo( const Type * ) const override
 	{
       TODO
       return false;
     }
-    bool compareTo( Type * ) const override
+    bool compareTo( const Type * ) const override
 	{
       TODO
       return false;
     }
-    bool assignableTo( Type * ) const override
+    bool assignableTo( const Type * ) const override
 	{
       TODO
       return false;
@@ -261,10 +261,9 @@ public:
 	IntegerType( int64_t );
 	IntegerType( const Integer & );
 
-    bool eqCompareTo( Type * ) const override;
-    bool compareTo( Type * ) const override;
-    bool assignableTo( Type * ) const override;
-
+    bool eqCompareTo( const Type * ) const override;
+    bool compareTo( const Type * ) const override;
+    bool assignableTo( const Type * ) const override;
 };
 
 class NaturalType : public Type
@@ -275,8 +274,7 @@ public:
 	NaturalType( int64_t );
 	NaturalType( const Integer & );
 
-    bool eqCompareTo( Type * ) const override;
-    bool compareTo( Type * ) const override;
-    bool assignableTo( Type * ) const override;
-
+    bool eqCompareTo( const Type * ) const override;
+    bool compareTo( const Type * ) const override;
+    bool assignableTo( const Type * ) const override;
 };

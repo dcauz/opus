@@ -58,7 +58,7 @@ PENTER
 			else if( token.id() == ID::COLON || token.id() == ID::RPAREN )
 			{
 		   	Type * type;
-		   	*varDef = new VarDef( token.line(), token.column(), type, name.c_str(), 0 );
+		   	*varDef = new VarDef( token.line(), token.column(), type, name.c_str() );
 		   	return true;
 			}
 			else
@@ -81,7 +81,7 @@ PENTER
 			else
 			{
 		  	Type * type;
-		  	*varDef = new VarDef( token.line(), token.column(), type, name.c_str(), 0, expr );
+		  	*varDef = new VarDef( token.line(), token.column(), type, name.c_str(), expr );
 		   	return true;
 			}
       dumpToken( __FILE__, __LINE__, token );

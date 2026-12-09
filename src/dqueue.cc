@@ -1,18 +1,18 @@
 #include "dqueue.h"
 
-bool DQueueType::eqCompareTo( Type * ) const
+bool DQueueType::eqCompareTo( const Type * ) const
 {
 	TODO // comp/assign
 	return false;
 }
 
-bool DQueueType::compareTo( Type * )  const
+bool DQueueType::compareTo( const Type * )  const
 {
 	TODO // comp/assign
 	return false;
 }
 
-bool DQueueType::assignableTo( Type * ) const
+bool DQueueType::assignableTo( const Type * ) const
 {
 	TODO // comp/assign
 	return false;

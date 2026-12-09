@@ -31,14 +31,14 @@ bool UnknownRef::genCode( GenCodeContext & ) const
   return false;
 }
 
-Type * UnknownRef::semCheck( SemCheckContext & ) const
+const Type * UnknownRef::semCheck( SemCheckContext & ) const
 {
   TODO // semCheck
   return errorType;
 }
 
 
-Type * Range::semCheck( SemCheckContext & ) const 
+const Type * Range::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
@@ -52,7 +52,7 @@ bool Range::genCode( GenCodeContext & ) const
 
 ////////////////////////////////////////////////////////
 
-Type * ListLit::semCheck( SemCheckContext & ) const 
+const Type * ListLit::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
@@ -66,7 +66,7 @@ bool ListLit::genCode( GenCodeContext & ) const
 
 ////////////////////////////////////////////////////////
 
-Type * As::semCheck( SemCheckContext & ) const 
+const Type * As::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
@@ -80,7 +80,7 @@ bool As::genCode( GenCodeContext & ) const
 
 ////////////////////////////////////////////////////////
 
-Type * Alignas::semCheck( SemCheckContext & ) const 
+const Type * Alignas::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
@@ -94,7 +94,7 @@ bool Alignas::genCode( GenCodeContext & ) const
 
 ////////////////////////////////////////////////////////
 
-Type * Alignof::semCheck( SemCheckContext & ) const 
+const Type * Alignof::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
@@ -108,7 +108,7 @@ bool Alignof::genCode( GenCodeContext & ) const
 
 ////////////////////////////////////////////////////////
 
-Type * Apply::semCheck( SemCheckContext & ) const 
+const Type * Apply::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
@@ -122,7 +122,7 @@ bool Apply::genCode( GenCodeContext & ) const
 
 ////////////////////////////////////////////////////////
 
-Type * Async::semCheck( SemCheckContext & ) const 
+const Type * Async::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
@@ -136,7 +136,7 @@ bool Async::genCode( GenCodeContext & ) const
 
 ////////////////////////////////////////////////////////
 
-Type * Co_await::semCheck( SemCheckContext & ) const 
+const Type * Co_await::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
@@ -150,7 +150,7 @@ bool Co_await::genCode( GenCodeContext & ) const
 
 ////////////////////////////////////////////////////////
 
-Type * Co_yield::semCheck( SemCheckContext & ) const 
+const Type * Co_yield::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
@@ -164,7 +164,7 @@ bool Co_yield::genCode( GenCodeContext & ) const
 
 ////////////////////////////////////////////////////////
 
-Type * Eval::semCheck( SemCheckContext & ) const 
+const Type * Eval::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
@@ -178,7 +178,7 @@ bool Eval::genCode( GenCodeContext & ) const
 
 ////////////////////////////////////////////////////////
 
-Type * Filter::semCheck( SemCheckContext & ) const 
+const Type * Filter::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
@@ -192,7 +192,7 @@ bool Filter::genCode( GenCodeContext & ) const
 
 ////////////////////////////////////////////////////////
 
-Type * Lambda::semCheck( SemCheckContext & ) const 
+const Type * Lambda::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
@@ -206,7 +206,7 @@ bool Lambda::genCode( GenCodeContext & ) const
 
 ////////////////////////////////////////////////////////
 
-Type * Lazy::semCheck( SemCheckContext & ) const 
+const Type * Lazy::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
@@ -220,7 +220,7 @@ bool Lazy::genCode( GenCodeContext & ) const
 
 ////////////////////////////////////////////////////////
 
-Type * New::semCheck( SemCheckContext & ) const 
+const Type * New::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
@@ -234,7 +234,7 @@ bool New::genCode( GenCodeContext & ) const
 
 ////////////////////////////////////////////////////////
 
-Type * Reduce::semCheck( SemCheckContext & ) const 
+const Type * Reduce::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
@@ -248,7 +248,7 @@ bool Reduce::genCode( GenCodeContext & ) const
 
 ////////////////////////////////////////////////////////
 
-Type * Where::semCheck( SemCheckContext & ) const 
+const Type * Where::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
@@ -262,468 +262,468 @@ bool Where::genCode( GenCodeContext & ) const
 
 ////////////////////////////////////////////////////////
 
-Type * Select::semCheck( SemCheckContext & ) const 
+const Type * Select::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * FuncCall::semCheck( SemCheckContext & ) const 
+const Type * FuncCall::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * Name::semCheck( SemCheckContext & ) const 
+const Type * Name::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * Distinct::semCheck( SemCheckContext & ) const 
+const Type * Distinct::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * OrderBy::semCheck( SemCheckContext & ) const 
+const Type * OrderBy::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * Assign::semCheck( SemCheckContext & ) const 
+const Type * Assign::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * Add::semCheck( SemCheckContext & ) const 
+const Type * Add::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * ShiftL::semCheck( SemCheckContext & ) const 
+const Type * ShiftL::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * ShiftR::semCheck( SemCheckContext & ) const 
+const Type * ShiftR::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * Sub::semCheck( SemCheckContext & ) const 
+const Type * Sub::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * Mul::semCheck( SemCheckContext & ) const 
+const Type * Mul::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * Exponent::semCheck( SemCheckContext & ) const 
+const Type * Exponent::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * MPow::semCheck( SemCheckContext & ) const 
+const Type * MPow::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * PowAssign::semCheck( SemCheckContext & ) const 
+const Type * PowAssign::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * MPowAssign::semCheck( SemCheckContext & ) const 
+const Type * MPowAssign::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * ParamAssign::semCheck( SemCheckContext & ) const 
+const Type * ParamAssign::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * SpaceShip::semCheck( SemCheckContext & ) const 
+const Type * SpaceShip::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * Div::semCheck( SemCheckContext & ) const 
+const Type * Div::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * MDiv::semCheck( SemCheckContext & ) const 
+const Type * MDiv::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * MDivAssign::semCheck( SemCheckContext & ) const 
+const Type * MDivAssign::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * SLftAssign::semCheck( SemCheckContext & ) const 
+const Type * SLftAssign::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * SRghtAssign::semCheck( SemCheckContext & ) const 
+const Type * SRghtAssign::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * Mod::semCheck( SemCheckContext & ) const 
+const Type * Mod::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * NotEq::semCheck( SemCheckContext & ) const 
+const Type * NotEq::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * Eq::semCheck( SemCheckContext & ) const 
+const Type * Eq::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * RegExpMatch::semCheck( SemCheckContext & ) const 
+const Type * RegExpMatch::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * GreaterEq::semCheck( SemCheckContext & ) const 
+const Type * GreaterEq::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * Greater::semCheck( SemCheckContext & ) const 
+const Type * Greater::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * LessEq::semCheck( SemCheckContext & ) const 
+const Type * LessEq::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * Less::semCheck( SemCheckContext & ) const 
+const Type * Less::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * Dot::semCheck( SemCheckContext & ) const 
+const Type * Dot::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * Ptr::semCheck( SemCheckContext & ) const 
+const Type * Ptr::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * PtrMem::semCheck( SemCheckContext & ) const 
+const Type * PtrMem::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * DotMem::semCheck( SemCheckContext & ) const 
+const Type * DotMem::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * AddAssign::semCheck( SemCheckContext & ) const 
+const Type * AddAssign::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * SubAssign::semCheck( SemCheckContext & ) const 
+const Type * SubAssign::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * MulAssign::semCheck( SemCheckContext & ) const 
+const Type * MulAssign::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * XPrdAssign::semCheck( SemCheckContext & ) const 
+const Type * XPrdAssign::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * DPrdAssign::semCheck( SemCheckContext & ) const 
+const Type * DPrdAssign::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * BNotAssign::semCheck( SemCheckContext & ) const 
+const Type * BNotAssign::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * CrossProd::semCheck( SemCheckContext & ) const 
+const Type * CrossProd::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * DotProd::semCheck( SemCheckContext & ) const 
+const Type * DotProd::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * DivAssign::semCheck( SemCheckContext & ) const 
+const Type * DivAssign::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * ModAssign::semCheck( SemCheckContext & ) const 
+const Type * ModAssign::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * AndAssign::semCheck( SemCheckContext & ) const 
+const Type * AndAssign::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * BAndAssign::semCheck( SemCheckContext & ) const 
+const Type * BAndAssign::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * OrAssign::semCheck( SemCheckContext & ) const 
+const Type * OrAssign::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * BOrAssign::semCheck( SemCheckContext & ) const 
+const Type * BOrAssign::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * XorAssign::semCheck( SemCheckContext & ) const 
+const Type * XorAssign::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * BXorAssign::semCheck( SemCheckContext & ) const 
+const Type * BXorAssign::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * In::semCheck( SemCheckContext & ) const 
+const Type * In::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * Or::semCheck( SemCheckContext & ) const 
+const Type * Or::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * Lor::semCheck( SemCheckContext & ) const 
+const Type * Lor::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * Xor::semCheck( SemCheckContext & ) const 
+const Type * Xor::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * BXor::semCheck( SemCheckContext & ) const 
+const Type * BXor::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * And::semCheck( SemCheckContext & ) const 
+const Type * And::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * Land::semCheck( SemCheckContext & ) const 
+const Type * Land::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * Index::semCheck( SemCheckContext & ) const 
+const Type * Index::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * Factorial::semCheck( SemCheckContext & ) const 
+const Type * Factorial::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * Inc::semCheck( SemCheckContext & ) const 
+const Type * Inc::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * Dec::semCheck( SemCheckContext & ) const 
+const Type * Dec::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * PostInc::semCheck( SemCheckContext & ) const 
+const Type * PostInc::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * PostDec::semCheck( SemCheckContext & ) const 
+const Type * PostDec::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * Lnot::semCheck( SemCheckContext & ) const 
+const Type * Lnot::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * Throw::semCheck( SemCheckContext & scc ) const 
+const Type * Throw::semCheck( SemCheckContext & scc ) const 
 {
   return operand_->semCheck( scc );
 }
 
-Type * Not::semCheck( SemCheckContext & ) const 
+const Type * Not::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * Deref::semCheck( SemCheckContext & ) const 
+const Type * Deref::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * Minus::semCheck( SemCheckContext & ) const 
+const Type * Minus::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * Plus::semCheck( SemCheckContext & ) const 
+const Type * Plus::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * Conditional::semCheck( SemCheckContext & ) const 
+const Type * Conditional::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * Join::semCheck( SemCheckContext & ) const 
+const Type * Join::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * LeftJoin::semCheck( SemCheckContext & ) const 
+const Type * LeftJoin::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * RightJoin::semCheck( SemCheckContext & ) const 
+const Type * RightJoin::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * OuterJoin::semCheck( SemCheckContext & ) const 
+const Type * OuterJoin::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * IsVoid::semCheck( SemCheckContext & ) const 
+const Type * IsVoid::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * CtorCall::semCheck( SemCheckContext & ) const 
+const Type * CtorCall::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * Delete::semCheck( SemCheckContext & ) const 
+const Type * Delete::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-Type * Sizeof::semCheck( SemCheckContext & ) const 
+const Type * Sizeof::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
@@ -1206,7 +1206,7 @@ bool Literal<Integer *>::genCode( GenCodeContext & gcc ) const
   return value_->genCode( gcc );
 }
 
-Type * Literal<Integer *>::semCheck( SemCheckContext & scc ) const
+const Type * Literal<Integer *>::semCheck( SemCheckContext & scc ) const
 {
   return value_->semCheck( scc );
 }
@@ -1219,7 +1219,7 @@ bool KeyValue::genCode( GenCodeContext & ) const
   return false;
 }
 
-Type * KeyValue::semCheck( SemCheckContext & ) const
+const Type * KeyValue::semCheck( SemCheckContext & ) const
 {
   TODO // semCheck
   return errorType;
@@ -1233,7 +1233,7 @@ bool BNot::genCode( GenCodeContext & ) const
     return false;
 }
 
-Type * BNot::semCheck( SemCheckContext & ) const
+const Type * BNot::semCheck( SemCheckContext & ) const
 {
     TODO // semCheck
     return errorType;
@@ -1247,7 +1247,7 @@ bool Abs::genCode( GenCodeContext & ) const
     return false;
 }
 
-Type * Abs::semCheck( SemCheckContext & ) const
+const Type * Abs::semCheck( SemCheckContext & ) const
 {
     TODO // semCheck
     return errorType;
