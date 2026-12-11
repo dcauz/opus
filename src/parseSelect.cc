@@ -82,7 +82,7 @@ mapping
 
 inline bool isSelectReservedWord( const Token & token )
 {
-	const char * lexium = token.idLexium();
+	const char * lexium = token.str();
 
 	switch( *lexium )
 	{
@@ -196,12 +196,12 @@ PENTER
 	lex( token );
 	if( token.isId() )
 	{
-		string name = token.idLexium();
+		string name = token.str();
 
 		lex( token );
 		if( token.isId() )
 		{
-			const char * lex = token.idLexium();
+			const char * lex = token.str();
 			if( onTerminated )
 			{
 				if( strncmp( lex, "on", 2 ) == 0 )
@@ -285,7 +285,7 @@ PENTER
 		{
 			if( token.isId())
 			{
-				const char * lexium = token.idLexium();
+				const char * lexium = token.str();
 				if( strncmp( lexium, "asc", 3 ) == 0 )
 				{
 					// todo
@@ -298,7 +298,7 @@ PENTER
 					}
 
 					if( isTerminateChar( token.id(), etc ) || 
-						(token.isId() && isTerminateWord( token.idLexium(), STR::OFFSET_FETCH )))
+						(token.isId() && isTerminateWord( token.str(), STR::OFFSET_FETCH )))
 						return true;
 				}
 				else if( strncmp( lexium, "dsc", 3 ) == 0 )
@@ -313,7 +313,7 @@ PENTER
 					}
 
 					if( isTerminateChar( token.id(), etc ) || 
-						(token.isId() && isTerminateWord( token.idLexium(), STR::OFFSET_FETCH )))
+						(token.isId() && isTerminateWord( token.str(), STR::OFFSET_FETCH )))
 						return true;
 				}
 				else	// lexium == OFFSET or FETCH

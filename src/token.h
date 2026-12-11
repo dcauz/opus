@@ -200,13 +200,16 @@ enum class ID : unsigned int
 	LAST_DEFINED_TYPE_NAME,
 
 	FUN_NAME,
+	sFUN_NAME,
+
 	FUNCTION_NAME,
+	sFUNCTION_NAME,
+
 	VARIABLE_NAME,
+	sVARIABLE_NAME,
+
 	ID,
-	SFUN_NAME,
-	SFUNCTION_NAME,
-	SVARIABLE_NAME,
-	SID,
+	sID,
 
 	UNKNOWN_NAME,
 
@@ -225,6 +228,7 @@ enum class ID : unsigned int
 	THIS,
 
 	CHAR_LIT,			// 'x'
+	sCHAR_LIT,		// 'x'
 
 	DATETIME_LIT,	// d"YYYY-MM-DD:HH:MM:SS[:sssssssss]"
 	TIME_LIT,     // t"HH:MM:SS:sssssssss"
@@ -251,14 +255,16 @@ enum class ID : unsigned int
 	N_LIT,        // 1212N
 
 	LSTRING_LIT,  // l"sss"
+	sLSTRING_LIT, // l"sss"
+
 	LTSTRING_LIT, // L"aaa"
-	LSSTRING_LIT, // l"sss"
-	LTSSTRING_LIT,// L"aaa"
+	sLTSTRING_LIT,// L"aaa"
+
 	STRING_LIT,   // "ssss"
-	SSTRING_LIT,  // "ssss"
+	sSTRING_LIT,  // "ssss"
 
 	REGEXP_LIT,   // r"s*"
-	SREGEXP_LIT,  // r"s*"
+	sREGEXP_LIT,  // r"s*"
 
 	SEQ_LIT,			// [ e1, e2, ... ]
 	MSET_LIT,			// { e1, e2, ... }
@@ -322,13 +328,19 @@ enum class ID : unsigned int
 
 	VA_ARGS,
 
-	// error tokens
-	INVALID_NUMBER,
-	INVALID_STRING,
-	ERROR,
-
 	L_COMMENT,
+	sL_COMMENT,
 	ML_COMMENT,
+	sML_COMMENT,
+
+	// error tokens
+	sINVALID_NUMBER,
+	INVALID_NUMBER,
+
+	sINVALID_STRING,
+	INVALID_STRING,
+
+	ERROR,
 
 	///////////////////////////////////////
 	// Type modifiers
@@ -436,15 +448,22 @@ struct Token
 		id_     = ID::F80_LIT;
 		f80_	= ld;
 	}
-	void set( unsigned short l, unsigned short c, ID id, const std::string & lex)
+
+	void set( unsigned short l, unsigned short c, ID sid, ID id, const std::string & lex)
 	{
 		line_   = l;
 		column_ = c;
-		id_     = id;
+
 		if( lex.size() < 16 )
+		{
 			strcpy( shortLex_, lex.c_str());
+			id_ = sid;
+		}
 		else
+		{
 			lexium_= new std::string(lex);
+			id_ = id;
+		}
 	}
 	void set( unsigned short l, unsigned short c, const Date & d )
 	{
@@ -526,64 +545,74 @@ struct Token
 	bool isModifier() const		{ return id_ > ID::FIRST_TYPE_MODIFIER && id_ < ID::LAST_TYPE_MODIFIER; }
 	bool isTypeDecl() const		{ return isType() || isModifier(); }
 	bool isPointer() const		{ return id_ == ID::MUL || id_ == ID::XOR || id_ == ID::ADD; }
-	bool isLongString() const { return id_ == ID::STRING_LIT || id_ == ID::LSTRING_LIT || id_ == ID::LTSTRING_LIT; }
+
+	bool isLongString() const { return 	id_ == ID::FUN_NAME || id_ == ID::FUNCTION_NAME ||
+																			id_ == ID::VARIABLE_NAME || id_ == ID::ID ||
+																			id_ == ID::CHAR_LIT || id_ == ID::LSTRING_LIT ||
+																			id_ == ID::LTSTRING_LIT || id_ == ID::STRING_LIT ||
+																			id_ == ID::L_COMMENT || id_ == ID::ML_COMMENT ||
+																			id_ == ID::REGEXP_LIT ||
+																			id_ == ID::INVALID_NUMBER || id_ == ID::INVALID_STRING; }
+
 	bool isString() const 		{ return	id_ == ID::LSTRING_LIT || id_ == ID::LTSTRING_LIT ||
-																			id_ == ID::LSSTRING_LIT || id_ == ID::LTSSTRING_LIT ||
-																			id_ == ID::STRING_LIT || id_ == ID::SSTRING_LIT; }
+																			id_ == ID::sLSTRING_LIT || id_ == ID::sLTSTRING_LIT ||
+																			id_ == ID::STRING_LIT || id_ == ID::sSTRING_LIT; }
 
-	ID	id() const				{ return id_; }
-	void id( ID newId ) 		{ id_ = newId; }
+	ID	id() const						{ return id_; }
+	void id( ID newId ) 			{ id_ = newId; }
 
-	bool isId() const			{ return id_ == ID::ID || id_ == ID::SID; }
+	bool isId() const					{ return id_ == ID::ID || id_ == ID::sID; }
+	bool isComment() const		{ return	id_ == ID::L_COMMENT || id_ == ID::sL_COMMENT ||
+																			id_ == ID::ML_COMMENT || id_ == ID::sML_COMMENT; }
 
-	bool is_as() const     		{ return id_ == ID::SID && strncmp( shortLex_, "as", 			2 ) == 0; }
-	bool is_asc() const				{ return id_ == ID::SID && strncmp( shortLex_, "asc", 		3 ) == 0; }
-	bool is_by() const				{ return id_ == ID::SID && strncmp( shortLex_, "by", 			2 ) == 0; }
-	bool is_closure() const		{ return id_ == ID::SID && strncmp( shortLex_, "closure", 7 ) == 0; }
-	bool is_column() const		{ return id_ == ID::SID && strncmp( shortLex_, "column", 	6 ) == 0; }
-	bool is_distinct() const	{ return id_ == ID::SID && strncmp( shortLex_, "distinct",8 ) == 0; }
-	bool is_dsc() const				{ return id_ == ID::SID && strncmp( shortLex_, "dsc", 		3 ) == 0; }
-	bool is_extend() const 		{ return id_ == ID::SID && strncmp( shortLex_, "extend", 	6 ) == 0; }
-	bool is_fetch() const			{ return id_ == ID::SID && strncmp( shortLex_, "fetch", 	5 ) == 0; }
-	bool is_first() const			{ return id_ == ID::SID && strncmp( shortLex_, "first", 	5 ) == 0; }
-	bool is_foreign() const		{ return id_ == ID::SID && strncmp( shortLex_, "foreign", 7 ) == 0; }
-	bool is_from() const			{ return id_ == ID::SID && strncmp( shortLex_, "from", 		4 ) == 0; }
-	bool is_full() const			{ return id_ == ID::SID && strncmp( shortLex_, "full", 		4 ) == 0; }
-	bool is_group() const			{ return id_ == ID::SID && strncmp( shortLex_, "group", 	5 ) == 0; }
-	bool is_having() const		{ return id_ == ID::SID && strncmp( shortLex_, "having", 	6 ) == 0; }
-	bool is_header() const		{ return id_ == ID::SID && strncmp( shortLex_, "header", 	6 ) == 0; }
-	bool is_implement() const	{ return id_ == ID::SID && strncmp( shortLex_, "implement",9 ) == 0; }
-	bool is_implicit() const	{ return id_ == ID::SID && strncmp( shortLex_, "implicit",8 ) == 0; }
-	bool is_index() const			{ return id_ == ID::SID && strncmp( shortLex_, "index", 	5 ) == 0; }
-	bool is_inner() const			{ return id_ == ID::SID && strncmp( shortLex_, "inner", 	5 ) == 0; }
-	bool is_into() const			{ return id_ == ID::SID && strncmp( shortLex_, "into", 		4 ) == 0; }
-	bool is_join() const			{ return id_ == ID::SID && strncmp( shortLex_, "join", 		4 ) == 0; }
-	bool is_key() const				{ return id_ == ID::SID && strncmp( shortLex_, "key", 		3 ) == 0; }
-	bool is_left() const			{ return id_ == ID::SID && strncmp( shortLex_, "left", 		4 ) == 0; }
-	bool is_noexcept() const	{ return id_ == ID::SID && strncmp( shortLex_, "noexcept",8 ) == 0; }
-	bool is_offset() const		{ return id_ == ID::SID && strncmp( shortLex_, "offset",	6 ) == 0; }
-	bool is_on() const				{ return id_ == ID::SID && strncmp( shortLex_, "on", 			2 ) == 0; }
-	bool is_only() const			{ return id_ == ID::SID && strncmp( shortLex_, "only", 		4 ) == 0; }
-	bool is_order() const			{ return id_ == ID::SID && strncmp( shortLex_, "order", 	5 ) == 0; }
-	bool is_outer() const			{ return id_ == ID::SID && strncmp( shortLex_, "outer", 	5 ) == 0; }
-	bool is_override() const	{ return id_ == ID::SID && strncmp( shortLex_, "override",8 ) == 0; }
-	bool is_percent() const		{ return id_ == ID::SID && strncmp( shortLex_, "percent", 7 ) == 0; }
-	bool is_primary() const		{ return id_ == ID::SID && strncmp( shortLex_, "primary", 7 ) == 0; }
-	bool is_right() const			{ return id_ == ID::SID && strncmp( shortLex_, "right", 	5 ) == 0; }
-	bool is_row() const				{ return id_ == ID::SID && strncmp( shortLex_, "row", 		3 ) == 0; }
-	bool is_rows() const			{ return id_ == ID::SID && strncmp( shortLex_, "rows", 		4 ) == 0; }
-	bool is_ties() const			{ return id_ == ID::SID && strncmp( shortLex_, "ties", 		4 ) == 0; }
-	bool is_save() const			{ return id_ == ID::SID && strncmp( shortLex_, "save", 		4 ) == 0; }
-	bool is_source() const		{ return id_ == ID::SID && strncmp( shortLex_, "source", 	6 ) == 0; }
-	bool is_top() const				{ return id_ == ID::SID && strncmp( shortLex_, "top", 		3 ) == 0; }
-	bool is_unique() const		{ return id_ == ID::SID && strncmp( shortLex_, "unique", 	6 ) == 0; }
-	bool is_values() const		{ return id_ == ID::SID && strncmp( shortLex_, "values", 	6 ) == 0; }
-	bool is_where() const			{ return id_ == ID::SID && strncmp( shortLex_, "where", 	5 ) == 0; }
-	bool is_with() const			{ return id_ == ID::SID && strncmp( shortLex_, "with", 		4 ) == 0; }
+	bool is_as() const     		{ return id_ == ID::sID && strncmp( shortLex_, "as", 			2 ) == 0; }
+	bool is_asc() const				{ return id_ == ID::sID && strncmp( shortLex_, "asc", 		3 ) == 0; }
+	bool is_by() const				{ return id_ == ID::sID && strncmp( shortLex_, "by", 			2 ) == 0; }
+	bool is_closure() const		{ return id_ == ID::sID && strncmp( shortLex_, "closure", 7 ) == 0; }
+	bool is_column() const		{ return id_ == ID::sID && strncmp( shortLex_, "column", 	6 ) == 0; }
+	bool is_distinct() const	{ return id_ == ID::sID && strncmp( shortLex_, "distinct",8 ) == 0; }
+	bool is_dsc() const				{ return id_ == ID::sID && strncmp( shortLex_, "dsc", 		3 ) == 0; }
+	bool is_extend() const 		{ return id_ == ID::sID && strncmp( shortLex_, "extend", 	6 ) == 0; }
+	bool is_fetch() const			{ return id_ == ID::sID && strncmp( shortLex_, "fetch", 	5 ) == 0; }
+	bool is_first() const			{ return id_ == ID::sID && strncmp( shortLex_, "first", 	5 ) == 0; }
+	bool is_foreign() const		{ return id_ == ID::sID && strncmp( shortLex_, "foreign", 7 ) == 0; }
+	bool is_from() const			{ return id_ == ID::sID && strncmp( shortLex_, "from", 		4 ) == 0; }
+	bool is_full() const			{ return id_ == ID::sID && strncmp( shortLex_, "full", 		4 ) == 0; }
+	bool is_group() const			{ return id_ == ID::sID && strncmp( shortLex_, "group", 	5 ) == 0; }
+	bool is_having() const		{ return id_ == ID::sID && strncmp( shortLex_, "having", 	6 ) == 0; }
+	bool is_header() const		{ return id_ == ID::sID && strncmp( shortLex_, "header", 	6 ) == 0; }
+	bool is_implement() const	{ return id_ == ID::sID && strncmp( shortLex_, "implement",9 ) == 0; }
+	bool is_implicit() const	{ return id_ == ID::sID && strncmp( shortLex_, "implicit",8 ) == 0; }
+	bool is_index() const			{ return id_ == ID::sID && strncmp( shortLex_, "index", 	5 ) == 0; }
+	bool is_inner() const			{ return id_ == ID::sID && strncmp( shortLex_, "inner", 	5 ) == 0; }
+	bool is_into() const			{ return id_ == ID::sID && strncmp( shortLex_, "into", 		4 ) == 0; }
+	bool is_join() const			{ return id_ == ID::sID && strncmp( shortLex_, "join", 		4 ) == 0; }
+	bool is_key() const				{ return id_ == ID::sID && strncmp( shortLex_, "key", 		3 ) == 0; }
+	bool is_left() const			{ return id_ == ID::sID && strncmp( shortLex_, "left", 		4 ) == 0; }
+	bool is_noexcept() const	{ return id_ == ID::sID && strncmp( shortLex_, "noexcept",8 ) == 0; }
+	bool is_offset() const		{ return id_ == ID::sID && strncmp( shortLex_, "offset",	6 ) == 0; }
+	bool is_on() const				{ return id_ == ID::sID && strncmp( shortLex_, "on", 			2 ) == 0; }
+	bool is_only() const			{ return id_ == ID::sID && strncmp( shortLex_, "only", 		4 ) == 0; }
+	bool is_order() const			{ return id_ == ID::sID && strncmp( shortLex_, "order", 	5 ) == 0; }
+	bool is_outer() const			{ return id_ == ID::sID && strncmp( shortLex_, "outer", 	5 ) == 0; }
+	bool is_override() const	{ return id_ == ID::sID && strncmp( shortLex_, "override",8 ) == 0; }
+	bool is_percent() const		{ return id_ == ID::sID && strncmp( shortLex_, "percent", 7 ) == 0; }
+	bool is_primary() const		{ return id_ == ID::sID && strncmp( shortLex_, "primary", 7 ) == 0; }
+	bool is_right() const			{ return id_ == ID::sID && strncmp( shortLex_, "right", 	5 ) == 0; }
+	bool is_row() const				{ return id_ == ID::sID && strncmp( shortLex_, "row", 		3 ) == 0; }
+	bool is_rows() const			{ return id_ == ID::sID && strncmp( shortLex_, "rows", 		4 ) == 0; }
+	bool is_ties() const			{ return id_ == ID::sID && strncmp( shortLex_, "ties", 		4 ) == 0; }
+	bool is_save() const			{ return id_ == ID::sID && strncmp( shortLex_, "save", 		4 ) == 0; }
+	bool is_source() const		{ return id_ == ID::sID && strncmp( shortLex_, "source", 	6 ) == 0; }
+	bool is_top() const				{ return id_ == ID::sID && strncmp( shortLex_, "top", 		3 ) == 0; }
+	bool is_unique() const		{ return id_ == ID::sID && strncmp( shortLex_, "unique", 	6 ) == 0; }
+	bool is_values() const		{ return id_ == ID::sID && strncmp( shortLex_, "values", 	6 ) == 0; }
+	bool is_where() const			{ return id_ == ID::sID && strncmp( shortLex_, "where", 	5 ) == 0; }
+	bool is_with() const			{ return id_ == ID::sID && strncmp( shortLex_, "with", 		4 ) == 0; }
 
-	const char * idLexium() const	{ return id_ == ID::ID ? lexium_->c_str() : shortLex_; }
-	const char * str() const		{ return isLongString() ? lexium_->c_str() : shortLex_; }
-	size_t str_size() const		    { return isLongString() ? lexium_->size() : strlen(shortLex_); }
+	const char * str() const	{ return isLongString() ? lexium_->c_str() : shortLex_; }
+
+	size_t str_size() const		{ return isLongString() ? lexium_->size() : strlen(shortLex_); }
 
 	int8_t   	i8() const	{ return i8_; }
 	uint8_t  	u8() const	{ return u8_; }

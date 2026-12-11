@@ -26,11 +26,13 @@ class ComplexType: public Type
 {
 public:
 
-	ComplexType( const Type * base ): base_(base) {}
+	ComplexType( const Type * base = nullptr ): base_(base) {}
 
-    bool eqCompareTo( const Type * ) const override;
-    bool compareTo( const Type * ) const override;
-    bool assignableTo( const Type * ) const override;
+	bool eqCompareTo( const Type * ) const override;
+	bool compareTo( const Type * ) const override;
+	bool assignableTo( const Type * ) const override;
+
+	bool isNumeric() const final { return true; }
 
 private:
 	const Type	*	base_;

@@ -7,7 +7,7 @@
 class HeapType: public CollectionType
 {
 public:
-	HeapType( Type * ele ):CollectionType(ele) {}
+	HeapType( Type * ele=nullptr ):CollectionType(ele) {}
 
     bool eqCompareTo( const Type * ) const override;
     bool compareTo( const Type * ) const override;

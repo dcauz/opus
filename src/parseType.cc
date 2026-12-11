@@ -2,11 +2,21 @@
 #include "token.h"
 #include "auto.h"
 #include "bool.h"
+#include "char.h"
+#include "complex.h"
 #include "date.h"
 #include "datetime.h"
 #include "float.h"
+#include "graph.h"
+#include "heap.h"
+#include "list.h"
 #include "object.h"
+#include "map.h"
+#include "mmap.h"
+#include "mutex.h"
+#include "rational.h"
 #include "regex.h"
+#include "semaphore.h"
 #include "string.h"
 #include "time.h"
 #include "void.h"
@@ -93,15 +103,28 @@ static Type * getType( Token & token )
 	default:
  		dumpToken( __FILE__, __LINE__, token );
 		TODO
+
 	case ID::AUTO:	type = new AutoType();		break;
+
 	case ID::BOOL:	type = new BoolType();		break;
+
+	case ID::C:			type = new ComplexType();	break;
+	
+	case ID::CHAR:	type = new CharType();		break;
 
 	case ID::DATE:	type = new DateType();		break;
 	case ID::DATETIME:type = new DatetimeType();break;
+	case ID::DLIST:	type = new ListType(true);break;
+
+	case ID::DQUEUE: dumpToken( __FILE__, __LINE__, token ); TODO break;
+	case ID::DURATION: dumpToken( __FILE__, __LINE__, token ); TODO break;
 
 	case ID::F32:		type = new Float32Type();	break;
 	case ID::F64:		type = new Float64Type();	break;
 	case ID::F80:		type = new Float80Type();	break;
+
+	case ID::GRAPH:	type = new GraphType();	break;
+	case ID::HEAP:	type = new HeapType();	break;
 
 	case ID::I0: 		type = new InType<0>();   break;
 	case ID::I1: 		type = new InType<1>();   break;
@@ -139,6 +162,13 @@ static Type * getType( Token & token )
 	case ID::I64:		type = new InType<64>();  break;
 	case ID::I128:	type = new InType<128>(); break;
 
+	case ID::LSTRING:	type = new LStringType();	break;
+	case ID::LTSTRING:type = new LTStringType();	break;
+	case ID::MAP:		type = new MapType();	break;
+	case ID::MMAP:	type = new MultiMapType();	break;
+	case ID::MUTEX:	type = new MutexType();	break;
+
+	case ID::N:			type = new NaturalType();	break;
 	case ID::N0: 		type = new NnType<0>();   break;
 	case ID::N1: 		type = new NnType<1>();   break;
 	case ID::N2: 		type = new NnType<2>();   break;
@@ -174,6 +204,14 @@ static Type * getType( Token & token )
 	case ID::N32:		type = new NnType<32>();  break;
 	case ID::N64:		type = new NnType<64>();  break;
 	case ID::N128:	type = new NnType<128>(); break;
+
+	case ID::OBJECT:type = new ObjectType();	break;
+	case ID::Q:			type = new RationalType();break;
+	case ID::R:			type = new RealType();		break;
+	case ID::REGEXP:type = new RegExpType();	break;
+	case ID::SEMAPHORE:	type = new SemaphoreType();	break;
+	case ID::STRING:type = new StringType(); 	break;
+	case ID::TIME:	type = new TimeType();		break;
 
 	case ID::U0: 		type = new UnType<0>();   break;
 	case ID::U1: 		type = new UnType<1>();   break;
@@ -211,6 +249,9 @@ static Type * getType( Token & token )
 	case ID::U64:		type = new UnType<64>();  break;
 	case ID::U128:	type = new UnType<128>(); break;
 
+	case ID::VOID:	type = new VoidType();		break;
+
+	case ID::Z:			type = new IntegerType();	break;
 	case ID::Z0:		type = new ZnType<0>();		break;
 	case ID::Z1:		type = new ZnType<1>();		break;
 	case ID::Z2:		type = new ZnType<2>();		break;
@@ -247,33 +288,13 @@ static Type * getType( Token & token )
 	case ID::Z64:		type = new ZnType<64>();	break;
 	case ID::Z128:	type = new ZnType<128>();	break;
 
-	case ID::STRING:type = new StringType(); 	break;
-	case ID::N:			type = new NaturalType();	break;
-	case ID::OBJECT:type = new ObjectType();	break;
-	case ID::VOID:	type = new VoidType();		break;
+	case ID::LIST: dumpToken( __FILE__, __LINE__, token ); TODO break;
+	case ID::MSET: dumpToken( __FILE__, __LINE__, token ); TODO break;
+	case ID::PQUEUE: dumpToken( __FILE__, __LINE__, token ); TODO break;
+	case ID::QUEUE: dumpToken( __FILE__, __LINE__, token ); TODO break;
+	case ID::SET: dumpToken( __FILE__, __LINE__, token ); TODO break;
+	case ID::STACK: dumpToken( __FILE__, __LINE__, token ); TODO break;
 
-	case ID::R:			type = new RealType();		break;
-	case ID::REGEXP:type = new RegExpType();	break;
-	case ID::TIME:	type	= new TimeType();		break;
-	case ID::C:
-	case ID::DLIST:
-	case ID::DQUEUE:
-	case ID::DURATION:
-	case ID::LIST:
-	case ID::MSET:
-	case ID::PQUEUE:
-	case ID::QUEUE:
-	case ID::SET:
-	case ID::STACK:
-	case ID::Z:
- 		dumpToken( __FILE__, __LINE__, token );
-		TODO
-		break;
-
-	case ID::Q:
-		dumpToken( __FILE__, __LINE__, token );
-		TODO
-		break;
 	case ID::TYPE_NAME:
  		dumpToken( __FILE__, __LINE__, token );
 		TODO
@@ -304,7 +325,7 @@ PENTER
 
 	if( token.isType() )
 	{
-		// todo handle type
+		*type = getType( token );
 		lex(token);
 	}
 	else

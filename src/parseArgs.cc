@@ -85,7 +85,7 @@ PENTER
 		}
 		else if( lval.id() == ID::ID )
 		{
-			argName = lval.idLexium();
+			argName = lval.str();
 
 			// if new token is =, get initializer
 			lex( lval );

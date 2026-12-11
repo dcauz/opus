@@ -1,7 +1,19 @@
 #pragma once
 
+#include "type.h"
+
+
 class Graph
 {
 public:
 		// TODO
+};
+
+class GraphType : public Type
+{
+public:
+
+	bool eqCompareTo( const Type * ) const override;
+	bool compareTo( const Type * ) const override;
+	bool assignableTo( const Type * ) const override;
 };

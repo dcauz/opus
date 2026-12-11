@@ -301,6 +301,7 @@ public:
 	type_(t),
 	init_(iv)
 	{
+printf( "%s:%d this %p type %p init %p\n", __FILE__, __LINE__, this, t, init_ ); fflush(stdout);
 	}
 
 	bool genCode( GenCodeContext & ) const final;

@@ -124,7 +124,7 @@ PENTER
 				state = assSeen;
 			else if( token.id() == ID::SCOLON )
 			{
-				*def = new VarDef ( s, s, returnType, name.idLexium() );
+				*def = new VarDef ( s, s, returnType, name.str() );
 				return true;
 			}
 			else
@@ -142,7 +142,7 @@ PENTER
 				dumpToken( __FILE__, __LINE__, token );
 				TODO
 			}
-			*def = new VarDef ( s, s, returnType, name.idLexium(), expr );
+			*def = new VarDef ( s, s, returnType, name.str(), expr );
 			return true;
 		}
 		case exprSeen:
@@ -166,7 +166,7 @@ PENTER
 			else
 			{
 				// Declaration only
-				*def = new VarDef ( s, s, returnType, name.idLexium() );
+				*def = new VarDef ( s, s, returnType, name.str() );
 				return true;
 			}
 			break;
@@ -230,7 +230,7 @@ PENTER
 				}
 				else
 				{
-					*def = new FunctionDef(  s, -1, 0, returnType, name.idLexium(), args,  body );
+					*def = new FunctionDef(  s, -1, 0, returnType, name.str(), args,  body );
 					return true;
 				}
 			}

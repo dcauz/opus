@@ -7,7 +7,7 @@
 class MultiMapType: public CollectionType
 {
 public:
-	MultiMapType( Type * ele ):CollectionType(ele) {}
+	MultiMapType( Type * ele=nullptr ):CollectionType(ele) {}
 
     bool eqCompareTo( const Type * ) const override;
     bool compareTo( const Type * ) const override;

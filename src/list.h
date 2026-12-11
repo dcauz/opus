@@ -9,12 +9,12 @@
 class ListType: public CollectionType
 {
 public:
-	ListType( Type * ele, bool isD ):
-		CollectionType(ele), isD_(isD) {}
+	ListType( bool isD, Type * ele = nullptr ):
+	CollectionType(ele), isD_(isD) {}
 
-    bool eqCompareTo( const Type * ) const override;
-    bool compareTo( const Type * ) const override;
-    bool assignableTo( const Type * ) const override;
+  bool eqCompareTo( const Type * ) const override;
+  bool compareTo( const Type * ) const override;
+  bool assignableTo( const Type * ) const override;
 
 	Type * ele() const { return ele_; }
 

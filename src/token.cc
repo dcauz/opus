@@ -339,7 +339,7 @@ TODO // copy over value
 
 void Token::lexium( char c )
 {
-	id_ = ID::SID;
+	id_ = ID::sID;
 	memset( shortLex_, 0, sizeof(__uint128_t));
 
 	shortLex_[sizeof(unsigned short)] = c;
@@ -715,25 +715,25 @@ void dumpToken( const char * f, int l, const Token & token )
 	case ID::OVERRIDE:			ss << "override";	break;
 	case ID::NOEXCEPT:  		ss <<  "noexcept";	break;
 
-	case ID::CLASS_NAME:		ss << "class-name:" << token.idLexium();	break;
-	case ID::ENUM_NAME:			ss << "enum-name:" << token.idLexium();	break;
-	case ID::INTERFACE_NAME:ss << "interface-name:" << token.idLexium();break;
-	case ID::MODULE_NAME:		ss << "module-name:" 	<< token.idLexium();break;
-	case ID::RELATION_NAME:	ss << "relation-name:"<< token.idLexium();break;
-	case ID::UNION_NAME:		ss << "union-name:" 	<< token.idLexium();break;
-	case ID::TYPE_NAME:		 	ss << "type-name:" 	<< token.idLexium();break;
+	case ID::CLASS_NAME:		ss << "class-name:" << token.str();	break;
+	case ID::ENUM_NAME:			ss << "enum-name:" << token.str();	break;
+	case ID::INTERFACE_NAME:ss << "interface-name:" << token.str();break;
+	case ID::MODULE_NAME:		ss << "module-name:" 	<< token.str();break;
+	case ID::RELATION_NAME:	ss << "relation-name:"<< token.str();break;
+	case ID::UNION_NAME:		ss << "union-name:" 	<< token.str();break;
+	case ID::TYPE_NAME:		 	ss << "type-name:" 	<< token.str();break;
 
   case ID::FUN_NAME:
-  case ID::SFUN_NAME:
+  case ID::sFUN_NAME:
 	case ID::FUNCTION_NAME:	
-	case ID::SFUNCTION_NAME:ss << "func-name:" 	<< token.idLexium();break;
+	case ID::sFUNCTION_NAME:ss << "func-name:" 	<< token.str();break;
 
-	case ID::SVARIABLE_NAME:	
-	case ID::VARIABLE_NAME:	ss << "var-name:"		<< token.idLexium();break;
+	case ID::sVARIABLE_NAME:	
+	case ID::VARIABLE_NAME:	ss << "var-name:"		<< token.str();break;
 	case ID::ID:
-	case ID::SID:						ss << "id:" << token.idLexium();break;
+	case ID::sID:						ss << "id:" << token.str();break;
 
-	case ID::UNKNOWN_NAME:	ss << "unknown-name:" << token.idLexium();break;
+	case ID::UNKNOWN_NAME:	ss << "unknown-name:" << token.str();break;
 
 	case ID::_E:						ss << "_e"; 		break;
 	case ID::FALSE:					ss << "false"; 		break;
@@ -745,13 +745,15 @@ void dumpToken( const char * f, int l, const Token & token )
 	case ID::_PI:						ss << "_pi"; 		break;
 	case ID::TRUE:					ss << "true"; 		break;
 	case ID::THIS:   		   	ss << "this"; 		break;
+
+	case ID::sCHAR_LIT:
 	case ID::CHAR_LIT: 	  	ss << "char-lit:";	break;
 
 	case ID::LSTRING_LIT:  	ss << "lsstring-lit:";	break;
-	case ID::LSSTRING_LIT: 	ss << "lstring-lit:";	break;
+	case ID::sLSTRING_LIT: 	ss << "lstring-lit:";	break;
 
 	case ID::LTSTRING_LIT: 	ss << "ltstring-lit:";break;
-	case ID::LTSSTRING_LIT:	ss << "ltsstring-lit:";break;
+	case ID::sLTSTRING_LIT:	ss << "ltsstring-lit:";break;
 
 	case ID::YEARS_LIT:    	ss << "years-lit:";	break;
 	case ID::MONTHS_LIT:   	ss << "months-lit:";	break;
@@ -774,11 +776,11 @@ void dumpToken( const char * f, int l, const Token & token )
 
 	case ID::N_LIT:      		ss << "N-lit:";		break;
 
-	case ID::REGEXP_LIT:		ss << "r:" << token.str() 	  ;break;
-	case ID::SREGEXP_LIT:		ss << "r:" << token.str() 	  ;break;
+	case ID::REGEXP_LIT:		
+	case ID::sREGEXP_LIT:		ss << "r:" << token.str() 	  ;break;
 
-	case ID::STRING_LIT:		ss << "str:"  << token.str();break;
-	case ID::SSTRING_LIT:		ss << "sstr:" << token.str();break;
+	case ID::STRING_LIT:		
+	case ID::sSTRING_LIT:		ss << "sstr:" << token.str();break;
 
 	case ID::MMAP_LIT:			ss << "mmap-literal";        break;
 	case ID::MSET_LIT:			ss << "mset-literal";        break;
@@ -839,11 +841,16 @@ void dumpToken( const char * f, int l, const Token & token )
 
 	case ID::VA_ARGS:				ss << "va_args";	break;
 
-	case ID::INVALID_NUMBER:ss << "inv num:" << token.idLexium();break;
-	case ID::INVALID_STRING:ss << "inv str:" << token.idLexium();break;
+	case ID::sINVALID_NUMBER:
+	case ID::INVALID_NUMBER:ss << "inv num:" << token.str();break;
 
-	case ID::L_COMMENT:     ss << "line comment:" << token.str();break;
-	case ID::ML_COMMENT:  	ss << "mline comment:" << token.str();break;
+	case ID::sINVALID_STRING:
+	case ID::INVALID_STRING:ss << "inv str:" << token.str();break;
+
+	case ID::L_COMMENT:     
+	case ID::sL_COMMENT:    ss << "line comment:" << token.str();break;
+	case ID::ML_COMMENT:  	
+	case ID::sML_COMMENT:  	ss << "mline comment:" << token.str();break;
 	}
 
 	printf( "%s [%s:%d]\n", ss.str().c_str(), f, l );

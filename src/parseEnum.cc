@@ -41,7 +41,7 @@ PENTER
 	if( !lval.isId() )
 		throw std::runtime_error( "Expected name after enum keyword" );
 
-	std::string name = lval.idLexium();
+	std::string name = lval.str();
 
 	lex( lval );
 
@@ -86,7 +86,7 @@ parseBody:
 			// name
 			if( !lval.isId() )
 				throw std::runtime_error( "Expected name after enum keyword" );
-			string name = lval.idLexium();
+			string name = lval.str();
 
 			Expr	* expr = nullptr;
 			lex( lval );

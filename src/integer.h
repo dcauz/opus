@@ -162,23 +162,22 @@ template <int B> class InType : public Type
 public:
 	InType() {}
 
-    bool eqCompareTo( const Type * ) const override
+	bool eqCompareTo( const Type * rhs ) const override
 	{
-      TODO
-      return false;
-    }
-    bool compareTo( const Type * ) const override
+		return rhs->isNumeric();
+	}
+	bool compareTo( const Type * rhs ) const override
 	{
-      TODO
-      return false;
-    }
-    bool assignableTo( const Type * ) const override
+		return rhs->isNumeric();
+	}
+	bool assignableTo( const Type * rhs ) const override
 	{
-      TODO
-      return false;
-    }
+		return rhs->isNumeric();
+	}
 
 	int bits() const { return B; }
+
+	bool isNumeric() const final { return true; }
 };
 
 template <int B> class UnType : public Type
@@ -186,23 +185,25 @@ template <int B> class UnType : public Type
 public:
 	UnType() {}
 
-    bool eqCompareTo( const Type * ) const override
+	bool eqCompareTo( const Type * ) const override
 	{
-      TODO
-      return false;
-    }
-    bool compareTo( const Type * ) const override
+		TODO
+		return false;
+	}
+	bool compareTo( const Type * ) const override
 	{
-      TODO
-      return false;
-    }
-    bool assignableTo( const Type * ) const override
+		TODO
+		return false;
+	}
+	bool assignableTo( const Type * ) const override
 	{
-      TODO
-      return false;
-    }
+		TODO
+		return false;
+	}
 
 	int bits() const { return B; }
+
+	bool isNumeric() const final { return true; }
 };
 
 template <int B> class NnType : public Type
@@ -210,23 +211,25 @@ template <int B> class NnType : public Type
 public:
 	NnType() {}
 
-    bool eqCompareTo( const Type * ) const override
+	bool eqCompareTo( const Type * ) const override
 	{
-      TODO
-      return false;
-    }
-    bool compareTo( const Type * ) const override
+		TODO
+		return false;
+	}
+	bool compareTo( const Type * ) const override
 	{
-      TODO
-      return false;
-    }
-    bool assignableTo( const Type * ) const override
+		TODO
+		return false;
+	}
+	bool assignableTo( const Type * ) const override
 	{
-      TODO
-      return false;
-    }
+		TODO
+		return false;
+	}
 
 	int bits() const { return B; }
+
+	bool isNumeric() const final { return true; }
 };
 
 template <int B> class ZnType : public Type
@@ -234,23 +237,25 @@ template <int B> class ZnType : public Type
 public:
 	ZnType() {}
 
-    bool eqCompareTo( const Type * ) const override
+	bool eqCompareTo( const Type * ) const override
 	{
-      TODO
-      return false;
-    }
-    bool compareTo( const Type * ) const override
+		TODO
+		return false;
+	}
+	bool compareTo( const Type * ) const override
 	{
-      TODO
-      return false;
-    }
-    bool assignableTo( const Type * ) const override
+		TODO
+		return false;
+	}
+	bool assignableTo( const Type * ) const override
 	{
-      TODO
-      return false;
-    }
+		TODO
+		return false;
+	}
 
 	int bits() const { return B; }
+
+	bool isNumeric() const final { return true; }
 };
 
 class IntegerType : public Type
@@ -261,9 +266,11 @@ public:
 	IntegerType( int64_t );
 	IntegerType( const Integer & );
 
-    bool eqCompareTo( const Type * ) const override;
-    bool compareTo( const Type * ) const override;
-    bool assignableTo( const Type * ) const override;
+	bool eqCompareTo( const Type * ) const override;
+	bool compareTo( const Type * ) const override;
+	bool assignableTo( const Type * ) const override;
+
+	bool isNumeric() const final { return true; }
 };
 
 class NaturalType : public Type
@@ -274,7 +281,9 @@ public:
 	NaturalType( int64_t );
 	NaturalType( const Integer & );
 
-    bool eqCompareTo( const Type * ) const override;
-    bool compareTo( const Type * ) const override;
-    bool assignableTo( const Type * ) const override;
+	bool eqCompareTo( const Type * ) const override;
+	bool compareTo( const Type * ) const override;
+	bool assignableTo( const Type * ) const override;
+
+	bool isNumeric() const final { return true; }
 };

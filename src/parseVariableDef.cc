@@ -38,7 +38,7 @@ PENTER
 	  {
 			if( token.isId())
 			{
-		  	name = token.idLexium();
+		  	name = token.str();
 		  	state = nameSeen;
 			}
 			else

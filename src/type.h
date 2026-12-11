@@ -21,6 +21,8 @@ public:
 	virtual bool eqCompareTo( const Type * ) const = 0;
 	virtual bool compareTo( const Type * ) const = 0;
 	virtual bool assignableTo( const Type * ) const = 0;
+
+	virtual bool isNumeric() const { return false; }
 };
 
 

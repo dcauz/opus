@@ -11,6 +11,8 @@ public:
     bool eqCompareTo( const Type * ) const override;
     bool compareTo( const Type * ) const override;
     bool assignableTo( const Type * ) const override;
+
+		bool isNumeric() const final { return true; }
 };
 
 class Object: public Value

@@ -255,6 +255,8 @@ const Type * VarDef::semCheck( SemCheckContext & scc ) const
 PENTER
 	if( init_ )
 	{
+SNAT
+printf( "%s:%d %p\n", __FILE__, __LINE__, init_ ); fflush(stdout);
 		const Type * iType = init_->semCheck( scc );
 		
 		if( !type_->assignableTo( iType ))
@@ -264,6 +266,7 @@ PENTER
 		}
 	}
 	
+SNAT
 	return voidType;
 }
 
@@ -409,7 +412,7 @@ PENTER
 	return voidType;
 }
 
-const Type * Return::semCheck( SemCheckContext & ) const 
+const Type * Return::semCheck( SemCheckContext & scc ) const 
 {
 PENTER
 	TODO // semCheck

@@ -49,7 +49,7 @@ PENTER
 	lex(token);
 	if( token.isId() )
 	{
-		name = token.idLexium();
+		name = token.str();
 		line = token.line();
 		column = token.column();
 		*clazz = new Class( line, column, name, nullptr, nullptr, nullptr );

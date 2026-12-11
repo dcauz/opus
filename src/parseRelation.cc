@@ -21,9 +21,9 @@ PENTER
 		Token token;
 		context->lex( token );
 
-		while( token.isId() && notRelKeyWord( token.idLexium()))
+		while( token.isId() && notRelKeyWord( token.str()))
 		{
-			names.emplace_back( token.idLexium());
+			names.emplace_back( token.str());
 			context->lex( token );
 			if( token.id() != ID::COMMA )
 			{
@@ -53,7 +53,7 @@ PENTER
 
 		if( token.isId() )
 		{
-			std::string name =  token.idLexium();
+			std::string name =  token.str();
 			std::string hname;
 			
 			lex( token );
@@ -73,7 +73,7 @@ PENTER
 						lex( token );
 						if( token.isType())
 						{
-							hname = token.idLexium();
+							hname = token.str();
 						}
 						else
 						{

@@ -198,6 +198,7 @@ static bool isLiteral( ID id )
 		ID::THIS,
 
 		ID::CHAR_LIT,
+		ID::sCHAR_LIT,
 
 		ID::DATETIME_LIT,
 		ID::TIME_LIT,
@@ -226,14 +227,14 @@ static bool isLiteral( ID id )
 		ID::N_LIT,
 
 		ID::LSTRING_LIT,
-		ID::LSSTRING_LIT,
+		ID::sLSTRING_LIT,
 		ID::LTSTRING_LIT,
-		ID::LTSSTRING_LIT,
+		ID::sLTSTRING_LIT,
 		ID::STRING_LIT,
-		ID::SSTRING_LIT,
+		ID::sSTRING_LIT,
 
 		ID::REGEXP_LIT,
-		ID::SREGEXP_LIT,
+		ID::sREGEXP_LIT,
 
 		ID::SEQ_LIT,
 		ID::MSET_LIT,
@@ -338,20 +339,21 @@ static Expr * createLiteral( const Token & t )
 		return new Literal<Integer *>(t.line(),t.column(), t.integer());
 
 	case ID::STRING_LIT:
-	case ID::SSTRING_LIT:
+	case ID::sSTRING_LIT:
 		return new Literal<String>(t.line(),t.column(), String(t.str()));
 	case ID::LSTRING_LIT:
-	case ID::LSSTRING_LIT:
+	case ID::sLSTRING_LIT:
 		return new Literal<LString>(t.line(),t.column(), LString(t.str()));
 	case ID::LTSTRING_LIT:
-	case ID::LTSSTRING_LIT:
+	case ID::sLTSTRING_LIT:
 		return new Literal<LTString>(t.line(),t.column(), LTString(t.str()));
 
 	case ID::CHAR_LIT:
+	case ID::sCHAR_LIT:
 		return new Literal<Char>(t.line(),t.column(), Char(t.str()[0]));
 
-	case ID::SREGEXP_LIT:
 	case ID::REGEXP_LIT:
+	case ID::sREGEXP_LIT:
 		return new Literal<RegExp>(t.line(),t.column(), RegExp(t.str()));
 
 	case ID::U32_LIT:
@@ -1061,7 +1063,7 @@ PENTER
 		}
 		case valueSeen:
 		{
-			if( token.isId() && isTerminateWord(  token.idLexium(), str ))
+			if( token.isId() && isTerminateWord(  token.str(), str ))
 			{
 				bool rc = reduceAndPop( this, expr, initOpStack, initExprStack );
 				assert( (int)opStack.size() == initOpStack && (int)exprStack.size() == initExprStack );
@@ -1443,7 +1445,7 @@ PENTER
 					TODO
 				}
 				
-				Expr * ctorCall = new CtorCall( token.line(), token.column(), token.idLexium(), true ); 
+				Expr * ctorCall = new CtorCall( token.line(), token.column(), token.str(), true ); 
 				exprStack.push(ctorCall);
 				state = inCallSeen;
 			}

@@ -65,6 +65,8 @@ public:
     bool eqCompareTo( const Type * ) const override;
     bool compareTo( const Type * ) const override;
     bool assignableTo( const Type * ) const override;
+
+		bool isNumeric() const final { return true; }
 };
 
 extern Float32Type * float32Type;
@@ -76,6 +78,8 @@ public:
     bool eqCompareTo( const Type * ) const override;
     bool compareTo( const Type * ) const override;
     bool assignableTo( const Type * ) const override;
+
+		bool isNumeric() const final { return true; }
 };
 
 extern Float64Type * float64Type;
@@ -87,6 +91,8 @@ public:
     bool eqCompareTo( const Type * ) const override;
     bool compareTo( const Type * ) const override;
     bool assignableTo( const Type * ) const override;
+
+		bool isNumeric() const final { return true; }
 };
 
 extern Float80Type * float80Type;

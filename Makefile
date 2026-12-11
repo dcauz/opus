@@ -16,6 +16,7 @@ src/expr.cc \
 src/float.cc \
 src/functions.cc \
 src/gencodecontext.cc \
+src/graph.cc \
 src/heap.cc \
 src/il.cc \
 src/integer.cc \

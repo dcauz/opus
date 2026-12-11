@@ -18,6 +18,42 @@ const Type * String::semCheck( SemCheckContext & ) const
 	return errorType;
 }
 
+///////////////////////////////////
+
+bool LTStringType::eqCompareTo( const Type * t ) const
+{
+	return dynamic_cast<const StringType *>(t) != nullptr;
+}
+
+bool LTStringType::compareTo( const Type * t )  const
+{
+	return dynamic_cast<const StringType *>(t) != nullptr;
+}
+
+bool LTStringType::assignableTo( const Type * t ) const
+{
+	return dynamic_cast<const StringType *>(t) != nullptr;
+}
+
+///////////////////////////////////
+
+bool LStringType::eqCompareTo( const Type * t ) const
+{
+	return dynamic_cast<const StringType *>(t) != nullptr;
+}
+
+bool LStringType::compareTo( const Type * t )  const
+{
+	return dynamic_cast<const StringType *>(t) != nullptr;
+}
+
+bool LStringType::assignableTo( const Type * t ) const
+{
+	return dynamic_cast<const StringType *>(t) != nullptr;
+}
+
+///////////////////////////////////
+
 bool StringType::eqCompareTo( const Type * t ) const
 {
 	return dynamic_cast<const StringType *>(t) != nullptr;

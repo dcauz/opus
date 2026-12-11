@@ -52,7 +52,7 @@ PENTER
 
 		if( token.isId() )
 		{
-			std::string name = token.idLexium();
+			std::string name = token.str();
 
 			// TODO: Check to see if it is a type-name
 			
@@ -62,7 +62,7 @@ PENTER
 			// declaration
 			if( token.isId() )
 			{
-				std::string name2 = token.idLexium();
+				std::string name2 = token.str();
 
 				// TODO: set type
 
@@ -82,7 +82,7 @@ PENTER
 
 			if( token.isId() )
 			{
-			  name = token.idLexium();
+			  name = token.str();
 
 				// TODO: set type
 			}
@@ -98,7 +98,7 @@ PENTER
 
 			if( token.isId() )
 			{
-			  name = token.idLexium();
+			  name = token.str();
 				currSymTbl->addType( new UnknownType( name ) );
 			}
 			else
