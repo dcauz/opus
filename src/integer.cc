@@ -139,8 +139,8 @@ bool Int64::genCode( GenCodeContext & ) const
 
 const Type * Int64::semCheck( SemCheckContext & ) const 
 {
-	TODO // semCheck
-	return errorType;
+// todo: how will it get deleted?
+	return new InType<64>();
 }
 
 ///////////////////////////////////////////////////////////////////
@@ -153,8 +153,8 @@ bool Int128::genCode( GenCodeContext & ) const
 
 const Type * Int128::semCheck( SemCheckContext & ) const 
 {
-	TODO // semCheck
-	return errorType;
+// todo: how will it get deleted?
+	return new InType<128>();
 }
 
 ///////////////////////////////////////////////////////////////////

@@ -5,6 +5,7 @@
 #include "char.h"
 #include "bool.h"
 #include "regex.h"
+#include "set.h"
 
 #include <unordered_set>
 #include <vector>

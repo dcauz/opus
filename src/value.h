@@ -61,16 +61,3 @@ public:
 private:
 	std::vector<Expr * > values_;
 };
-
-class MSet : public Value
-{
-public:
-	MSet( std::vector<Expr *> && vals );
-	~MSet();
-
-    virtual bool genCode( GenCodeContext & gcc ) const final;
-    virtual const Type * semCheck( SemCheckContext & scc ) const final;
-
-private:
-	std::vector<Expr * > values_;
-};

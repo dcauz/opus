@@ -6,6 +6,7 @@
 #include "complex.h"
 #include "date.h"
 #include "datetime.h"
+#include "duration.h"
 #include "float.h"
 #include "graph.h"
 #include "heap.h"
@@ -17,6 +18,7 @@
 #include "rational.h"
 #include "regex.h"
 #include "semaphore.h"
+#include "set.h"
 #include "string.h"
 #include "time.h"
 #include "void.h"
@@ -117,7 +119,7 @@ static Type * getType( Token & token )
 	case ID::DLIST:	type = new ListType(true);break;
 
 	case ID::DQUEUE: dumpToken( __FILE__, __LINE__, token ); TODO break;
-	case ID::DURATION: dumpToken( __FILE__, __LINE__, token ); TODO break;
+	case ID::DURATION:type = new DurationType(); break;
 
 	case ID::F32:		type = new Float32Type();	break;
 	case ID::F64:		type = new Float64Type();	break;
@@ -289,10 +291,10 @@ static Type * getType( Token & token )
 	case ID::Z128:	type = new ZnType<128>();	break;
 
 	case ID::LIST: dumpToken( __FILE__, __LINE__, token ); TODO break;
-	case ID::MSET: dumpToken( __FILE__, __LINE__, token ); TODO break;
+	case ID::MSET: 	type = new MSetType();		break;
 	case ID::PQUEUE: dumpToken( __FILE__, __LINE__, token ); TODO break;
 	case ID::QUEUE: dumpToken( __FILE__, __LINE__, token ); TODO break;
-	case ID::SET: dumpToken( __FILE__, __LINE__, token ); TODO break;
+	case ID::SET: 	type = new SetType();			break;
 	case ID::STACK: dumpToken( __FILE__, __LINE__, token ); TODO break;
 
 	case ID::TYPE_NAME:

@@ -7,11 +7,11 @@
 class SetType: public CollectionType
 {
 public:
-	SetType( Type * ele ):CollectionType(ele) {}
+	SetType( Type * ele=nullptr ):CollectionType(ele) {}
 
-    bool eqCompareTo( const Type * ) const override;
-    bool compareTo( const Type * ) const override;
-    bool assignableTo( const Type * ) const override;
+	bool eqCompareTo( const Type * ) const override;
+	bool compareTo( const Type * ) const override;
+	bool assignableTo( const Type * ) const override;
 };
 
 class Set: public Value
@@ -25,4 +25,28 @@ public:
 private:
 	std::vector<Value *> * values_;
 	SetType * type_;
+};
+
+
+class MSetType: public CollectionType
+{
+public:
+	MSetType( Type * ele=nullptr ):CollectionType(ele) {}
+
+	bool eqCompareTo( const Type * ) const override;
+	bool compareTo( const Type * ) const override;
+	bool assignableTo( const Type * ) const override;
+};
+
+class MSet : public Value
+{
+public:
+       MSet( std::vector<Expr *> && vals );
+       ~MSet();
+
+    virtual bool genCode( GenCodeContext & gcc ) const final;
+    virtual const Type * semCheck( SemCheckContext & scc ) const final;
+
+private:
+       std::vector<Expr * > values_;
 };

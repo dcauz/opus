@@ -62,3 +62,45 @@ bool SetType::assignableTo( const Type * t ) const
 
 	return ele_->assignableTo( ele );
 }
+
+///////////////////////////////////////////////////////////////////////////////
+
+MSet::MSet( std::vector<Expr *> && vals ): values_(vals) {}
+
+MSet::~MSet()
+{
+	for( Expr * e : values_ )
+		delete e;
+}
+
+bool MSet::genCode( GenCodeContext & ) const
+{
+	TODO
+	return false;
+}
+
+const Type * MSet::semCheck( SemCheckContext & ) const
+{
+	TODO
+	return nullptr;
+}
+
+///////////////////////////////////////////////////////////////////////////////
+
+bool MSetType::eqCompareTo( const Type * ) const
+{
+	TODO
+	return false;
+}
+
+bool MSetType::assignableTo( const Type * ) const
+{
+	TODO
+	return false;
+}
+
+bool MSetType::compareTo( const Type * ) const
+{
+	TODO
+	return false;
+}

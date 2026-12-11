@@ -663,10 +663,14 @@ const Type * Deref::semCheck( SemCheckContext & ) const
   return errorType;
 }
 
-const Type * Minus::semCheck( SemCheckContext & ) const 
+const Type * Minus::semCheck( SemCheckContext & scc ) const 
 {
-  TODO // semCheck
-  return errorType;
+	const Type * oType = operand_->semCheck(scc);
+
+  if( oType->isNumeric())
+		return oType;
+	else
+		return errorType;
 }
 
 const Type * Plus::semCheck( SemCheckContext & ) const 

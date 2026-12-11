@@ -195,10 +195,9 @@ public:
 		TODO
 		return false;
 	}
-	bool assignableTo( const Type * ) const override
+	bool assignableTo( const Type * type ) const override
 	{
-		TODO
-		return false;
+		return type->isNumeric();
 	}
 
 	int bits() const { return B; }
@@ -221,10 +220,9 @@ public:
 		TODO
 		return false;
 	}
-	bool assignableTo( const Type * ) const override
+	bool assignableTo( const Type * type ) const override
 	{
-		TODO
-		return false;
+		return type->isNumeric();
 	}
 
 	int bits() const { return B; }
@@ -247,10 +245,9 @@ public:
 		TODO
 		return false;
 	}
-	bool assignableTo( const Type * ) const override
+	bool assignableTo( const Type * type ) const override
 	{
-		TODO
-		return false;
+		return type->isNumeric();
 	}
 
 	int bits() const { return B; }
