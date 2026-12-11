@@ -26,27 +26,15 @@ const Type * Complex::semCheck( SemCheckContext & ) const
 
 bool ComplexType::eqCompareTo( const Type * t ) const
 {
-	return (nullptr != dynamic_cast<const ComplexType *>(t) ) ||
-		(nullptr != dynamic_cast<const Float64Type *>(t) ) ||
-		(nullptr != dynamic_cast<const IntegerType *>(t) ) ||
-		(nullptr != dynamic_cast<const RationalType *>(t) ) ||
-		(nullptr != dynamic_cast<const RealType *>(t) );
+	return t->isNumeric() || (nullptr != dynamic_cast<const ComplexType *>(t) );
 }
 
 bool ComplexType::compareTo( const Type * t ) const
 {
-	return (nullptr != dynamic_cast<const ComplexType *>(t) ) ||
-		(nullptr != dynamic_cast<const Float64Type *>(t) ) ||
-		(nullptr != dynamic_cast<const IntegerType *>(t) ) ||
-		(nullptr != dynamic_cast<const RationalType *>(t) ) ||
-		(nullptr != dynamic_cast<const RealType *>(t) );
+	return t->isNumeric() || (nullptr != dynamic_cast<const ComplexType *>(t) );
 }
 
 bool ComplexType::assignableTo( const Type * t ) const
 {
-	return (nullptr != dynamic_cast<const ComplexType *>(t) ) ||
-		(nullptr != dynamic_cast<const Float64Type *>(t) ) ||
-		(nullptr != dynamic_cast<const IntegerType *>(t) ) ||
-		(nullptr != dynamic_cast<const RationalType *>(t) ) ||
-		(nullptr != dynamic_cast<const RealType *>(t) );
+	return t->isNumeric() || (nullptr != dynamic_cast<const ComplexType *>(t) );
 }

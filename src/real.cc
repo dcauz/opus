@@ -6,8 +6,8 @@
 #include "rational.h"
 #include "real.h"
 
-RealType	realType;
 
+RealType	* realType { new RealType() };
 
 /////////////////////////////////////////////////////////
 
@@ -35,8 +35,7 @@ bool Real::genCode( GenCodeContext & ) const
 
 const Type * Real::semCheck( SemCheckContext & ) const
 {
- TODO // semCheck
-	return errorType;
+	return realType;
 }
 
 bool RealType::eqCompareTo( const Type * t ) const

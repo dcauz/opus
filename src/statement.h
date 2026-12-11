@@ -17,7 +17,9 @@ class SemCheckContext;
 class Statement
 {
 public:
-	Statement( int s, int e ):startLine_(s), endLine_(e) {}
+	Statement( int s, int e ):startLine_(s), endLine_(e) 
+	{
+	}
 	virtual ~Statement() {}
 
 	virtual bool genCode( GenCodeContext & ) const = 0;
@@ -301,7 +303,6 @@ public:
 	type_(t),
 	init_(iv)
 	{
-printf( "%s:%d this %p type %p init %p\n", __FILE__, __LINE__, this, t, init_ ); fflush(stdout);
 	}
 
 	bool genCode( GenCodeContext & ) const final;

@@ -256,7 +256,7 @@ PENTER
 	if( init_ )
 	{
 SNAT
-printf( "%s:%d %p\n", __FILE__, __LINE__, init_ ); fflush(stdout);
+printf( "%s:%d this %p start %d\n", __FILE__, __LINE__, this, startLine_ ); fflush(stdout);
 		const Type * iType = init_->semCheck( scc );
 		
 		if( !type_->assignableTo( iType ))

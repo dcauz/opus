@@ -7,6 +7,10 @@
 #include "real.h"
 
 
+IntegerType	* integerType { new IntegerType()};
+NaturalType	* naturalType { new NaturalType()};
+
+
 ////////////////////////////////////////////
 
 // The value is stored in a int64_t and 0 or more uint64_t values. 
@@ -84,8 +88,7 @@ bool Integer::genCode( GenCodeContext & ) const
 
 const Type * Integer::semCheck( SemCheckContext & ) const
 {
-	TODO // semCheck
-	return errorType;
+	return integerType;
 }
 
 ///////////////////////////////////////////////////////////////////
@@ -98,8 +101,7 @@ bool Int8::genCode( GenCodeContext & ) const
 
 const Type * Int8::semCheck( SemCheckContext & ) const 
 {
-	TODO // semCheck
-	return errorType;
+	return new InType<8>();
 }
 
 ///////////////////////////////////////////////////////////////////
@@ -112,8 +114,7 @@ bool Int16::genCode( GenCodeContext & ) const
 
 const Type * Int16::semCheck( SemCheckContext & ) const 
 {
-	TODO // semCheck
-	return errorType;
+	return new InType<16>();
 }
 
 ///////////////////////////////////////////////////////////////////
@@ -167,8 +168,7 @@ bool Uint8::genCode( GenCodeContext & ) const
 
 const Type * Uint8::semCheck( SemCheckContext & ) const 
 {
-	TODO // semCheck
-	return errorType;
+	return new UnType<8>();
 }
 
 ///////////////////////////////////////////////////////////////////
@@ -181,8 +181,7 @@ bool Uint16::genCode( GenCodeContext & ) const
 
 const Type * Uint16::semCheck( SemCheckContext & ) const 
 {
-	TODO // semCheck
-	return errorType;
+	return new UnType<16>();
 }
 
 ///////////////////////////////////////////////////////////////////
@@ -195,8 +194,7 @@ bool Uint32::genCode( GenCodeContext & ) const
 
 const Type * Uint32::semCheck( SemCheckContext & ) const 
 {
-	TODO // semCheck
-	return errorType;
+	return new UnType<32>();
 }
 
 ///////////////////////////////////////////////////////////////////
@@ -209,8 +207,7 @@ bool Uint64::genCode( GenCodeContext & ) const
 
 const Type * Uint64::semCheck( SemCheckContext & ) const 
 {
-	TODO // semCheck
-	return errorType;
+	return new UnType<64>();
 }
 
 ///////////////////////////////////////////////////////////////////
@@ -223,64 +220,39 @@ bool Uint128::genCode( GenCodeContext & ) const
 
 const Type * Uint128::semCheck( SemCheckContext & ) const 
 {
-	TODO // semCheck
-	return errorType;
+	return new UnType<128>();
 }
 
 ///////////////////////////////////////////////////////////////////
 
 bool IntegerType::eqCompareTo( const Type * t ) const
 {
-	return (nullptr != dynamic_cast<const ComplexType *>(t) ) ||
-		(nullptr != dynamic_cast<const Float64Type *>(t) ) ||
-		(nullptr != dynamic_cast<const IntegerType *>(t) ) ||
-		(nullptr != dynamic_cast<const RationalType *>(t) ) ||
-		(nullptr != dynamic_cast<const RealType *>(t) );
+	return t->isNumeric();
 }
 
 bool IntegerType::compareTo( const Type * t )  const
 {
-	return (nullptr != dynamic_cast<const ComplexType *>(t) ) ||
-		(nullptr != dynamic_cast<const Float64Type *>(t) ) ||
-		(nullptr != dynamic_cast<const IntegerType *>(t) ) ||
-		(nullptr != dynamic_cast<const RationalType *>(t) ) ||
-		(nullptr != dynamic_cast<const RealType *>(t) );
+	return t->isNumeric();
 }
 
 bool IntegerType::assignableTo( const Type * t ) const
 {
-	return (nullptr != dynamic_cast<const ComplexType *>(t) ) ||
-		(nullptr != dynamic_cast<const Float64Type *>(t) ) ||
-		(nullptr != dynamic_cast<const IntegerType *>(t) ) ||
-		(nullptr != dynamic_cast<const RationalType *>(t) ) ||
-		(nullptr != dynamic_cast<const RealType *>(t) );
+	return t->isNumeric();
 }
 
 ///////////////////////////////////////////////////////////////////
 
 bool NaturalType::eqCompareTo( const Type * t ) const
 {
-	return (nullptr != dynamic_cast<const ComplexType *>(t) ) ||
-		(nullptr != dynamic_cast<const Float64Type *>(t) ) ||
-		(nullptr != dynamic_cast<const IntegerType *>(t) ) ||
-		(nullptr != dynamic_cast<const RationalType *>(t) ) ||
-		(nullptr != dynamic_cast<const RealType *>(t) );
+	return t->isNumeric();
 }
 
 bool NaturalType::compareTo( const Type * t )  const
 {
-	return (nullptr != dynamic_cast<const ComplexType *>(t) ) ||
-		(nullptr != dynamic_cast<const Float64Type *>(t) ) ||
-		(nullptr != dynamic_cast<const IntegerType *>(t) ) ||
-		(nullptr != dynamic_cast<const RationalType *>(t) ) ||
-		(nullptr != dynamic_cast<const RealType *>(t) );
+	return t->isNumeric();
 }
 
 bool NaturalType::assignableTo( const Type * t ) const
 {
-	return (nullptr != dynamic_cast<const ComplexType *>(t) ) ||
-		(nullptr != dynamic_cast<const Float64Type *>(t) ) ||
-		(nullptr != dynamic_cast<const IntegerType *>(t) ) ||
-		(nullptr != dynamic_cast<const RationalType *>(t) ) ||
-		(nullptr != dynamic_cast<const RealType *>(t) );
+	return t->isNumeric();
 }

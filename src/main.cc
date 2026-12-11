@@ -54,7 +54,7 @@ usage:	std::cerr << "usage: " << argv[0] << " [-d|-p] program-files" << std::end
 			if(!parser.program().semCheck())
 			{
 				std::cerr << "semantic check failed" << std::endl;
-//				return 3;
+				return 3;
 			}
 // TODO
 //			parser.program().genCode();

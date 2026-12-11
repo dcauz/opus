@@ -270,6 +270,8 @@ public:
 	bool isNumeric() const final { return true; }
 };
 
+extern IntegerType * integerType;
+
 class NaturalType : public Type
 {
 public:
@@ -284,3 +286,5 @@ public:
 
 	bool isNumeric() const final { return true; }
 };
+
+extern NaturalType * naturalType;

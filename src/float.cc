@@ -141,7 +141,7 @@ bool Nan::genCode( GenCodeContext & ) const
 
 const Type * Nan::semCheck( SemCheckContext & ) const
 {
-	return float80Type;
+	return realType;
 }
 
 ////////////////////////////////////////////
@@ -154,6 +154,6 @@ bool Inf::genCode( GenCodeContext & ) const
 
 const Type * Inf::semCheck( SemCheckContext & ) const
 {
-	return float80Type;
+	return realType;
 }
 
