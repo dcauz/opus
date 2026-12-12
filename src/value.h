@@ -45,19 +45,3 @@ public:
 private:
 	Variable	* variable_;
 };
-
-
-class Expr;
-
-class Vector : public Value
-{
-public:
-	Vector( std::vector<Expr *> && vals );
-	~Vector();
-
-    virtual bool genCode( GenCodeContext & gcc ) const final;
-    virtual const Type * semCheck( SemCheckContext & scc ) const final;
-
-private:
-	std::vector<Expr * > values_;
-};

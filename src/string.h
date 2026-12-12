@@ -40,6 +40,8 @@ public:
     bool eqCompareTo( const Type * ) const override;
     bool compareTo( const Type * ) const override;
     bool assignableTo( const Type * ) const override;
+
+		bool	isString() const final	{ return true; }
 };
 
 
@@ -81,6 +83,8 @@ public:
     bool eqCompareTo( const Type * ) const override;
     bool compareTo( const Type * ) const override;
     bool assignableTo( const Type * ) const override;
+
+		bool	isString() const final	{ return true; }
 };
 
 
@@ -122,4 +126,6 @@ public:
     bool eqCompareTo( const Type * ) const override;
     bool compareTo( const Type * ) const override;
     bool assignableTo( const Type * ) const override;
+
+		bool	isString() const final	{ return true; }
 };

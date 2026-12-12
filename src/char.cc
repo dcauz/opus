@@ -1,6 +1,6 @@
 #include "char.h"
 
-CharType	charType;
+CharType	* charType { new CharType() };
 
 ///////////////////////////////////
 
@@ -12,8 +12,7 @@ bool Char::genCode( GenCodeContext & ) const
 
 const Type * Char::semCheck( SemCheckContext & ) const
 {
- TODO // semCheck
-    return errorType;
+    return charType;
 }
 
 bool CharType::eqCompareTo( const Type * t ) const

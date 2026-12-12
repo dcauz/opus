@@ -42,44 +42,5 @@ public:
 
 };
 
-class Hour : public Value
-{
-public:
-	Hour( int h );
+extern TimeType	* timeType;
 
-	bool genCode( GenCodeContext & gcc ) const;
-	const Type * semCheck( SemCheckContext & scc ) const;
-
-	int toInt() const { return h_; }
-
-private:
-	int h_;
-};
-
-class Minute : public Value
-{
-public:
-	Minute( int m );
-
-	bool genCode( GenCodeContext & gcc ) const;
-	const Type * semCheck( SemCheckContext & scc ) const;
-
-	int toInt() const { return m_; }
-
-private:
-	int m_;
-};
-
-class Second : public Value
-{
-public:
-	Second( double s );
-
-	bool genCode( GenCodeContext & gcc ) const;
-	const Type * semCheck( SemCheckContext & scc ) const;
-
-	double toDouble() const { return s_; }
-
-private:
-	double s_;
-};

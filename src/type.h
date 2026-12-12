@@ -22,7 +22,9 @@ public:
 	virtual bool compareTo( const Type * ) const = 0;
 	virtual bool assignableTo( const Type * ) const = 0;
 
-	virtual bool isNumeric() const { return false; }
+	virtual bool isNumeric() const	{ return false; }
+	virtual bool isString() const 	{ return false; }
+	virtual bool isDate() const 		{ return false; }
 };
 
 

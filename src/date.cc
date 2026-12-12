@@ -1,6 +1,9 @@
 #include "date.h"
 
 
+DateType * dateType { new DateType() };
+
+
 Date::Date( int y, int m, int d ):y_(y), m_(m), d_(d)
 {
 }
@@ -13,8 +16,7 @@ bool Date::genCode( GenCodeContext & ) const
 
 const Type * Date::semCheck( SemCheckContext & ) const
 {
-	TODO
-	return errorType;
+	return dateType;
 }
 
 ///////////////////////////////////////////////////////////
@@ -31,63 +33,8 @@ bool DateType::compareTo( const Type * ) const
 	return false;
 }
 
-bool DateType::assignableTo( const Type * ) const
+bool DateType::assignableTo( const Type * t ) const
 {
-	TODO
-	return false;
-}
-
-///////////////////////////////////////////////////////////
-
-Year::Year( int y ):y_(y)
-{
-}
-
-bool Year::genCode( GenCodeContext & ) const
-{
-	TODO
-	return false;
-}
-
-const Type * Year::semCheck( SemCheckContext & ) const
-{
-	TODO
-	return errorType;
-}
-
-///////////////////////////////////////////////////////////
-
-Month::Month( int m ):m_(m)
-{
-}
-
-bool Month::genCode( GenCodeContext & ) const
-{
-	TODO
-	return false;
-}
-
-const Type * Month::semCheck( SemCheckContext & ) const
-{
-	TODO
-	return errorType;
-}
-
-///////////////////////////////////////////////////////////
-
-Day::Day( int d ):d_(d)
-{
-}
-
-bool Day::genCode( GenCodeContext & ) const
-{
-	TODO
-	return false;
-}
-
-const Type * Day::semCheck( SemCheckContext & ) const
-{
-	TODO
-	return errorType;
+	return t->isDate();
 }
 

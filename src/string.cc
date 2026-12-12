@@ -3,6 +3,10 @@
 #include "string.h"
 #include <cstring>
 
+StringType	* stringType { new StringType() };
+LStringType	* lstringType { new LStringType() };
+LTStringType* ltstringType { new LTStringType() };
+
 
 ///////////////////////////////////
 
@@ -14,8 +18,7 @@ bool String::genCode( GenCodeContext & ) const
 
 const Type * String::semCheck( SemCheckContext & ) const
 {
- TODO // semCheck
-	return errorType;
+	return stringType;
 }
 
 ///////////////////////////////////
@@ -32,7 +35,7 @@ bool LTStringType::compareTo( const Type * t )  const
 
 bool LTStringType::assignableTo( const Type * t ) const
 {
-	return dynamic_cast<const StringType *>(t) != nullptr;
+	return t->isString();
 }
 
 ///////////////////////////////////
@@ -49,7 +52,7 @@ bool LStringType::compareTo( const Type * t )  const
 
 bool LStringType::assignableTo( const Type * t ) const
 {
-	return dynamic_cast<const StringType *>(t) != nullptr;
+	return t->isString();
 }
 
 ///////////////////////////////////
@@ -66,7 +69,7 @@ bool StringType::compareTo( const Type * t )  const
 
 bool StringType::assignableTo( const Type * t ) const
 {
-	return dynamic_cast<const StringType *>(t) != nullptr;
+	return t->isString();
 }
 
 ///////////////////////////////////
@@ -85,8 +88,7 @@ bool LString::genCode( GenCodeContext & ) const
 
 const Type * LString::semCheck( SemCheckContext & ) const
 {
- TODO // semCheck
-	return errorType;
+	return lstringType;
 }
 
 ///////////////////////////////////
@@ -103,6 +105,5 @@ bool LTString::genCode( GenCodeContext & ) const
 
 const Type * LTString::semCheck( SemCheckContext & ) const
 {
- TODO // semCheck
-	return errorType;
+	return ltstringType;
 }

@@ -3,6 +3,7 @@
 #include "date.h"
 #include "datetime.h"
 #include "time.h"
+#include "duration.h"
 #include "integer.h"
 #include "real.h"
 

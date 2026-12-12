@@ -79,6 +79,7 @@ src/token.cc \
 src/tuple.cc \
 src/type.cc \
 src/value.cc \
+src/vector.cc \
 src/void.cc 
 
 OBJS = $(patsubst src/%.cc,obj/%.o,$(SRC))

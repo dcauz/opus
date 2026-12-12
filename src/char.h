@@ -25,4 +25,4 @@ public:
     bool assignableTo( const Type * ) const override;
 };
 
-extern CharType   charType;
+extern CharType * charType;

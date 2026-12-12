@@ -1,11 +1,14 @@
-
 #include "opus.h"
 #include "complex.h"
 #include "float.h"
 #include "integer.h"
 #include "rational.h"
 #include "real.h"
+
 #include <stdexcept>
+
+
+ComplexType	* complexType { new ComplexType() };
 
 
 Complex::Complex( Value * r, Value * i): re_(r), im_(i)
@@ -20,8 +23,7 @@ bool Complex::genCode( GenCodeContext & ) const
 
 const Type * Complex::semCheck( SemCheckContext & ) const
 {
-	TODO // semCheck
-	return errorType;
+	return complexType;
 }
 
 bool ComplexType::eqCompareTo( const Type * t ) const

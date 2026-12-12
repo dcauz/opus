@@ -258,12 +258,14 @@ PENTER
 SNAT
 printf( "%s:%d this %p start %d\n", __FILE__, __LINE__, this, startLine_ ); fflush(stdout);
 		const Type * iType = init_->semCheck( scc );
+printf( "%s:%d this %p start %d\n", __FILE__, __LINE__, this, startLine_ ); fflush(stdout);
 		
 		if( !type_->assignableTo( iType ))
 		{
 // todo
 				return errorType;
 		}
+printf( "%s:%d this %p start %d\n", __FILE__, __LINE__, this, startLine_ ); fflush(stdout);
 	}
 	
 SNAT

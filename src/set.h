@@ -38,6 +38,8 @@ public:
 	bool assignableTo( const Type * ) const override;
 };
 
+class Expr;
+
 class MSet : public Value
 {
 public:

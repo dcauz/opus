@@ -1,7 +1,8 @@
 #include "regex.h"
 
 
-sp<RegExpType>	regexType(new RegExpType);
+RegExpType *	regexpType { new RegExpType() };
+
 
 bool RegExpType::eqCompareTo( const Type * t ) const
 {
@@ -35,6 +36,5 @@ bool RegExp::genCode( GenCodeContext & ) const
 
 const Type * RegExp::semCheck( SemCheckContext & ) const
 {
-	TODO
-	 return errorType;
+	 return regexpType;
 }

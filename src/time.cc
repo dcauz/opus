@@ -1,5 +1,9 @@
 #include "time.h"
 
+
+TimeType	* timeType { new TimeType() };
+
+
 Time::Time( int h, int m, int s, int ms ):h_(h), m_(m), s_(s), ms_(ms)
 {
 }
@@ -12,8 +16,7 @@ bool Time::genCode( GenCodeContext & ) const
 
 const Type * Time::semCheck( SemCheckContext & ) const
 {
-	TODO
-	return errorType;
+	return timeType;
 }
 
 ///////////////////////////////////////////////////////////
@@ -30,62 +33,7 @@ bool TimeType::compareTo( const Type * ) const
 	return false;
 }
 
-bool TimeType::assignableTo( const Type * ) const
+bool TimeType::assignableTo( const Type * t ) const
 {
-	TODO
-	return false;
-}
-
-///////////////////////////////////////////////////////////
-
-Hour::Hour( int h ):h_(h)
-{
-}
-
-bool Hour::genCode( GenCodeContext & ) const
-{
-	TODO
-	return false;
-}
-
-const Type * Hour::semCheck( SemCheckContext & ) const
-{
-	TODO
-	return errorType;
-}
-
-///////////////////////////////////////////////////////////
-
-Minute::Minute( int m ):m_(m)
-{
-}
-
-bool Minute::genCode( GenCodeContext & ) const
-{
-	TODO
-	return false;
-}
-
-const Type * Minute::semCheck( SemCheckContext & ) const
-{
-	TODO
-	return errorType;
-}
-
-///////////////////////////////////////////////////////////
-
-Second::Second( double s ):s_(s)
-{
-}
-
-bool Second::genCode( GenCodeContext & ) const
-{
-	TODO
-	return false;
-}
-
-const Type * Second::semCheck( SemCheckContext & ) const
-{
-	TODO
-	return errorType;
+	return dynamic_cast<const TimeType *>(t) != nullptr;
 }

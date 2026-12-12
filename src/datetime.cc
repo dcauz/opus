@@ -2,6 +2,9 @@
 #include "date.h"
 
 
+DatetimeType	* datetimeType { new DatetimeType{} };
+
+
 Datetime::Datetime( int y, int m, int d, int h, int mn, int s, int ms ) :
 	date_(y,m,d), 
 	time_(h,mn,s,ms)
@@ -16,8 +19,7 @@ bool Datetime::genCode( GenCodeContext & ) const
 
 const Type * Datetime::semCheck( SemCheckContext & ) const
 {
-	TODO
-	return errorType;
+	return datetimeType;
 }
 
 ///////////////////////////////////////////////////////////
@@ -34,8 +36,7 @@ bool DatetimeType::compareTo( const Type * ) const
 	return false;
 }
 
-bool DatetimeType::assignableTo( const Type * ) const
+bool DatetimeType::assignableTo( const Type * t ) const
 {
-	TODO
-	return false;
+	return t->isDate();
 }

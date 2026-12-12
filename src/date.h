@@ -38,46 +38,7 @@ public:
 	bool eqCompareTo( const Type * ) const override;
 	bool compareTo( const Type * ) const override;
 	bool assignableTo( const Type * ) const override;
+	bool isDate() const final { return true; }
 };
 
-class Year : public Value
-{
-public:
-	Year( int y );
-
-	bool genCode( GenCodeContext & gcc ) const;
-	const Type * semCheck( SemCheckContext & scc ) const;
-
-	int toInt() const { return y_; }
-
-private:
-	int y_;
-};
-
-class Month : public Value
-{
-public:
-	Month( int m );
-
-	bool genCode( GenCodeContext & gcc ) const;
-  const Type * semCheck( SemCheckContext & scc ) const;
-
-	int toInt() const { return m_; }
-
-private:
-	int m_;
-};
-
-class Day : public Value
-{
-public:
-	Day( int d );
-
-	bool genCode( GenCodeContext & gcc ) const;
-	const Type * semCheck( SemCheckContext & scc ) const;
-
-	int toInt() const { return d_; }
-
-private:
-	int d_;
-};
+extern DateType	* dateType;

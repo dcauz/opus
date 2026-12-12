@@ -32,4 +32,8 @@ public:
 	bool eqCompareTo( const Type * ) const override;
 	bool compareTo( const Type * ) const override;
 	bool assignableTo( const Type * ) const override;
+
+	bool isDate() const final { return true; }
 };
+
+extern DatetimeType	* datetimeType;

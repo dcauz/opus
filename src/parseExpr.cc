@@ -6,6 +6,7 @@
 #include "bool.h"
 #include "regex.h"
 #include "set.h"
+#include "vector.h"
 
 #include <unordered_set>
 #include <vector>

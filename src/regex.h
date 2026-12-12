@@ -43,3 +43,5 @@ public:
     bool compareTo( const Type * ) const override;
     bool assignableTo( const Type * ) const override;
 };
+
+extern RegExpType	* regexpType;
