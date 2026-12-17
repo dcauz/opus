@@ -7,10 +7,10 @@
 class CollectionType: public Type
 {
 public:
-	CollectionType( Type * ele ):ele_(ele) {}
+	CollectionType( const Type * ele ):ele_(ele) {}
 
-	Type * ele() const { return ele_; }
+	const Type * ele() const { return ele_; }
 
 protected:
-	Type * ele_;
+	const Type * ele_;
 };

@@ -2,6 +2,9 @@
 #include "opus.h"
 #include "type.h"
 #include "integer.h"
+#include "vector.h"
+#include "set.h"
+#include "mset.h"
 
 
 Select::Select( 
@@ -1215,6 +1218,29 @@ const Type * Literal<Integer *>::semCheck( SemCheckContext & scc ) const
   return value_->semCheck( scc );
 }
 
+///////////////////////////////////////////////////////////////////////
+
+bool Literal<Vector *>::genCode( GenCodeContext & gcc ) const
+{
+  return value_->genCode( gcc );
+}
+
+const Type * Literal<Vector *>::semCheck( SemCheckContext & scc ) const
+{
+  return value_->semCheck( scc );
+}
+
+///////////////////////////////////////////////////////////////////////
+
+bool Literal<MSet *>::genCode( GenCodeContext & gcc ) const
+{
+  return value_->genCode( gcc );
+}
+
+const Type * Literal<MSet *>::semCheck( SemCheckContext & scc ) const
+{
+  return value_->semCheck( scc );
+}
 ///////////////////////////////////////////////////////////////////////
 
 bool KeyValue::genCode( GenCodeContext & ) const

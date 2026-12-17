@@ -207,11 +207,11 @@ i32 main( i32 argc, final string [] argv )
 
 	i32 [] vec = [ 1,2,3,4,5,6,7,8,9 ];
 
-	set	 ints  = { 1,2,3 };
-	mset mints = { 1,1,2,3 };
+	set<i32>	 ints  = { 1,2,3 };
+	mset<i32> mints = { 1,1,2,3 };
 
-	map  pairs  = { "a":1, "b":2 };
-	mmap mpairs = { "a":1, "a":2, "b":3, "b":3 };
+	map<string,i32>  pairs  = { "a":1, "b":2 };
+	mmap<string,i32> mpairs = { "a":1, "a":2, "b":3, "b":3 };
 
 	return 0;
 }

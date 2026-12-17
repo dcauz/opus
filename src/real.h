@@ -71,6 +71,11 @@ public:
     bool assignableTo( const Type * ) const override;
 
 		bool isNumeric() const final { return true; }
+
+		static const int RANK = 900;
+
+		int	rank() const override { return RANK; }
+
 private:
 	//Expr * value_;	
 };

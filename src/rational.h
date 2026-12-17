@@ -27,6 +27,10 @@ public:
     bool assignableTo( const Type * ) const override;
 
 		bool isNumeric() const final { return true; }
+
+		static const int RANK = 800;
+
+		int rank() const final { return RANK; }
 };
 
 

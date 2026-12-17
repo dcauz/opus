@@ -1,5 +1,5 @@
 #include "map.h"
-#include "multiset.h"
+#include "mset.h"
 
 
 Map::Map( std::vector<Value *> * v ):values_(v)
@@ -21,11 +21,11 @@ TODO // semCheck
 bool MapType::eqCompareTo( const Type * t ) const
 {
 	const MapType * st = dynamic_cast<const MapType *>(t);
-	Type * ele;
+	const Type * ele;
 	
 	if( st != nullptr )
 		ele = st->ele();
-	else if( const MultisetType * mt = dynamic_cast<const MultisetType *>(t))
+	else if( const MSetType * mt = dynamic_cast<const MSetType *>(t))
 		ele = mt->ele();
 	else
 		return false;
@@ -36,11 +36,11 @@ bool MapType::eqCompareTo( const Type * t ) const
 bool MapType::compareTo( const Type * t )  const
 {
 	const MapType * st = dynamic_cast<const MapType *>(t);
-	Type * ele;
+	const Type * ele;
 	
 	if( st != nullptr )
 		ele = st->ele();
-	else if( const MultisetType * mt = dynamic_cast<const MultisetType *>(t))
+	else if( const MSetType * mt = dynamic_cast<const MSetType *>(t))
 		ele = mt->ele();
 	else
 		return false;
@@ -50,12 +50,13 @@ bool MapType::compareTo( const Type * t )  const
 
 bool MapType::assignableTo( const Type * t ) const
 {
+PENTER
 	const MapType * st = dynamic_cast<const MapType *>(t);
-	Type * ele;
+	const Type * ele;
 	
 	if( st != nullptr )
 		ele = st->ele();
-	else if( const MultisetType * mt = dynamic_cast<const MultisetType *>(t))
+	else if( const MSetType * mt = dynamic_cast<const MSetType *>(t))
 		ele = mt->ele();
 	else
 		return false;

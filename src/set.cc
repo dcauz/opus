@@ -1,5 +1,6 @@
 #include "set.h"
-#include "multiset.h"
+#include "mset.h"
+#include "expr.h"
 
 
 Set::Set( std::vector<Value *> * v ):values_(v)
@@ -21,11 +22,11 @@ TODO // semCheck
 bool SetType::eqCompareTo( const Type * t ) const
 {
 	const SetType * st = dynamic_cast<const SetType *>(t);
-	Type * ele;
+	const Type * ele;
 	
 	if( st != nullptr )
 		ele = st->ele();
-	else if( const MultisetType * mt = dynamic_cast<const MultisetType *>(t))
+	else if( const MSetType * mt = dynamic_cast<const MSetType *>(t))
 		ele = mt->ele();
 	else
 		return false;
@@ -35,12 +36,13 @@ bool SetType::eqCompareTo( const Type * t ) const
 
 bool SetType::compareTo( const Type * t )  const
 {
+PENTER
 	const SetType * st = dynamic_cast<const SetType *>(t);
-	Type * ele;
+	const Type * ele;
 	
 	if( st != nullptr )
 		ele = st->ele();
-	else if( const MultisetType * mt = dynamic_cast<const MultisetType *>(t))
+	else if( const MSetType * mt = dynamic_cast<const MSetType *>(t))
 		ele = mt->ele();
 	else
 		return false;
@@ -50,57 +52,26 @@ bool SetType::compareTo( const Type * t )  const
 
 bool SetType::assignableTo( const Type * t ) const
 {
+PENTER
 	const SetType * st = dynamic_cast<const SetType *>(t);
-	Type * ele;
+	const Type * ele;
 	
 	if( st != nullptr )
+	{
+SNAT
 		ele = st->ele();
-	else if( const MultisetType * mt = dynamic_cast<const MultisetType *>(t))
+	}
+	else if( const MSetType * mt = dynamic_cast<const MSetType *>(t))
+	{
+SNAT
 		ele = mt->ele();
+	}
 	else
+	{
+SNAT
 		return false;
+	}
 
+SNAT
 	return ele_->assignableTo( ele );
-}
-
-///////////////////////////////////////////////////////////////////////////////
-
-MSet::MSet( std::vector<Expr *> && vals ): values_(vals) {}
-
-MSet::~MSet()
-{
-	for( Expr * e : values_ )
-		delete e;
-}
-
-bool MSet::genCode( GenCodeContext & ) const
-{
-	TODO
-	return false;
-}
-
-const Type * MSet::semCheck( SemCheckContext & ) const
-{
-	TODO
-	return nullptr;
-}
-
-///////////////////////////////////////////////////////////////////////////////
-
-bool MSetType::eqCompareTo( const Type * ) const
-{
-	TODO
-	return false;
-}
-
-bool MSetType::assignableTo( const Type * ) const
-{
-	TODO
-	return false;
-}
-
-bool MSetType::compareTo( const Type * ) const
-{
-	TODO
-	return false;
 }

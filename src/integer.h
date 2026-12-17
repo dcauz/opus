@@ -178,6 +178,9 @@ public:
 	int bits() const { return B; }
 
 	bool isNumeric() const final { return true; }
+
+	int rank() const final { return B; }
+	bool isSigned() const final { return true; }
 };
 
 template <int B> class UnType : public Type
@@ -203,6 +206,8 @@ public:
 	int bits() const { return B; }
 
 	bool isNumeric() const final { return true; }
+
+	int rank() const final { return B; }
 };
 
 template <int B> class NnType : public Type
@@ -228,6 +233,8 @@ public:
 	int bits() const { return B; }
 
 	bool isNumeric() const final { return true; }
+
+	int rank() const final { return B; }
 };
 
 template <int B> class ZnType : public Type
@@ -253,6 +260,9 @@ public:
 	int bits() const { return B; }
 
 	bool isNumeric() const final { return true; }
+
+	int rank() const final { return B; }
+	bool isSigned() const final { return true; }
 };
 
 class IntegerType : public Type
@@ -268,6 +278,10 @@ public:
 	bool assignableTo( const Type * ) const override;
 
 	bool isNumeric() const final { return true; }
+
+	static const int RANK = 500;
+	int rank() const final { return RANK; }
+	bool isSigned() const final { return true; }
 };
 
 extern IntegerType * integerType;
@@ -285,6 +299,9 @@ public:
 	bool assignableTo( const Type * ) const override;
 
 	bool isNumeric() const final { return true; }
+
+	static const int RANK = 500;
+	int rank() const final { return RANK; }
 };
 
 extern NaturalType * naturalType;

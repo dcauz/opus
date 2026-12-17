@@ -28,7 +28,7 @@ src/main.cc \
 src/map.cc \
 src/mmap.cc \
 src/matrix.cc \
-src/multiset.cc \
+src/mset.cc \
 src/mutex.cc \
 src/nodes.cc \
 src/object.cc \
@@ -54,7 +54,6 @@ src/parseReturn.cc \
 src/parseSelect.cc \
 src/parseStatement.cc \
 src/parseSwitch.cc \
-src/parseTypeExpr.cc \
 src/parseTypeParams.cc \
 src/parseTry.cc \
 src/parseType.cc \

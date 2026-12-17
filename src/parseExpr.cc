@@ -6,6 +6,7 @@
 #include "bool.h"
 #include "regex.h"
 #include "set.h"
+#include "mset.h"
 #include "vector.h"
 
 #include <unordered_set>
@@ -256,10 +257,10 @@ static Expr * createLiteral( const Token & t, std::vector<Expr *> & values, ID t
 		break;
 
 	case ID::SEQ_LIT:
-		return new Literal<Vector>( t.line(), t.column(), Vector(std::move(values)) );
+		return new Literal<Vector *>( t.line(), t.column(), new Vector(std::move(values)) );
 
 	case ID::MSET_LIT:
-		return new Literal<MSet>( t.line(), t.column(), MSet(std::move(values)) );
+		return new Literal<MSet *>( t.line(), t.column(), new MSet(std::move(values)) );
 	
 	case ID::MMAP_LIT:
 		dumpToken( __FILE__, __LINE__, t );

@@ -25,8 +25,50 @@ public:
 	virtual bool isNumeric() const	{ return false; }
 	virtual bool isString() const 	{ return false; }
 	virtual bool isDate() const 		{ return false; }
+	virtual	bool isChar() const			{ return false; }
+	virtual bool isBool() const			{ return false; }
+	virtual bool isTime() const			{ return false; }
+	virtual bool isDuration() const	{ return false; }
+
+	virtual bool isList() const			{ return false; }
+	virtual bool isQueue() const		{ return false; }
+	virtual bool isRegExp() const		{ return false; }
+	virtual bool isGraph() const		{ return false; }
+	virtual bool isSet() const			{ return false; }
+	virtual bool isMap() const			{ return false; }
+	virtual bool isHeap() const			{ return false; }
+	virtual bool isStack() const		{ return false; }
+
+	virtual bool isFunction() const	{ return false; }
+
+	virtual bool isMutex() const		{ return false; }
+	virtual bool isSemaphore() const{ return false; }
+
+	virtual bool isClass() const		{ return false; }
+	virtual bool isUnion() const		{ return false; }
+	virtual bool isRelation() const	{ return false; }
+	virtual bool isEnum() const			{ return false; }
+
+	virtual int	 rank() const				{ return -1; }
+	virtual bool isSigned() const		{ return false; }
+
+	static bool contains ( const Type *, const Type * );
 };
 
+class TypeSum : public Type
+{
+public:
+
+	bool	contains( const Type * );
+	void	add( const Type * );
+
+	bool eqCompareTo( const Type * ) const override;
+	bool compareTo( const Type * ) const override;
+	bool assignableTo( const Type * ) const override;
+
+private:
+	std::vector<const Type *>	elements_;
+};
 
 class Nullable: public Type
 {

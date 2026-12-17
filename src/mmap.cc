@@ -1,31 +1,31 @@
 #include "mmap.h"
-#include "multiset.h"
+#include "mset.h"
 
 
-MultiMap::MultiMap( std::vector<Value *> * v ):values_(v)
+MMap::MMap( std::vector<Value *> * v ):values_(v)
 {
 }
 
-bool MultiMap::genCode( GenCodeContext & ) const
+bool MMap::genCode( GenCodeContext & ) const
 {
 TODO // genCode
 	return false;
 }
 
-const Type * MultiMap::semCheck( SemCheckContext & ) const
+const Type * MMap::semCheck( SemCheckContext & ) const
 {
 TODO // semCheck
 	return nullptr;
 }
 
-bool MultiMapType::eqCompareTo( const Type * t ) const
+bool MMapType::eqCompareTo( const Type * t ) const
 {
-	const MultiMapType * st = dynamic_cast<const MultiMapType *>(t);
-	Type * ele;
+	const MMapType * st = dynamic_cast<const MMapType *>(t);
+	const Type * ele;
 	
 	if( st != nullptr )
 		ele = st->ele();
-	else if( const MultisetType * mt = dynamic_cast<const MultisetType *>(t))
+	else if( const MSetType * mt = dynamic_cast<const MSetType *>(t))
 		ele = mt->ele();
 	else
 		return false;
@@ -33,14 +33,14 @@ bool MultiMapType::eqCompareTo( const Type * t ) const
 	return ele_->eqCompareTo( ele );
 }
 
-bool MultiMapType::compareTo( const Type * t )  const
+bool MMapType::compareTo( const Type * t )  const
 {
-	const MultiMapType * st = dynamic_cast<const MultiMapType *>(t);
-	Type * ele;
+	const MMapType * st = dynamic_cast<const MMapType *>(t);
+	const Type * ele;
 	
 	if( st != nullptr )
 		ele = st->ele();
-	else if( const MultisetType * mt = dynamic_cast<const MultisetType *>(t))
+	else if( const MSetType * mt = dynamic_cast<const MSetType *>(t))
 		ele = mt->ele();
 	else
 		return false;
@@ -48,14 +48,15 @@ bool MultiMapType::compareTo( const Type * t )  const
 	return ele_->compareTo( ele );
 }
 
-bool MultiMapType::assignableTo( const Type * t ) const
+bool MMapType::assignableTo( const Type * t ) const
 {
-	const MultiMapType * st = dynamic_cast<const MultiMapType *>(t);
-	Type * ele;
+PENTER
+	const MMapType * st = dynamic_cast<const MMapType *>(t);
+	const Type * ele;
 	
 	if( st != nullptr )
 		ele = st->ele();
-	else if( const MultisetType * mt = dynamic_cast<const MultisetType *>(t))
+	else if( const MSetType * mt = dynamic_cast<const MSetType *>(t))
 		ele = mt->ele();
 	else
 		return false;

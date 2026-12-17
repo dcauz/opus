@@ -19,10 +19,14 @@
 #include "regex.h"
 #include "semaphore.h"
 #include "set.h"
+#include "mset.h"
 #include "string.h"
 #include "time.h"
+#include "vector.h"
 #include "void.h"
+
 #include <stdexcept>
+#include <vector>
 
 
 /**
@@ -167,7 +171,7 @@ static Type * getType( Token & token )
 	case ID::LSTRING:	type = new LStringType();	break;
 	case ID::LTSTRING:type = new LTStringType();	break;
 	case ID::MAP:		type = new MapType();	break;
-	case ID::MMAP:	type = new MultiMapType();	break;
+	case ID::MMAP:	type = new MMapType();	break;
 	case ID::MUTEX:	type = new MutexType();	break;
 
 	case ID::N:			type = new NaturalType();	break;
@@ -317,8 +321,6 @@ PENTER
 	bool	isSPtr = false;
 	bool	isWPtr = false;
 
-	std::vector<up<Expr>>	dims;
-
 	while ( token.isModifier() )
 	{
 		declarators += static_cast<unsigned>(token.id());
@@ -366,6 +368,7 @@ PENTER
 	// dims 
 	if( token.id() == ID::LBRACKET )
 	{
+		std::vector<Expr *>	dims;
 		while(true)
 		{
 			// dims
@@ -378,21 +381,26 @@ PENTER
 			// 	: dimList ',' expr
 			// 	| expr
 
-			Expr * expr;
+			Expr * expr = nullptr;
 			if(!parseExpr( &expr, ETC::COMMA_RBRACKET, STR::NONE, token))
 			{
  	  		dumpToken( __FILE__, __LINE__, token );
 		   	TODO
 			}
-			else if( token.id() == ID::RBRACKET )
+
+			if(expr)
+				dims.push_back(expr);
+	
+			if( token.id() == ID::RBRACKET )
 			{
+			
 				lex(token);
 				if( token.id() != ID::LBRACKET )
 					break;
 			}
 			else if( token.id() == ID::COMMA )
 			{
-				// todo: add it to the list of dims
+				// noop
 			}
 			else
 			{
@@ -400,6 +408,9 @@ PENTER
 		   	TODO
 			}
 		}
+
+		// create vector type
+		*type = new VectorType( *type, dims );
 	}
 
 	// pointerMods 

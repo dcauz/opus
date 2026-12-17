@@ -34,6 +34,8 @@ public:
 
 	bool isNumeric() const final { return true; }
 
+	const static int RANK = 1000;
+
 private:
 	const Type	*	base_;
 };

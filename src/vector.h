@@ -23,7 +23,17 @@ private:
 class VectorType : public Type
 {
 public:
+	VectorType( const Type * et, std::vector<Expr *> & dims ):eleType_(et), dims_(dims) {}
+	VectorType( const Type * et ):eleType_(et) {}
+
+	bool eqCompareTo( const Type * ) const override;
+	bool compareTo( const Type * ) const override;
+	bool assignableTo( const Type * ) const override;
+
+	const std::vector<Expr *>	& dims() const	{ return dims_; }
+	const Type	* eleType() const							{ return eleType_; }
 
 private:
-	Type	* eleType_;
+	const Type	* eleType_;
+	std::vector<Expr *>	dims_;
 };

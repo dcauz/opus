@@ -2,6 +2,7 @@
 
 bool MatrixType::eqCompareTo( const Type * t ) const
 {
+PENTER
 	const MatrixType * mt = dynamic_cast<const MatrixType *>(t);
 
 	if( mt == nullptr )
@@ -13,6 +14,7 @@ bool MatrixType::eqCompareTo( const Type * t ) const
 
 bool MatrixType::compareTo( const Type * t )  const
 {
+PENTER
 	const MatrixType * mt = dynamic_cast<const MatrixType *>(t);
 
 	if( mt == nullptr )
@@ -24,6 +26,7 @@ bool MatrixType::compareTo( const Type * t )  const
 
 bool MatrixType::assignableTo( const Type * t ) const
 {
+PENTER
 	const MatrixType * mt = dynamic_cast<const MatrixType *>(t);
 
 	if( mt == nullptr )

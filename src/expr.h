@@ -78,6 +78,34 @@ protected:
 	Integer * value_;
 };
 
+class Vector;
+template <> class Literal<Vector *>: public Expr
+{
+public:
+	Literal( unsigned short l, unsigned short c, Vector * v ):Expr(l,c), value_(v) {}
+
+	const char * id() const final { return "Integer"; }
+
+	bool genCode( GenCodeContext & gcc ) const final;      
+	const Type * semCheck( SemCheckContext & scc ) const final;
+protected:
+	Vector * value_;
+};
+
+class MSet;
+template <> class Literal<MSet *>: public Expr
+{
+public:
+	Literal( unsigned short l, unsigned short c, MSet * v ):Expr(l,c), value_(v) {}
+
+	const char * id() const final { return "Integer"; }
+
+	bool genCode( GenCodeContext & gcc ) const final;      
+	const Type * semCheck( SemCheckContext & scc ) const final;
+protected:
+	MSet * value_;
+};
+
 class Uniary: public Expr
 {
 public: 
