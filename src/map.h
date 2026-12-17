@@ -7,11 +7,11 @@
 class MapType: public CollectionType
 {
 public:
-	MapType( Type * ele=nullptr ):CollectionType(ele) {}
+	MapType():CollectionType() {}
 
-    bool eqCompareTo( const Type * ) const override;
-    bool compareTo( const Type * ) const override;
-    bool assignableTo( const Type * ) const override;
+  bool eqCompareTo( const Type * ) const override;
+  bool compareTo( const Type * ) const override;
+  bool assignableTo( const Type * ) const override;
 };
 
 class Map: public Value

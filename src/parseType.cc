@@ -351,12 +351,23 @@ PENTER
 		{
 			Type * arg;
 			lex(token);
-      if( !parseType( token, &arg, ETC::COMMA_GT, false ))
-      {
-				dumpToken( __FILE__, __LINE__, token );
-        TODO
-      }
+			if( token.isTypeDecl() )
+			{
+      	if( !parseType( token, &arg, ETC::COMMA_GT, false ))
+	      {
+					dumpToken( __FILE__, __LINE__, token );
+ 	       TODO
+ 	     }
 				
+				(*type)->templArgs().push_back(std::pair<const Type *, Expr *>(arg, nullptr ) );
+			}
+			else
+			{
+				Expr * expr;
+			
+				(*type)->templArgs().push_back(std::pair<const Type *, Expr *>( nullptr, expr ) );
+			}
+
 			if( token.id() == ID::GT )
 			{
 				lex(token);

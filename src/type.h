@@ -7,6 +7,8 @@
 #include "symbol.h"
 
 
+class Expr;
+
 class Type: public Symbol
 {
 public:
@@ -53,6 +55,12 @@ public:
 	virtual bool isSigned() const		{ return false; }
 
 	static bool contains ( const Type *, const Type * );
+
+	const std::vector<std::pair<const Type *, Expr * > > & templArgs() const { return templArgs_; }
+	std::vector<std::pair<const Type *, Expr * > > & templArgs() { return templArgs_; }
+	
+private:
+	std::vector<std::pair<const Type *, Expr * > > templArgs_;
 };
 
 class TypeSum : public Type
@@ -123,4 +131,21 @@ public:
 private:
 	Type * return_;
 	std::vector<Arg *> * args_;
+};
+
+class KeyValueType : public Type
+{
+public:
+	KeyValueType( const Type * kt, const Type * vt ): keyType_(kt), valueType_(vt) {}
+
+	const Type * keyType() const		{ return keyType_; }
+	const Type * valueType() const	{ return valueType_; }
+
+	bool eqCompareTo( const Type * ) const final;
+	bool compareTo( const Type * ) const final;
+	bool assignableTo( const Type * ) const final;
+
+private:
+	const Type * keyType_;
+	const Type * valueType_;
 };

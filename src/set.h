@@ -7,7 +7,7 @@
 class SetType: public CollectionType
 {
 public:
-	SetType( const Type * ele=nullptr ):CollectionType(ele) {}
+	SetType():CollectionType() {}
 
 	bool eqCompareTo( const Type * ) const override;
 	bool compareTo( const Type * ) const override;

@@ -7,12 +7,11 @@
 class HeapType: public CollectionType
 {
 public:
-	HeapType( Type * ele=nullptr ):CollectionType(ele) {}
+	HeapType():CollectionType() {}
 
-    bool eqCompareTo( const Type * ) const override;
-    bool compareTo( const Type * ) const override;
-    bool assignableTo( const Type * ) const override;
-
+  bool eqCompareTo( const Type * ) const override;
+  bool compareTo( const Type * ) const override;
+  bool assignableTo( const Type * ) const override;
 };
 
 

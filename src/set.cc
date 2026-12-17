@@ -25,13 +25,13 @@ bool SetType::eqCompareTo( const Type * t ) const
 	const Type * ele;
 	
 	if( st != nullptr )
-		ele = st->ele();
+		ele = st->templArgs()[0].first;
 	else if( const MSetType * mt = dynamic_cast<const MSetType *>(t))
-		ele = mt->ele();
+		ele = mt->templArgs()[0].first;
 	else
 		return false;
 
-	return ele_->eqCompareTo( ele );
+	return templArgs()[0].first->eqCompareTo( ele );
 }
 
 bool SetType::compareTo( const Type * t )  const
@@ -41,13 +41,13 @@ PENTER
 	const Type * ele;
 	
 	if( st != nullptr )
-		ele = st->ele();
+		ele = st->templArgs()[0].first;
 	else if( const MSetType * mt = dynamic_cast<const MSetType *>(t))
-		ele = mt->ele();
+		ele = mt->templArgs()[0].first;
 	else
 		return false;
 
-	return ele_->compareTo( ele );
+	return templArgs()[0].first->compareTo( ele );
 }
 
 bool SetType::assignableTo( const Type * t ) const
@@ -59,12 +59,12 @@ PENTER
 	if( st != nullptr )
 	{
 SNAT
-		ele = st->ele();
+		ele = st->templArgs()[0].first;
 	}
 	else if( const MSetType * mt = dynamic_cast<const MSetType *>(t))
 	{
 SNAT
-		ele = mt->ele();
+		ele = mt->templArgs()[0].first;
 	}
 	else
 	{
@@ -73,5 +73,5 @@ SNAT
 	}
 
 SNAT
-	return ele_->assignableTo( ele );
+	return templArgs()[0].first->assignableTo( ele );
 }

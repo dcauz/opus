@@ -7,12 +7,11 @@
 class QueueType: public CollectionType
 {
 public:
-	QueueType( Type * ele ):CollectionType(ele) {}
+	QueueType( ):CollectionType() {}
 
-    bool eqCompareTo( const Type * ) const override;
-    bool compareTo( const Type * ) const override;
-    bool assignableTo( const Type * ) const override;
-
+  bool eqCompareTo( const Type * ) const override;
+  bool compareTo( const Type * ) const override;
+  bool assignableTo( const Type * ) const override;
 };
 
 

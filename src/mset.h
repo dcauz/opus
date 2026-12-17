@@ -7,7 +7,7 @@
 class MSetType: public CollectionType
 {
 public:
-	MSetType( const Type * ele=nullptr ):CollectionType(ele) {}
+	MSetType():CollectionType() {}
 
 	bool eqCompareTo( const Type * ) const override;
 	bool compareTo( const Type * ) const override;

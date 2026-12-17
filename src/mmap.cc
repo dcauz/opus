@@ -20,46 +20,115 @@ TODO // semCheck
 
 bool MMapType::eqCompareTo( const Type * t ) const
 {
-	const MMapType * st = dynamic_cast<const MMapType *>(t);
-	const Type * ele;
+	const Type * key;
+	const Type * val;
 	
-	if( st != nullptr )
-		ele = st->ele();
+	if( const MMapType * st = dynamic_cast<const MMapType *>(t) )
+	{
+		key = st->templArgs()[0].first;
+		const KeyValueType * kvt = dynamic_cast<const KeyValueType *>(key);
+
+		if( kvt == nullptr )
+			val = st->templArgs()[1].first;
+		else
+		{
+			val = kvt->valueType();
+			key = kvt->keyType();
+		}
+	}
 	else if( const MSetType * mt = dynamic_cast<const MSetType *>(t))
-		ele = mt->ele();
+	{
+		key = mt->templArgs()[0].first;
+		const KeyValueType * kvt = dynamic_cast<const KeyValueType *>(key);
+
+		if( kvt == nullptr )
+			val = mt->templArgs()[1].first;
+		else
+		{
+			val = kvt->valueType();
+			key = kvt->keyType();
+		}
+	}
 	else
 		return false;
 
-	return ele_->eqCompareTo( ele );
+	return	templArgs()[0].first->eqCompareTo( key ) &&
+					templArgs()[1].first->eqCompareTo( val );
 }
 
 bool MMapType::compareTo( const Type * t )  const
 {
-	const MMapType * st = dynamic_cast<const MMapType *>(t);
-	const Type * ele;
+	const Type * key;
+	const Type * val;
 	
-	if( st != nullptr )
-		ele = st->ele();
+	if( const MMapType * st = dynamic_cast<const MMapType *>(t) )
+	{
+		key = st->templArgs()[0].first;
+		const KeyValueType * kvt = dynamic_cast<const KeyValueType *>(key);
+
+		if( kvt == nullptr )
+			val = st->templArgs()[1].first;
+		else
+		{
+			val = kvt->valueType();
+			key = kvt->keyType();
+		}
+	}
 	else if( const MSetType * mt = dynamic_cast<const MSetType *>(t))
-		ele = mt->ele();
+	{
+		key = mt->templArgs()[0].first;
+		const KeyValueType * kvt = dynamic_cast<const KeyValueType *>(key);
+
+		if( kvt == nullptr )
+			val = mt->templArgs()[1].first;
+		else
+		{
+			val = kvt->valueType();
+			key = kvt->keyType();
+		}
+	}
 	else
 		return false;
 
-	return ele_->compareTo( ele );
+	return	templArgs()[0].first->compareTo( key ) &&
+					templArgs()[1].first->compareTo( val );
 }
 
 bool MMapType::assignableTo( const Type * t ) const
 {
 PENTER
-	const MMapType * st = dynamic_cast<const MMapType *>(t);
-	const Type * ele;
+	const Type * key;
+	const Type * val;
 	
-	if( st != nullptr )
-		ele = st->ele();
+	if( const MMapType * st = dynamic_cast<const MMapType *>(t) )
+	{
+		key = st->templArgs()[0].first;
+		const KeyValueType * kvt = dynamic_cast<const KeyValueType *>(key);
+
+		if( kvt == nullptr )
+			val = st->templArgs()[1].first;
+		else
+		{
+			val = kvt->valueType();
+			key = kvt->keyType();
+		}
+	}
 	else if( const MSetType * mt = dynamic_cast<const MSetType *>(t))
-		ele = mt->ele();
+	{
+		key = mt->templArgs()[0].first;
+		const KeyValueType * kvt = dynamic_cast<const KeyValueType *>(key);
+
+		if( kvt == nullptr )
+			val = mt->templArgs()[1].first;
+		else
+		{
+			val = kvt->valueType();
+			key = kvt->keyType();
+		}
+	}
 	else
 		return false;
 
-	return ele_->assignableTo( ele );
+	return	templArgs()[0].first->assignableTo( key ) &&
+					templArgs()[1].first->assignableTo( val );
 }

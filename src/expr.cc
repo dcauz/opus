@@ -1249,10 +1249,12 @@ bool KeyValue::genCode( GenCodeContext & ) const
   return false;
 }
 
-const Type * KeyValue::semCheck( SemCheckContext & ) const
+const Type * KeyValue::semCheck( SemCheckContext & scc ) const
 {
-  TODO // semCheck
-  return errorType;
+	const Type * keyType = left_->semCheck( scc );
+	const Type * valueType = right_->semCheck( scc );
+
+  return new KeyValueType( keyType, valueType );
 }
 
 ///////////////////////////////////////////////////////////////////////////////

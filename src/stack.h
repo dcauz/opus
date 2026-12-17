@@ -7,11 +7,11 @@
 class StackType: public CollectionType
 {
 public:
-	StackType( Type * ele ):CollectionType(ele) {}
+	StackType( ):CollectionType() {}
 
-    bool eqCompareTo( const Type * ) const override;
-    bool compareTo( const Type * ) const override;
-    bool assignableTo( const Type * ) const override;
+  bool eqCompareTo( const Type * ) const override;
+  bool compareTo( const Type * ) const override;
+  bool assignableTo( const Type * ) const override;
 };
 
 

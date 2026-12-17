@@ -10,12 +10,12 @@ class Expr;
 class MatrixType: public CollectionType
 {
 public:
-	MatrixType( Type * ele, int r, int c ):CollectionType(ele), 
+	MatrixType( int r, int c ):CollectionType(), 
 		rows_(r), cols_(c) {}
 
-    bool eqCompareTo( const Type * ) const override;
-    bool compareTo( const Type * ) const override;
-    bool assignableTo( const Type * ) const override;
+  bool eqCompareTo( const Type * ) const override;
+  bool compareTo( const Type * ) const override;
+  bool assignableTo( const Type * ) const override;
 
 	int rows() const { return rows_; }
 	int cols() const { return cols_; }

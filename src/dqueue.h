@@ -6,7 +6,7 @@
 class DQueueType: public CollectionType
 {
 public:
-	DQueueType( Type * ele ):CollectionType(ele) {}
+	DQueueType( ):CollectionType() {}
 
     bool eqCompareTo( const Type * ) const override;
     bool compareTo( const Type * ) const override;

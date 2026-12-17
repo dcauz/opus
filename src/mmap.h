@@ -7,7 +7,7 @@
 class MMapType: public CollectionType
 {
 public:
-	MMapType( Type * ele=nullptr ):CollectionType(ele) {}
+	MMapType():CollectionType() {}
 
   bool eqCompareTo( const Type * ) const override;
   bool compareTo( const Type * ) const override;

@@ -8,6 +8,8 @@
 
 ErrorType *	errorType(new ErrorType);
 
+///////////////////////////////////////////////////////////////////////////////
+
 bool Nullable::eqCompareTo( const Type * ) const
 {	
 	TODO // comp/assign
@@ -26,6 +28,7 @@ bool Nullable::assignableTo( const Type * ) const
 	return false;
 }
 
+///////////////////////////////////////////////////////////////////////////////
 
 bool UnknownType::eqCompareTo( const Type * ) const
 {	
@@ -42,6 +45,7 @@ bool UnknownType::assignableTo( const Type * ) const
 	return false;
 }
 
+///////////////////////////////////////////////////////////////////////////////
 
 bool ErrorType::eqCompareTo( const Type * ) const
 {	
@@ -58,6 +62,7 @@ bool ErrorType::assignableTo( const Type * ) const
 	return false;
 }
 
+///////////////////////////////////////////////////////////////////////////////
 
 FunctionType::FunctionType( 
 	int , 
@@ -89,7 +94,7 @@ bool FunctionType::assignableTo( const Type * ) const
 	return false;
 }
 
-//////////////////////////////
+///////////////////////////////////////////////////////////////////////////////
 
 bool	TypeSum::contains( const Type * t )
 {
@@ -120,7 +125,27 @@ bool TypeSum::assignableTo( const Type * ) const
 	return false;
 }
 
-//////////////////////////////////////////
+///////////////////////////////////////////////////////////////////////////////
+
+bool KeyValueType::eqCompareTo( const Type * ) const
+{
+	TODO
+	return false;
+}
+
+bool KeyValueType::compareTo( const Type * ) const
+{
+	TODO
+	return false;
+}
+
+bool KeyValueType::assignableTo( const Type * ) const
+{
+	TODO
+	return false;
+}
+
+///////////////////////////////////////////////////////////////////////////////
 
 // Returns true if t1 contains t2
 // ie. The set of values associated with t1 contains the set of values

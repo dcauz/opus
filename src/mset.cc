@@ -37,7 +37,10 @@ TODO
     }
   }
 
-  return new MSetType( eleType );
+  MSetType * ans = new MSetType();
+	ans->templArgs().push_back( std::pair<const Type *, Expr *>(eleType, nullptr ));
+
+	return ans;
 }
 
 ///////////////////////////////////////////////////////////////////////////////
@@ -48,13 +51,13 @@ bool MSetType::eqCompareTo( const Type * t ) const
   const Type * ele;
   
   if( st != nullptr )
-    ele = st->ele();
+    ele = st->templArgs()[0].first;
   else if( const MSetType * mt = dynamic_cast<const MSetType *>(t))
-    ele = mt->ele();
+    ele = mt->templArgs()[0].first;
   else
     return false;
 
-  return ele_->eqCompareTo( ele );
+  return templArgs()[0].first->eqCompareTo( ele );
 }
 
 bool MSetType::compareTo( const Type * t )  const
@@ -63,13 +66,13 @@ bool MSetType::compareTo( const Type * t )  const
   const Type * ele;
   
   if( st != nullptr )
-    ele = st->ele();
+    ele = st->templArgs()[0].first;
   else if( const MSetType * mt = dynamic_cast<const MSetType *>(t))
-    ele = mt->ele();
+    ele = mt->templArgs()[0].first;
   else
     return false;
 
-  return ele_->compareTo( ele );
+  return templArgs()[0].first->compareTo( ele );
 }
 
 bool MSetType::assignableTo( const Type * t ) const
@@ -79,11 +82,11 @@ PENTER
   const Type * ele;
   
   if( st != nullptr )
-    ele = st->ele();
+    ele = st->templArgs()[0].first;
   else if( const MSetType * mt = dynamic_cast<const MSetType *>(t))
-    ele = mt->ele();
+    ele = mt->templArgs()[0].first;
   else
     return false;
 
-  return ele_->assignableTo( ele );
+  return templArgs()[0].first->assignableTo( ele );
 }
