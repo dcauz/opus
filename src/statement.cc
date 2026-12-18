@@ -218,6 +218,8 @@ const Type * FunctionDef::semCheck( SemCheckContext & scc ) const
 PENTER
 	scc.pushBlockOwner(BlockOwner::Routine);
 
+	scc.returnType( returnType() );
+
 	if( !scc.validBlockNesting() )
 		return errorType;
 
@@ -414,8 +416,28 @@ PENTER
 const Type * Return::semCheck( SemCheckContext & scc ) const 
 {
 PENTER
-	TODO // semCheck
-	return errorType;
+	if( value_ != nullptr )
+	{
+		const Type * retType = value_->semCheck( scc );
+		const Type * funcRetType = scc.returnType();
+		
+		if( dynamic_cast<const VoidType *>(funcRetType) != nullptr )
+		{
+			TODO
+		}
+
+		if(!funcRetType->assignableTo( retType ))
+		{
+			TODO
+		}
+		else
+			return funcRetType;
+	}
+	else
+	{
+		TODO // semCheck
+		return errorType;
+	}
 }
 
 const Type * Case::semCheck( SemCheckContext & ) const 

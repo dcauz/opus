@@ -53,10 +53,15 @@ public:
 	void popSwitchCondType()			  		{ switchCondType_.pop(); }
 	const Type * switchCondType() const { return switchCondType_.top(); }
 
+	const Type	* returnType() const		{ return returnType_; }
+	void returnType( const Type * rt ) 	{ returnType_ = rt; }
+
 private:
 
 	std::vector<BlockOwner> blockOwners_;
 
 	SymbolTable * symtbl_;
 	std::stack<const Type * > switchCondType_;
+
+	const Type * returnType_;
 };

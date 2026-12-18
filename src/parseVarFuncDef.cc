@@ -119,7 +119,10 @@ PENTER
 
 		case idSeen:
 			if( token.id() == ID::LPAREN )
+			{
+				// this is a function definition. set the return type
 				state = lParenSeen;
+			}
 			else if( token.id() == ID::ASSIGN )
 				state = assSeen;
 			else if( token.id() == ID::SCOLON )

@@ -121,15 +121,17 @@ class Arg;
 class FunctionType : public Type
 {
 public:
-	FunctionType( int decls, const char * name, Type * rt, std::vector<Arg *> * args );
+	FunctionType( int decls, const char * name, const Type * rt, std::vector<Arg *> * args );
 	~FunctionType();
 
 	bool eqCompareTo( const Type * ) const final;
 	bool compareTo( const Type * ) const final;
 	bool assignableTo( const Type * ) const final;
 
+	const Type * returnType() const { return return_; }
+
 private:
-	Type * return_;
+	const Type * return_;
 	std::vector<Arg *> * args_;
 };
 

@@ -67,7 +67,7 @@ bool ErrorType::assignableTo( const Type * ) const
 FunctionType::FunctionType( 
 	int , 
 	const char * n,
-	Type * rt, 
+	const Type * rt, 
 	std::vector<Arg *> * args ): Type(n), return_(rt), args_(args)
 {
 }
