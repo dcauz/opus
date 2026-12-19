@@ -51,7 +51,7 @@ usage:	std::cerr << "usage: " << argv[0] << " [-d|-p] program-files" << std::end
 			if( parseOnly )
 				return 0;
 
-			if(!parser.program().semCheck())
+			if(!parser.program().semCheck(parser.globalSymTbl() ))
 			{
 				std::cerr << "semantic check failed" << std::endl;
 				return 3;

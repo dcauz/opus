@@ -721,6 +721,8 @@ void dumpToken( const char * f, int l, const Token & token )
 	case ID::MODULE_NAME:		ss << "module-name:" 	<< token.str();break;
 	case ID::RELATION_NAME:	ss << "relation-name:"<< token.str();break;
 	case ID::UNION_NAME:		ss << "union-name:" 	<< token.str();break;
+
+	case ID::sTYPE_NAME:
 	case ID::TYPE_NAME:		 	ss << "type-name:" 	<< token.str();break;
 
   case ID::FUN_NAME:

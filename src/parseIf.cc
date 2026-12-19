@@ -27,6 +27,8 @@ PENTER
 		return false;
 	}
 
+	SymTblStacker sts( this, ST_Type::IF );
+
 	lex( lval );
 
 	// Get expr or varDef
@@ -53,12 +55,12 @@ PENTER
 		return false;
 	}
 	
-    lex( lval );
+  lex( lval );
 
 	if( expr )
- 	  *i = new If( 0, 0, expr, istatement );
+ 	  *i = new If( 0, 0, expr, istatement, currSymTbl );
 	else
-	  *i = new If( 0, 0, varDef, istatement );
+	  *i = new If( 0, 0, varDef, istatement, currSymTbl );
 
 	if( lval.id() == ID::ELSE )
 	{

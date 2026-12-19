@@ -789,7 +789,7 @@ PENTER
 				state = valueSeen;
 			}
 			// id
-			else if( token.isId() )
+			else if( token.isVar() )
 			{
 				Expr * name = new Name( token.line(), token.column(),  token.str() );
 				exprStack.push(name);
@@ -995,7 +995,7 @@ PENTER
 				exprStack.push(lit);
 				state = valueSeen;
 			}
-			else if( token.isId() )
+			else if( token.isVar() )
 			{
 				Expr * name = new Name( token.line(), token.column(),  token.str() );
 				exprStack.push(name);
@@ -1020,7 +1020,7 @@ PENTER
 				exprStack.push(lit);
 				state = valueSeen;
 			}
-			else if( token.isId() )
+			else if( token.isVar() )
 			{
 				Expr * name = new Name( token.line(), token.column(),  token.str() );
 				exprStack.push(name);
@@ -1066,7 +1066,7 @@ PENTER
 		}
 		case valueSeen:
 		{
-			if( token.isId() && isTerminateWord(  token.str(), str ))
+			if( token.isVar() && isTerminateWord(  token.str(), str ))
 			{
 				bool rc = reduceAndPop( this, expr, initOpStack, initExprStack );
 				assert( (int)opStack.size() == initOpStack && (int)exprStack.size() == initExprStack );

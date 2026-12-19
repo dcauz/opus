@@ -2,143 +2,139 @@
 #include "type.h"
 #include "statement.h"
 
+
 using namespace std;
+
 
 SymbolTable::~SymbolTable()
 {
-	for( auto & p : alias_ )
-		delete p.second;
-
-    for( auto & p : modules_ )
-		delete p.second;
-	
-    for( auto & p : enumMembers_ )
-		delete p.second;
+printf( "%s:%d symtbl dtor %p\n", __FILE__, __LINE__, this );
 }
 
-void SymbolTable::addType( Type * t )
+bool SymbolTable::addType( Type * t )
 {
-	if( t->name().length() > 0 )
+printf( "%s:%d symtbl %p: add type %s\n", __FILE__, __LINE__, this, t->name().c_str() );
+	Symbol * sym = find( t->name(), false );
+
+	if( sym != nullptr )
+		return false;
+
+	symbols_.insert( make_pair( t->name(), t ));
+
+	return true;
+}
+
+bool SymbolTable::addVariable( Variable * v )
+{
+printf( "%s:%d symtbl %p: add variable %s\n", __FILE__, __LINE__, this, v->name().c_str() );
+	Symbol * sym = find( v->name(), false );
+
+	if( sym != nullptr )
+		return false;
+
+	symbols_.insert( make_pair( v->name(), v ));
+
+	return true;
+}
+
+bool SymbolTable::addFunction( FunctionType	* ft )
+{
+printf( "%s:%d symtbl %p: add function %s\n", __FILE__, __LINE__, this, ft->name().c_str() );
+	Symbol * sym = find( ft->name(), false );
+
+	if( sym != nullptr )
 	{
-//printf( "%s:%d symtbl %p: add %s\n", __FILE__, __LINE__, this, t->name().c_str() );
-		types_.insert( make_pair( t->name(), t ));
+		// Functions with different signatures can be added to the same symbol table
+		//
+TODO
 	}
+
+	symbols_.insert( make_pair( ft->name(), ft ));
+
+	return true;
 }
 
-void SymbolTable::addVariable( Variable * v )
+bool SymbolTable::addModule( Module * ns )
 {
-	if( v->name().length() > 0 )
+printf( "%s:%d symtbl %p: add module %s\n", __FILE__, __LINE__, this, ns->name().c_str() );
+	Symbol * sym = find( ns->name(), false );
+
+	if( sym != nullptr )
+		return false;
+
+	symbols_.insert( make_pair( ns->name(), ns ));
+
+	return true;
+}
+
+bool SymbolTable::addEnumMember( EnumMember * em )
+{
+printf( "%s:%d symtbl %p: add enum mem %s\n", __FILE__, __LINE__, this, em->name().c_str() );
+	Symbol * sym = find( em->name(), false );
+
+	if( sym != nullptr )
+		return false;
+
+	symbols_.insert( make_pair( em->name(), em ));
+
+	return true;
+}
+
+Symbol * SymbolTable::find( const std::string & n, bool searchParents )
+{
+	auto it = symbols_.find(n);
+
+printf( "%s:%d st %p find [%s]\n", __FILE__, __LINE__, this, n.c_str() ); fflush(stdout);
+	if( it != symbols_.end() )
 	{
-//printf( "%s:%d symtbl %p: add %s\n", __FILE__, __LINE__, this, v->name().c_str() );
-		variables_.insert( make_pair( v->name(), v ));
-	}
-}
-
-void SymbolTable::addFunction( FunctionType  * ft )
-{
-	if( ft->name().length() > 0 )
-	{
-//printf( "%s:%d symtbl %p: add %s\n", __FILE__, __LINE__, this, ft->name().c_str() );
-		functions_.insert( make_pair( ft->name(), ft ));
-	}
-}
-
-void SymbolTable::addAlias( Alias * a )
-{
-	if( a->name().length() > 0 )
-	{
-//printf( "%s:%d symtbl %p: add %s\n", __FILE__, __LINE__, this, a->name().c_str() );
-		alias_.insert( make_pair( a->name(), a ));
-	}
-}
-
-void SymbolTable::addModule( Module * ns )
-{
-	if( ns->name().length() > 0 )
-	{
-//printf( "%s:%d symtbl %p: add %s\n", __FILE__, __LINE__, this, ns->name().c_str() );
-		modules_.insert( make_pair( ns->name(), ns ));
-	}
-}
-
-void SymbolTable::addEnumMember( EnumMember * em )
-{
-	if( em->name().length() > 0 )
-	{
-//printf( "%s:%d symtbl %p: add %s\n", __FILE__, __LINE__, this, em->name().c_str() );
-		enumMembers_.insert( make_pair( em->name(), em ));
-	}
-}
-
-Symbol * SymbolTable::find( const std::string & n )
-{
-//printf( "%s:%d st %p find [%s]\n", __FILE__, __LINE__, this, n.c_str() ); fflush(stdout);
-	auto it = types_.find(n);
-	if( it != types_.end())
+printf( "%s:%d st %p find [%s] %p\n", __FILE__, __LINE__, this, n.c_str(), it->second ); fflush(stdout);
 		return it->second;
+	}
 
-	auto iv = variables_.find(n);
-	if( iv != variables_.end())
-		return iv->second;
-
-	auto ift = functions_.find(n);
-	if( ift != functions_.end())
-		return ift->second;
-
-	auto ia = alias_.find(n);
-	if( ia != alias_.end())
-		return ia->second;
-
-	auto na = modules_.find(n);
-	if( na != modules_.end())
-		return na->second;
-
-	auto em = enumMembers_.find(n);
-	if( em != enumMembers_.end())
-		return em->second;
-
-	if( parent_ != nullptr )
+printf( "%s:%d st %p find [%s]\n", __FILE__, __LINE__, this, n.c_str() ); fflush(stdout);
+	if( searchParents && ( parent_ != nullptr ) )
+	{
 		return parent_->find( n );
+	}
+printf( "%s:%d st %p find [%s] FAILED\n", __FILE__, __LINE__, this, n.c_str() ); fflush(stdout);
 
 	return nullptr;
 }
 
-Type * SymbolTable::findType( const char * n )
+Type * SymbolTable::findType( const string & n )
 {
-	auto it = types_.find(n);
-
-	return ( it != types_.end())? it->second:nullptr;
+	Symbol * sym = find(n);
+	return dynamic_cast<Type *>(sym);
 }
 
-Variable * SymbolTable::findVariable( const char * n )
+Variable * SymbolTable::findVariable( const string & n )
 {
-	auto iv = variables_.find(n);
-	return ( iv != variables_.end())?iv->second:nullptr;
+	Symbol * sym = find(n);
+	return dynamic_cast<Variable *>(sym);
 }
 
-FunctionType * SymbolTable::findFunction( const char * n )
+vector<FunctionType *> SymbolTable::findFunction( const string & n )
 {
-	auto ift = functions_.find(n);
-	return ( ift != functions_.end())?ift->second:nullptr;
-}
-
-Alias * SymbolTable::findAlias( const char * n )
-{
-	auto ia = alias_.find(n);
+	Symbol * sym = find(n);
 	
-	return ( ia != alias_.end())? ia->second: nullptr;
+	FunctionType * ft = dynamic_cast<FunctionType *>(sym);
+
+	vector<FunctionType *>	ans;
+
+	if( ft != nullptr )
+		ans.push_back(ft);
+
+	return ans;
 }
 
-Module * SymbolTable::findModule( const char * n )
+Module * SymbolTable::findModule( const string & n )
 {
-	auto in = modules_.find(n);
-	
-	return ( in != modules_.end())? in->second: nullptr;
+	Symbol * sym = find(n);
+	return dynamic_cast<Module *>(sym);
 }
 
-EnumMember * SymbolTable::findEnumMember( const char * n )
+EnumMember * SymbolTable::findEnumMember( const string & n )
 {
-	auto ie = enumMembers_.find(n);
-	
-	return ( ie != enumMembers_.end())? ie->second: nullptr;
+	Symbol * sym = find(n);
+	return dynamic_cast<EnumMember *>(sym);
 }

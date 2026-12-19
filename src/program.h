@@ -9,6 +9,7 @@
 
 
 class Statement;
+class SymbolTable;
 class Type;
 
 
@@ -21,7 +22,7 @@ public:
 	std::vector<Statement *> & statements();
 	std::vector<ILentity *>  & ilEntities();
 
-	bool semCheck() const;
+	bool semCheck( SymbolTable * ) const;
 	bool genCode();
 	bool outputIL() const;
 

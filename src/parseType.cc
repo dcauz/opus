@@ -301,6 +301,7 @@ static Type * getType( Token & token )
 	case ID::SET: 	type = new SetType();			break;
 	case ID::STACK: dumpToken( __FILE__, __LINE__, token ); TODO break;
 
+	case ID::sTYPE_NAME:
 	case ID::TYPE_NAME:
  		dumpToken( __FILE__, __LINE__, token );
 		TODO

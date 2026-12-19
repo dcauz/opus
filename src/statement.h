@@ -45,10 +45,10 @@ class Block: public Statement
 {
 public:
 	Block( 
-		int s, 
-		int e, 
+		int start, int e, 
+		SymbolTable * st,
 		std::vector<Statement *> * sts = nullptr ):
-		Statement(s,e), statements_(sts) {}
+		Statement(start,e), statements_(sts), symtbl_(st) {}
 
 	bool genCode( GenCodeContext & ) const final;
 	const Type * semCheck( SemCheckContext & ) const final;
@@ -58,22 +58,24 @@ public:
 
 private:
 	std::vector<Statement *> * statements_;
+	SymbolTable	* symtbl_;
 };
 
 class AtomicBlock: public Statement
 {
 public:
 	AtomicBlock( 
-		int s, 
-		int e, 
-		Statement * st = nullptr ):
-		Statement(s,e), block_(static_cast<Block *>(st)) {}
+		int start, int e, 
+		SymbolTable * st,
+		Statement 	* s = nullptr ):
+		Statement(start,e), block_(s), symtbl_(st) {}
 
 	bool genCode( GenCodeContext & ) const final;
 	const Type * semCheck( SemCheckContext & ) const final;
 
 private:
-	Block * block_;
+	Statement 	* block_;
+	SymbolTable	* symtbl_;
 };
 
 class ExprStatement : public Statement
@@ -101,10 +103,11 @@ private:
 class Private: public Definition
 {
 public:
-	Private( int s, int e ):Definition(s,e) {}
+	Private( int start, int e, SymbolTable * st):Definition(start,e), symtbl_(st) {}
 
 	bool genCode( GenCodeContext & ) const final;
 	const Type * semCheck( SemCheckContext & ) const final;
+	SymbolTable	* symtbl_;
 };
 
 class TemplateParam;
@@ -112,36 +115,39 @@ class TemplateParam;
 class TypeDef: public Definition, public Type
 {
 public:
-	TypeDef(int s, 
-			int e, 
-			const char * name,
-			std::vector<TemplateParam *>   * params, 
-			std::vector<Type *>   * bases,
-			Block * st = nullptr ): 
-		Definition(s,e), 
+	TypeDef(int start, int e, 
+			const char 									* name,
+			std::vector<TemplateParam *>* params, 
+			std::vector<Type *>   			* bases,
+			SymbolTable 								* st,
+			Block 											* s = nullptr ): 
+		Definition(start,e), 
 		Type(name),
 		params_(params),
 		bases_(bases),
-		body_(st)
+		body_(s),
+		symtbl_(st)
 	{}
 
-	TypeDef(int s, 
-			int e, 
-			const std::string & name,
-			std::vector<TemplateParam *>   * params, 
-			std::vector<Type *>   * bases,
-			Block * st = nullptr ): 
-		Definition(s,e), 
+	TypeDef(int start, int e, 
+			const std::string 					& name,
+			std::vector<TemplateParam *>* params, 
+			std::vector<Type *>   			* bases,
+			SymbolTable 								* st,
+			Block 											* s = nullptr ): 
+		Definition(start,e), 
 		Type(name),
 		params_(params),
 		bases_(bases),
-		body_(st)
+		body_(s),
+		symtbl_(st)
 	{}
 
 private:
 	std::vector<TemplateParam *>* params_;
 	std::vector<Type *>	* bases_;
 	Block       *	body_;
+	SymbolTable	* symtbl_;
 };
 
 enum class Pointer
@@ -167,7 +173,7 @@ private:
 class TypeInstance : public Definition, public Type
 {
 public:
-	TypeInstance( int s, int e, Type * base, unsigned declarators, 
+	TypeInstance( int start, int e, Type * base, unsigned declarators, 
 		std::vector<TypeArg *> & typeArgs, 
 		std::vector<Expr *> & dims,
 		Pointer	typePtr,
@@ -185,14 +191,14 @@ private:
 class EnumMember: public Statement, public Symbol
 {
 public:
-    EnumMember( int s, int e, const char * n, Expr * v = nullptr ):
-        Statement(s,e),
+    EnumMember( int start, int e, const char * n, Expr * v = nullptr ):
+        Statement(start,e),
 		Symbol(n),
         value_(v)
     {
     }
-    EnumMember( int s, int e, const std::string & n, Expr * v = nullptr ):
-        Statement(s,e),
+    EnumMember( int start, int e, const std::string & n, Expr * v = nullptr ):
+        Statement(start,e),
 		Symbol(n),
         value_(v)
     {
@@ -209,19 +215,29 @@ class Enum : public Definition, public Type
 {
 public:
 	Enum( 
-		int s,
-		int e,
-		const char * n, 
-		Type * base,
-		std::vector<Statement * > * sts = nullptr ): Definition(s,e), Type(n), base_(base), sts_(sts)
+		int start, int e,
+		const char 	* n, 
+		Type 				* base,
+		SymbolTable * st,
+		std::vector<Statement * > * sts = nullptr ): 
+		Definition(start,e), 
+		Type(n), 
+		base_(base), 
+		sts_(sts),
+		symtbl_(st)
 	{}
 
 	Enum( 
-		int s,
-		int e,
+		int start, int e,
 		const std::string & n, 
 		Type * base,
-		std::vector<Statement * > * sts = nullptr ): Definition(s,e), Type(n), base_(base), sts_(sts)
+		SymbolTable * st,
+		std::vector<Statement * > * sts = nullptr ): 
+		Definition(start,e), 
+		Type(n), 
+		base_(base), 
+		sts_(sts),
+		symtbl_(st)
 	{}
 
 	bool genCode( GenCodeContext & ) const final;
@@ -234,19 +250,20 @@ public:
 private:
 	Type	* base_;
 	std::vector<Statement * > * sts_;
+	SymbolTable	* symtbl_;
 };
 
 class Class: public TypeDef
 {
 public:
 	Class( 
-		int s, 
-		int e, 
-		const std::string & n, 
-		std::vector<TemplateParam *>   * params, 
-		std::vector<Type *>   * bases,
-		Block * mbrs = nullptr ):
-			TypeDef(s,e,n,params,bases, mbrs),
+		int start, int e, 
+		const std::string 					& n, 
+		std::vector<TemplateParam *>* params, 
+		std::vector<Type *>   			* bases,
+		SymbolTable									* st,
+		Block 											* mbrs = nullptr ):
+			TypeDef(start,e,n,params, bases, st, mbrs),
 			ctype_(isClass)
 	{}
 
@@ -271,13 +288,13 @@ class Relation: public TypeDef
 {
 public:
 	Relation( 
-		int s, 
-		int e, 
-		const std::string & n, 
-		std::vector<TemplateParam *>   * params, 
-		std::vector<Type *>   * bases,
-		Block * mbrs = nullptr ):
-			TypeDef(s,e,n,params,bases, mbrs)
+		int start, int e, 
+		const std::string 						& n, 
+		std::vector<TemplateParam *>  * params, 
+		std::vector<Type *>   				* bases,
+		SymbolTable										* st,
+		Block 												* mbrs = nullptr ):
+			TypeDef(start,e,n,params,bases, st, mbrs)
 	{}
 
 	bool genCode( GenCodeContext & ) const final;
@@ -294,11 +311,11 @@ private:
 class VarDef: public Definition, public Variable
 {
 public:
-	VarDef( int s, int e, 
+	VarDef( int start, int e, 
 		Type       * t, 
 		const char * n, 
 		Expr       * iv = nullptr ): 
-	Definition(s,e), 
+	Definition(start,e), 
 	Variable(n),
 	type_(t),
 	init_(iv)
@@ -319,8 +336,8 @@ private:
 class Arg: public Definition, public Variable
 {
 public:
-	Arg( int s, int e, Type * t, const std::string & n, Expr * d = nullptr ): 
-		Definition(s,e),
+	Arg( int start, int e, Type * t, const std::string & n, Expr * d = nullptr ): 
+		Definition(start,e),
 		Variable(n),
 		type_(t),
 		default_(d)
@@ -369,10 +386,14 @@ private:
 class Executable: public Definition
 {
 public:
-	Executable( int s, int e, Statement * st ) : Definition(s,e), body_(st) {}
+	Executable( 
+		int start, int e, 
+		SymbolTable * st,
+		Statement 	* s ) : Definition(start,e), body_(s), symtbl_(st) {}
 
 protected:
 	Statement * body_;
+	SymbolTable	* symtbl_;
 };
 
 // Definition or declaration
@@ -380,14 +401,14 @@ class FunctionDef: public Executable, public FunctionType
 {
 public:
 	FunctionDef( 
-		int s, 
-		int e, 
-		int dec,
-		Type * t, 
-		const char * n, 
-		std::vector<Arg *> * args, 
-		Block * bl = nullptr ):
-			Executable(s,e,bl),
+		int start, int e, 
+		int 								dec,
+		Type 							* t, 
+		const char 				* n, 
+		std::vector<Arg *>* args, 
+		SymbolTable 			* st,
+		Block 						* bl = nullptr ):
+			Executable(start,e,st,bl),
 			FunctionType(dec, n, t, args )
 	{
 	}
@@ -401,13 +422,13 @@ class PureFuncDef: public Executable, public FunctionType
 {
 public:
 	PureFuncDef( 
-		int s, 
-		int e, 
-		Type * t, 
-		const char * n, 
-		std::vector<Arg *> * args, 
-		Expr * ex = nullptr ):
-			Executable(s,e,new ExprStatement(s,e, ex)),
+		int start, int e, 
+		Type 							* t, 
+		const char 				* n, 
+		std::vector<Arg *>* args, 
+		SymbolTable				* st,
+		Expr 							* ex = nullptr ):
+			Executable(start,e, st, new ExprStatement(start,e, ex)),
 			FunctionType(0, n, t, args )
 	{
 	}
@@ -420,13 +441,13 @@ class OperatorDef: public Executable, public FunctionType
 {
 public:
 	OperatorDef( 
-		int s, 
-		int e, 
-		Type * t, 
-		ID n, 
-		std::vector<Arg *> * args, 
-		Statement * bl = nullptr ):
-			Executable(s,e,static_cast<Block *>(bl)),
+		int start, int e, 
+		Type 								* t, 
+		ID 										n, 
+		std::vector<Arg *> 	* args, 
+		SymbolTable					* st,
+		Statement 					* bl = nullptr ):
+			Executable(start,e, st, bl),
 			FunctionType(0, opName(n), t, args )
 	{
 	}
@@ -442,31 +463,18 @@ class CtorDef: public Executable, public FunctionType
 {
 public:
 	CtorDef( 
-		int s, 
-		int e, 
-		const char * n, 
-		std::vector<Arg *> * args, 
-		Statement * bl = nullptr ):
-		Executable(s,e,static_cast<Block *>(bl)),
+		int start, int e, 
+		const char 				* n, 
+		std::vector<Arg *>* args, 
+		SymbolTable				* st,
+		Statement 				* bl = nullptr ):
+		Executable(start,e, st, static_cast<Block *>(bl)),
 		FunctionType(0, n, nullptr, args )
 	{
 	}
 
 	bool genCode( GenCodeContext & ) const final;
 	const Type * semCheck( SemCheckContext & ) const final;
-};
-
-class Alias: public Definition, public Symbol
-{
-public:
-	Alias( int s, int e, const char * n, Type * t ): Definition(s,e), Symbol(n), type_(t) {} 
-	Alias( int s, int e, const std::string & n, Type * t ): Definition(s,e), Symbol(n), type_(t) {} 
-
-	bool genCode( GenCodeContext & ) const final;
-	const Type * semCheck( SemCheckContext & ) const final;
-
-private:
-   Type * type_;
 };
 
 class Import: public Statement
@@ -496,13 +504,17 @@ public:
 class If: public Statement
 {
 public:
-	If( int s, int e, Expr * c, Statement * ist ):
-		Statement(s,e), cond_(c),variable_(nullptr), if_(ist)
+	If( 
+		int start, int e, 
+		Expr				* c, 
+		Statement		* ist,
+		SymbolTable	* st ):
+		Statement(start,e), cond_(c),variable_(nullptr), if_(ist), symtbl_(st)
 	{
 	}
 
-	If( int s, int e, VarDef * vd, Statement * ist ):
-		Statement(s,e), cond_(nullptr),variable_(vd), if_(ist)
+	If( int start, int e, VarDef * vd, Statement * ist, SymbolTable * st ):
+		Statement(start,e), cond_(nullptr),variable_(vd), if_(ist), symtbl_(st)
 	{
 	}
 
@@ -515,26 +527,54 @@ private:
    VarDef    * variable_;
    Statement * if_;
    Statement * else_;
+	SymbolTable	* symtbl_;
 };
 
 class For: public Statement
 {
 public:
-	For( int s, int e, Expr * in, Expr * c, Expr * i, Statement * st ):
-		Statement(s,e), init_(in), variable_(nullptr), cond_(c), incr_(i), 
-		statement_(st)
+	For( 
+		int start, int e, 
+		Expr 			* in, 
+		Expr			* c, 
+		Expr			* i, 
+		Statement * s,
+		SymbolTable * st ):
+		Statement(start,e), 
+		init_(in), 
+		variable_(nullptr), 
+		cond_(c), 
+		incr_(i), 
+		statement_(s), 
+		symtbl_(st)
 	{
 	}
 
-	For( int s, int e, VarDef * f, Expr * c, Expr * i, Statement * st ):
-		Statement(s,e), init_(nullptr), variable_(f), cond_(c), incr_(i), 
-		statement_(st)
+	For( 
+		int start, int e, 
+		VarDef 			* f, 
+		Expr 				* c, 
+		Expr 				* i, 
+		Statement 	* s,
+		SymbolTable * st ):
+		Statement(start,e), 	
+		init_(nullptr), 
+		variable_(f), 
+		cond_(c), 
+		incr_(i), 
+		statement_(s),
+		symtbl_(st)
 	{
 	}
 
-	For( int s, int e, Expr * c, Expr * i, Statement * st ):
-		Statement(s,e), init_(nullptr), variable_(nullptr), cond_(c), incr_(i),
-		statement_(st)
+	For( 
+		int start, int e, 
+		Expr 				* c, 
+		Expr 				* i, 
+		Statement 	* s,
+		SymbolTable * st ):
+		Statement(start,e), init_(nullptr), variable_(nullptr), cond_(c), incr_(i),
+		statement_(s),symtbl_(st)
 	{
 	}
 
@@ -548,12 +588,13 @@ private:
 	Expr			* cond_;
 	Expr			* incr_;
 	Statement	* statement_;
+	SymbolTable	* symtbl_;
 };
 
 class Default: public Statement
 {
 public:
-	Default( int s, int e ):Statement(s,e) {}
+	Default( int start, int e ):Statement(start,e) {}
 
 	bool genCode( GenCodeContext & ) const final;
 	const Type * semCheck( SemCheckContext & ) const final;
@@ -580,7 +621,7 @@ public:
 class Return: public Statement
 {
 public:
-	Return( int s, int e, Expr * v ):Statement(s,e), value_(v) {}
+	Return( int start, int e, Expr * v ):Statement(start,e), value_(v) {}
 
 	bool genCode( GenCodeContext & ) const final;
 	const Type * semCheck( SemCheckContext & ) const final;
@@ -592,7 +633,7 @@ private:
 class Assert: public Statement
 {
 public:
-	Assert( int s, int e, Expr * ex ): Statement(s,e), expr_(ex)
+	Assert( int start, int e, Expr * ex ): Statement(start,e), expr_(ex)
 	{
 	}
 	
@@ -607,7 +648,7 @@ private:
 class Case: public Statement
 {
 public:
-	Case( int s, int e, Expr * ex ): Statement(s,e), expr_(ex)
+	Case( int start, int e, Expr * ex ): Statement(start,e), expr_(ex)
 	{
 	}
 	
@@ -621,12 +662,20 @@ private:
 class Switch: public Statement
 {
 public:
-	Switch( int e, int s, Expr * con, Statement * st ):
-		Statement(e,s), cond_(con), varDef_(nullptr), statement_(st)
+	Switch( 
+		int start, int e, 
+		Expr 				* con, 
+		Statement 	* s,
+		SymbolTable * st ):
+		Statement(start,e), cond_(con), varDef_(nullptr), statement_(s), symtbl_(st)
 	{
 	}
-	Switch( int e, int s, VarDef * var, Statement * st ):
-		Statement(e,s), cond_(nullptr), varDef_(var), statement_(st)
+	Switch( 
+		int start, int e, 
+		VarDef 			* var, 
+		Statement 	* s,
+		SymbolTable * st ):
+		Statement(start,e), cond_(nullptr), varDef_(var), statement_(s), symtbl_(st)
 	{
 	}
 
@@ -637,14 +686,18 @@ private:
 	Expr 			* cond_;
 	VarDef		* varDef_;
 	Statement	* statement_;
+	SymbolTable	* symtbl_;
 };
 
 class CatchBlock: public Statement
 {
 public:
-	CatchBlock( int e, int s, Statement * d, 
-		Statement * st):
-		Statement(e,s), var_(d), block_(static_cast<Block *>(st))
+	CatchBlock( 
+		int start, int e, 
+		Statement 	* d, 
+		Statement 	* s,
+		SymbolTable	* st ):
+		Statement(start,e), var_(d), block_(s),symtbl_(st)
 	{
 	}
 
@@ -653,16 +706,20 @@ public:
 
 private:
 	Statement	* var_;
-	Block			* block_;
+	Statement	* block_;
+	SymbolTable	* symtbl_;
 };
 
 class Try: public Statement
 {
 public:
-	Try(int e, int s, 
-		Statement * sl, 
+	Try(
+		int start, int e, 
+		Statement 		* sl, 
+		SymbolTable 	* st,
 		std::vector<CatchBlock *> * cbs = nullptr ):
-	Statement(e,s), block_(static_cast<Block *>(sl)), catchBlocks_(cbs) {}
+		Statement(start,e), block_(sl), catchBlocks_(cbs),symtbl_(st)
+		{}
 
 	bool genCode( GenCodeContext & ) const final;
 	const Type * semCheck( SemCheckContext & ) const final;
@@ -670,23 +727,34 @@ public:
 	void addCatchBlock( CatchBlock * );
 
 private:
-	Block	* block_;
+	Statement	* block_;
 	std::vector<CatchBlock * > *	catchBlocks_;
+	SymbolTable	* symtbl_;
 };
 
 class While: public Statement
 {
 public:
-	While( int e, int s, Expr * con, Statement * st):
-		Statement(e,s),
+	While( 
+		int start, int e, 
+		Expr 				* con, 
+		Statement 	* s,
+		SymbolTable * st):
+		Statement(start,e),
 		cond_(con),
-		statement_(st)
+		statement_(s),
+		symtbl_(st)
 	{
 	}
 
-	While( int e, int s, VarDef * , Statement * st):
-		Statement(e,s),
-		statement_(st)
+	While( 
+		int start, int e, 
+		VarDef 			* , 
+		Statement 	* s,
+		SymbolTable * st):
+		Statement(start,e),
+		statement_(s),
+		symtbl_(st)
 	{
 	}
 
@@ -698,15 +766,21 @@ private:
 	Expr			* cond_;
 	VarDef		* variable_;
 	Statement	* statement_;
+	SymbolTable	* symtbl_;
 };
 
 class Do: public Statement
 {
 public:
-	Do( int e, int s, Expr * con, Statement * st):
-		Statement(e,s),
+	Do( 
+		int start, int e, 
+		Expr 				* con, 
+		Statement 	* s,
+		SymbolTable * st):
+		Statement(start,e),
 		cond_(con),
-		statement_(st)
+		statement_(s),
+		symtbl_(st)
 	{
 	}
 
@@ -715,6 +789,7 @@ public:
 
 private:
 
-	Expr	* cond_;
+	Expr			* cond_;
 	Statement	* statement_;
+	SymbolTable	* symtbl_;
 };

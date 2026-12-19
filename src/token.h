@@ -196,7 +196,6 @@ enum class ID : unsigned int
 	MODULE_NAME,
 	RELATION_NAME,
 	UNION_NAME,
-	TYPE_NAME,	// using typeName = ...
 
 	LAST_DEFINED_TYPE_NAME,
 
@@ -208,6 +207,9 @@ enum class ID : unsigned int
 
 	VARIABLE_NAME,
 	sVARIABLE_NAME,
+
+	TYPE_NAME,	// using typeName = ...
+	sTYPE_NAME,
 
 	ID,
 	sID,
@@ -547,8 +549,11 @@ struct Token
 	bool isTypeDecl() const		{ return isType() || isModifier(); }
 	bool isPointer() const		{ return id_ == ID::MUL || id_ == ID::XOR || id_ == ID::ADD; }
 
-	bool isLongString() const { return 	id_ == ID::FUN_NAME || id_ == ID::FUNCTION_NAME ||
-																			id_ == ID::VARIABLE_NAME || id_ == ID::ID ||
+	bool isLongString() const { return 	id_ == ID::FUN_NAME || 
+																			id_ == ID::FUNCTION_NAME ||
+																			id_ == ID::TYPE_NAME ||
+																			id_ == ID::VARIABLE_NAME || 
+																			id_ == ID::ID ||
 																			id_ == ID::CHAR_LIT || id_ == ID::LSTRING_LIT ||
 																			id_ == ID::LTSTRING_LIT || id_ == ID::STRING_LIT ||
 																			id_ == ID::L_COMMENT || id_ == ID::ML_COMMENT ||
@@ -563,6 +568,7 @@ struct Token
 	void id( ID newId ) 			{ id_ = newId; }
 
 	bool isId() const					{ return id_ == ID::ID || id_ == ID::sID; }
+	bool isVar() const				{ return id_ == ID::VARIABLE_NAME || id_ == ID::sVARIABLE_NAME; }
 	bool isComment() const		{ return	id_ == ID::L_COMMENT || id_ == ID::sL_COMMENT ||
 																			id_ == ID::ML_COMMENT || id_ == ID::sML_COMMENT; }
 
@@ -635,6 +641,10 @@ struct Token
 	long double	f80() const	{ return f80_; }
 
 	Integer * integer() const { return integer_; }
+
+	void	setFunction()	{ if( id_ == ID::ID ) id_ = ID::FUNCTION_NAME; else id_ = ID::sFUNCTION_NAME; }
+	void	setType()			{ if( id_ == ID::ID ) id_ = ID::TYPE_NAME; 		 else id_ = ID::sTYPE_NAME; }
+	void	setVariable()	{ if( id_ == ID::ID ) id_ = ID::VARIABLE_NAME; else id_ = ID::sVARIABLE_NAME; }
 
 	void	setNameType( ID n )	{ id_ = n; }
 

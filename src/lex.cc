@@ -660,7 +660,7 @@ static void eatBlockComment( Token & tok, Parser * context )
 	tok.set( context->lineNo, context->columnNo, ID::sML_COMMENT, ID::ML_COMMENT, lexium);
 }
 
-void Parser::nextToken( Token & tok )
+bool Parser::nextToken( Token & tok )
 {
   int c = nextChar( this );
 
@@ -668,7 +668,7 @@ void Parser::nextToken( Token & tok )
     c = nextChar( this );
 
   if( c == 0 )
-    return;
+    return false;
 
   while(true)
   {
@@ -677,31 +677,31 @@ void Parser::nextToken( Token & tok )
     case ';':
       inSelect = false;
       tok.set( lineNo, columnNo, ID::SCOLON );
-      return;
+      return true;
     case ':':
       tok.set( lineNo, columnNo, ID::COLON );
-      return;
+      return true;
     case ',':
       tok.set( lineNo, columnNo, ID::COMMA );
-      return;
+      return true;
     case '?':
       tok.set( lineNo, columnNo, ID::QUEST );
-      return;
+      return true;
     case '(': 
       tok.set( lineNo, columnNo, ID::LPAREN );
-      return;
+      return true;
     case ')':
       tok.set( lineNo, columnNo, ID::RPAREN );
-      return;
+      return true;
     case '{': 
       tok.set( lineNo, columnNo, ID::LBRACE );
-      return;
+      return true;
     case '}':
       tok.set( lineNo, columnNo, ID::RBRACE );
-      return;
+      return true;
     case ']':
       tok.set( lineNo, columnNo, ID::RBRACKET );
-      return;
+      return true;
     }
 
     switch(c)
@@ -715,13 +715,13 @@ void Parser::nextToken( Token & tok )
       if( n == '=')
       {
         tok.set( lineNo, columnNo, ID::NE );
-        return;
+        return true;
       }
       else
       {
         charLookahead[0] = n;
         tok.set( lineNo, columnNo, ID::NOT );
-        return;
+        return true;
       }
     }
 
@@ -733,13 +733,13 @@ void Parser::nextToken( Token & tok )
       if( n == '=')
       {
         tok.set( lineNo, columnNo, ID::MOD_ASS );
-        return;
+        return true;
       }
       else
       {
         charLookahead[0] = n;
         tok.set( lineNo, columnNo, ID::MOD );
-        return;
+        return true;
       }
     }
 
@@ -751,13 +751,13 @@ void Parser::nextToken( Token & tok )
       if( n == '=')
       {
         tok.set( lineNo, columnNo, ID::BNOT_ASS );
-        return;
+        return true;
       }
       else
       {
         charLookahead[0] = n;
         tok.set( lineNo, columnNo, ID::RE_MATCH );
-        return;
+        return true;
       }
     }
 
@@ -771,7 +771,7 @@ void Parser::nextToken( Token & tok )
       if( n == '=')
       {
         tok.set( lineNo, columnNo, ID::BAND_ASS );
-        return;
+        return true;
       }
       else if( n == '&')
       {
@@ -783,13 +783,13 @@ void Parser::nextToken( Token & tok )
           tok.set( lineNo, columnNo, ID::AND );
           charLookahead[0] = n2;
 				}
-        return;
+        return true;
       }
       else
       {
         charLookahead[0] = n;
         tok.set( lineNo, columnNo, ID::BAND );
-        return;
+        return true;
       }
     }
 
@@ -858,7 +858,7 @@ void Parser::nextToken( Token & tok )
         tok.set( lineNo, columnNo, ID::LBRACKET );
       }
 
-      return;
+      return true;
     }
 
     case '*':
@@ -867,7 +867,7 @@ void Parser::nextToken( Token & tok )
       if( n == '=')
       {
         tok.set( lineNo, columnNo, ID::MUL_ASS );
-        return;
+        return true;
       }
       else if( n == '*')
       {
@@ -882,13 +882,13 @@ void Parser::nextToken( Token & tok )
           charLookahead[0] = n2;
           tok.set( lineNo, columnNo, ID::EXP );
         }
-        return;
+        return true;
       }
       else
       {
         charLookahead[0] = n;
         tok.set( lineNo, columnNo, ID::MUL );
-        return;
+        return true;
       }
     }
 
@@ -902,18 +902,18 @@ void Parser::nextToken( Token & tok )
       if( n == '=')
       {
         tok.set( lineNo, columnNo, ID::ADD_ASS );
-        return;
+        return true;
       }
       else if( n == '+' )
       {
         tok.set( lineNo, columnNo, ID::INC );
-        return;
+        return true;
       }
       else
       {
         charLookahead[0] = n;
         tok.set( lineNo, columnNo, ID::ADD );
-        return;
+        return true;
       }
     }
 
@@ -928,7 +928,7 @@ void Parser::nextToken( Token & tok )
       if( n == '=')
       {
         tok.set( lineNo, columnNo, ID::SUB_ASS );
-        return;
+        return true;
       }
 			else if( n == '>' )
 			{
@@ -936,25 +936,25 @@ void Parser::nextToken( Token & tok )
 				if( n2 == '*' )
 				{
         	tok.set( lineNo, columnNo, ID::MPTR );
-        	return;
+        	return true;
 				}
 				else
 				{
         	charLookahead[0] = n2;
         	tok.set( lineNo, columnNo, ID::PTR );
-        	return;
+        	return true;
 				}
 			}
       else if( n == '-' )
       {
         tok.set( lineNo, columnNo, ID::DEC );
-        return;
+        return true;
       }
       else
       {
         charLookahead[0] = n;
         tok.set( lineNo, columnNo, ID::SUB );
-        return;
+        return true;
       }
     }
 
@@ -968,23 +968,23 @@ void Parser::nextToken( Token & tok )
       if( n == '=')
       {
         tok.set( lineNo, columnNo, ID::DIV_ASS );
-        return;
+        return true;
       }
 	    else if( n == '/' )
 	    {
   	     eatLineComment( tok, this );
-  		   return;
+  		   return true;
   	  }
 	    else if( n == '*' )
 	    {
   	     eatBlockComment( tok, this );
-  		   return;
+  		   return true;
   	  }
       else
       {
         charLookahead[0] = n;
         tok.set( lineNo, columnNo, ID::DIV );
-        return;
+        return true;
       }
   	  break;
     }
@@ -1010,14 +1010,14 @@ void Parser::nextToken( Token & tok )
 			else if(n == '*' )
 			{
         tok.set( lineNo, columnNo, ID::DOT_ASK );
-        return;
+        return true;
 			}
       else
       {
         charLookahead[0] = n;
         tok.set( lineNo, columnNo, ID::DOT );
       }
-      return;
+      return true;
     }
 
     // =
@@ -1032,7 +1032,7 @@ void Parser::nextToken( Token & tok )
         charLookahead[0] = n;
         tok.set( lineNo, columnNo, ID::ASSIGN );
       }
-      return;
+      return true;
     }
 
     // <
@@ -1076,7 +1076,7 @@ void Parser::nextToken( Token & tok )
         charLookahead[0] = n;
         tok.set( lineNo, columnNo, ID::LT );
       }
-      return;
+      return true;
     }
 
     // >
@@ -1105,7 +1105,7 @@ void Parser::nextToken( Token & tok )
         charLookahead[0] = n;
         tok.set( lineNo, columnNo, ID::GT );
       }
-      return;
+      return true;
     }
 
     // ^
@@ -1133,7 +1133,7 @@ void Parser::nextToken( Token & tok )
         charLookahead[0] = n;
         tok.set( lineNo, columnNo, ID::BXOR );
       }
-      return;
+      return true;
     }
 
     // |   BOR
@@ -1161,14 +1161,14 @@ void Parser::nextToken( Token & tok )
         charLookahead[0] = n;
         tok.set( lineNo, columnNo, ID::BOR );
       }
-      return;
+      return true;
     }
     }
 
     if( isdigit(c))
     {
       if( isNumber( c, tok ) )
-        return;
+        return true;
   
       int loc = 0;
       std::string lexium;
@@ -1181,7 +1181,7 @@ void Parser::nextToken( Token & tok )
       } while( c && !isspace(c) );
 
       tok.set( lineNo, columnNo, ID::sINVALID_NUMBER, ID::INVALID_NUMBER, lexium );
-      return;
+      return true;
     }
     else if( c == '_' )
     {
@@ -1202,42 +1202,42 @@ void Parser::nextToken( Token & tok )
       if( lexium == "_e" )
       {
         tok.set( lineNo, columnNo, ID::_E );
-        return;
+        return true;
       }
       else if( lexium == "_gamma" )
       {
         tok.set( lineNo, columnNo, ID::_GAMMA );
-        return;
+        return true;
       }
       else if( lexium == "_i" )
       {
         tok.set( lineNo, columnNo, ID::_I );
-        return;
+        return true;
       }
       else if( lexium == "_inf" )
       {
         tok.set( lineNo, columnNo, ID::_INF );
-        return;
+        return true;
       }
       else if( lexium == "_nan" )
       {
         tok.set( lineNo, columnNo, ID::_NAN );
-        return;
+        return true;
       }
       else if( lexium == "_phi" )
       {
         tok.set( lineNo, columnNo, ID::_PHI );
-        return;
+        return true;
       }
       else if( lexium == "_pi" )
       {
         tok.set( lineNo, columnNo, ID::_PI );
-        return;
+        return true;
       }
 
       tok.set( lineNo, columnNo, ID::sID, ID::ID, lexium );
 
-      return;
+      return true;
     }
     else if(isalpha(c))
     {
@@ -1253,27 +1253,27 @@ void Parser::nextToken( Token & tok )
       if( firstChar == 'l' && c == '"' )
       {
         isString( tok, LEN_PRE );
-        return;
+        return true;
       }
       else if( firstChar == 'L' && c == '"' )
       {
         isString( tok, LEN_PRE_NULL_TERM );
-        return;
+        return true;
       }
       else if( firstChar == 'r' && c == '"' )
       {
         isString( tok, REG_EXP );
-        return;
+        return true;
       }
       else if( firstChar == 'd' && c == '"' )
       {
         isDatetime( tok );
-        return;
+        return true;
       }
       else if( firstChar == 't' && c == '"' )
       {
         isTime( tok );
-        return;
+        return true;
       }
 
       while( c == '_' || isalnum(c))
@@ -1291,13 +1291,13 @@ void Parser::nextToken( Token & tok )
           tok.set( lineNo, columnNo, keyWords[i].id );
           if( tok.id() == ID::SELECT )
             inSelect = true;
-          return;
+          return true;
         }
       }
 
       tok.set( lineNo, columnNo, ID::sID, ID::ID, lexium );
 
-      return;
+      return true;
     }
     //  Char literal
     else if( c == '\'' )
@@ -1333,9 +1333,9 @@ void Parser::nextToken( Token & tok )
         else if( c == '\'' )
         {
           if( isRegexp( tok ) )
-            return;
+            return true;
           tok.set( lineNo, columnNo,  ID::sCHAR_LIT, ID::CHAR_LIT, lexium );
-          return;
+          return true;
         }
         else
         {
@@ -1347,13 +1347,13 @@ void Parser::nextToken( Token & tok )
       }
       
       tok.set( lineNo, columnNo, ID::sINVALID_STRING, ID::INVALID_STRING, lexium );
-      return ;
+      return true;
     }
     //  STRING_LIT
     else if( c == '"' )
     {
       isString( tok, NULL_TERM );
-      return;
+      return true;
     }
   }
 }
@@ -1374,7 +1374,11 @@ void Parser::lex( Token & tok )
 
   do
   {
-    nextToken( tok );
+    if(!nextToken( tok ))
+		{
+			tok.clear();
+			return;
+		}
   dumpToken( __FILE__, __LINE__, tok );
   } while( tok.isComment() );
 
@@ -1385,32 +1389,49 @@ void Parser::lex( Token & tok )
   {
     typeSeen = false;
     classes.push(tok.str());
-    pushSymTbl(tok.str());
   }
 
+SNAT
   if( tok.isId() )
   {
+SNAT
     Symbol * sym = currSymTbl->find(tok.str());
 
+SNAT
     if( sym != nullptr )
     {
+SNAT
       if( dynamic_cast<FunctionType *>(sym))
-        tok.setNameType( ID::FUNCTION_NAME );
+			{
+SNAT
+        tok.setFunction();
+			}
       else if( dynamic_cast<Type *>(sym))
-        tok.setNameType( ID::TYPE_NAME );
-      else if( dynamic_cast<Alias *>(sym))
-        tok.setNameType( ID::TYPE_NAME );
+			{
+SNAT
+        tok.setType();
+			}
       else if( TemplateParam * tp = dynamic_cast<TemplateParam *>(sym))
       {
+SNAT
         Type * typ = tp->type();
 
         if( typ != nullptr )
-          tok.setNameType( ID::VARIABLE_NAME );
+				{
+SNAT
+          tok.setVariable();
+				}
         else
-          tok.setNameType( ID::TYPE_NAME );
+				{
+SNAT
+          tok.setType();
+				}
       }
       else if( dynamic_cast<Variable *>(sym))
-        tok.setNameType( ID::VARIABLE_NAME );
+			{
+SNAT
+        tok.setVariable();
+			}
     }
   }
 

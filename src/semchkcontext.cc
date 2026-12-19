@@ -125,7 +125,7 @@ bool SemCheckContext::canCase() const
 //
 //	Construct			Named	Parent Constructs
 //  ---------------------------------------------------
-//	Global namespace	No		None
+//	Global 					No		None
 //
 //	atomic     			No		ALL - Global
 //	block						No		ALL - Global

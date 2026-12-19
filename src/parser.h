@@ -4,6 +4,7 @@
 #include "symtbl.h"
 #include "token.h"
 
+#include <map>
 #include <stack>
 #include <queue>
 
@@ -16,11 +17,13 @@ public:
 		columnNo(0),
 		typeSeen(false),
 		inSelect(false),
-		currSymTbl(&globalSymTbl_),
+		globalSymTbl_(new SymbolTable( ST_Type::GLOBAL )),
 		program_(file),
 		declarators_(0),
 		selectNests_(0)
 	{
+		currSymTbl = globalSymTbl_;
+
 		fh = fopen( file, "r" );
 		charLookahead[0] = -1;
 		charLookahead[1] = -1;
@@ -39,9 +42,9 @@ public:
 
 	bool reduce( int, int, ID );
 
-	void pushSymTbl( const std::string & n )
+	void pushSymTbl( ST_Type stt, const std::string & n = "" )
 	{
-		auto st = new SymbolTable( currSymTbl, n );
+		auto st = new SymbolTable( stt, currSymTbl, n );
 		currSymTbl = st;
 	}
 
@@ -68,6 +71,8 @@ public:
 
 	bool typeSeen;
 	bool inSelect;
+
+	SymbolTable * globalSymTbl() { return globalSymTbl_; }
 
 	SymbolTable	* currSymTbl;
 
@@ -146,10 +151,12 @@ public:
 	};
 
 private:
+
+	SymbolTable	* globalSymTbl_;
+
 	std::queue<Token> lookahead;
 
 	Program		program_;
-	SymbolTable	globalSymTbl_;
 
 	unsigned	declarators_;
 	int		selectNests_;
@@ -191,7 +198,7 @@ private:
 	bool parseVarFuncDef( Token & token, Definition ** def );
 	bool parseWhile( While ** );
 
-	void nextToken( Token & tok );
+	bool nextToken( Token & tok );
 	bool isFloat( __uint128_t v, Token & tok );
 	bool isNumber( char c, Token & tok );
 	bool isInteger( Token & tok );
@@ -213,3 +220,18 @@ private:
 	static bool isTerminateWord( const char *, STR );
 	inline bool notIn( ETC e, ETC s ) { return ((int)e & (int)s) == 0; }
 };
+
+struct SymTblStacker
+{
+	SymTblStacker( Parser * that, ST_Type stt, const std::string name = "" )
+	{
+		that->pushSymTbl( stt, name );
+	}
+	~SymTblStacker()
+	{
+		that->popSymTbl();
+	}
+
+	Parser * that;
+};
+

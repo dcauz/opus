@@ -1,6 +1,7 @@
 #pragma once
 
 #include <stack>
+#include <cassert>
 #include "statement.h"
 #include "expr.h"
 
@@ -33,6 +34,10 @@ enum class BlockOwner
 class SemCheckContext
 {
 public:
+	SemCheckContext( SymbolTable * st ):returnType_(nullptr) 
+	{
+		pushSymTbl( st );
+	}
 
 	void pushBlockOwner(BlockOwner ob );
 	void popBlockOwner();
@@ -47,8 +52,6 @@ public:
 
 	bool inTypeDef() const;
 
-	SymbolTable * topSymTbl() { return symtbl_; }
-
 	void pushSwitchCondType( const Type * ct ){ switchCondType_.push(ct); }
 	void popSwitchCondType()			  		{ switchCondType_.pop(); }
 	const Type * switchCondType() const { return switchCondType_.top(); }
@@ -56,12 +59,29 @@ public:
 	const Type	* returnType() const		{ return returnType_; }
 	void returnType( const Type * rt ) 	{ returnType_ = rt; }
 
+	void					pushSymTbl( SymbolTable * st )	{ symTblStk_.push(st); currSymTbl=st;}
+	void					popSymTbl( )	{ symTblStk_.pop(); currSymTbl = symTblStk_.top();}
+
+	SymbolTable		* currSymTbl;
+
 private:
 
-	std::vector<BlockOwner> blockOwners_;
+	std::vector<BlockOwner> 	blockOwners_;
+	std::stack<const Type *>	switchCondType_;
+	std::stack<SymbolTable *> symTblStk_;
+	const Type 							* returnType_;
+};
 
-	SymbolTable * symtbl_;
-	std::stack<const Type * > switchCondType_;
+struct SC_SymTblStk
+{
+	SC_SymTblStk(	SemCheckContext & scc, SymbolTable * st ):scc_(scc)
+	{
+		scc_.pushSymTbl(st);
+	}
+	~SC_SymTblStk()
+	{
+		scc_.popSymTbl();
+	}
 
-	const Type * returnType_;
+	SemCheckContext	& scc_;
 };

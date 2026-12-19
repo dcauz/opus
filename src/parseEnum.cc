@@ -11,20 +11,20 @@ using namespace std;
 Syntax:
 
 enum
-    | ENUM NAME baseType '{' members '}'
-    | ENUM NAME baseType ';'
-    | ENUM NAME '{' members '}'
+		| ENUM NAME baseType '{' members '}'
+		| ENUM NAME baseType ';'
+		| ENUM NAME '{' members '}'
 
 baseType
-    : ':' type
+		: ':' type
 
 members
-    : members ',' member
-    | member
+		: members ',' member
+		| member
 
 member
-    : NAME
-    | NAME '=' expr
+		: NAME
+		| NAME '=' expr
 */
 
 bool Parser::parseEnum( Enum ** et )
@@ -71,13 +71,15 @@ PENTER
 parseBody:
 		/****************************
 		members
-		    : members ',' member
-		    | member
+				: members ',' member
+				| member
 
 		member
-		    : NAME
-		    | NAME '=' expr
+				: NAME
+				| NAME '=' expr
 		*/
+
+		SymTblStacker sts2( this, ST_Type::ENUM, name );
 
 		while( true )
 		{
@@ -93,10 +95,12 @@ parseBody:
 
 			if( lval.id() == ID::ASSIGN )
 			{
-			    lex( lval );
+					lex( lval );
 
 				if( !parseExpr( &expr, ETC::COMMA_RBRACE, STR::NONE, lval, 0, 0 ) )
+				{
 					return false;	
+				}
 
 				if( !sts )
 					sts = new std::vector<Statement *>();
@@ -104,8 +108,8 @@ parseBody:
 
 				if( lval.id() == ID::RBRACE )
 				{
-				  *et = new Enum( s, lval.line(), name, base, sts );
-  				  return true;
+					*et = new Enum( s, lval.line(), name, base, currSymTbl, sts );
+					return true;
 				}
 			}
 			else if( lval.id() == ID::COMMA )
@@ -120,7 +124,7 @@ parseBody:
 					sts = new std::vector<Statement *>();
 				sts->push_back( new EnumMember(0,0, name, expr ));
 
-				*et = new Enum( s, lval.line(), name, base, sts );
+				*et = new Enum( s, lval.line(), name, base, currSymTbl, sts );
 				return true;
 			}
 			else
@@ -130,7 +134,7 @@ parseBody:
 	else if( lval.id() == ID::SCOLON )
 	{
 parseDeclaration:
-		*et = new Enum( 0, 0, name, base, nullptr );
+		*et = new Enum( 0, 0, name, base, currSymTbl, nullptr );
 		return true;
 	}
 

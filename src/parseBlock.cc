@@ -26,6 +26,8 @@ PENTER
 
 	vector<Statement *> * statements = new vector<Statement *>();
 
+	SymTblStacker sts( this, ST_Type::BLOCK );
+
 	while(rc)
 	{
 		Statement * statement;
@@ -45,7 +47,7 @@ SNAT
 
 	if(rc)
 	{
-		*block = new Block( 0, 0, statements );
+		*block = new Block( 0, 0, currSymTbl, statements );
 SNAT
 	}
 	

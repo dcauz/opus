@@ -2,6 +2,8 @@
 
 #include <iostream>
 
+using namespace	std;
+
 // variableDef: modifiers* type optPointer optArrays optPointer optRef id optInit ;
 // funcation:	modifiers* type optPointer optArrays optPointer optRef id ( optParams optDotDotDot ) { func-body }
 //
@@ -76,6 +78,7 @@ PENTER
 	//bool	pHasPtr = false;
 	std::vector<Arg *> * args = nullptr;;
 	Type	* returnType = nullptr;
+	Type	* argT = nullptr;
 
 	Expr 	* dim;
 
@@ -122,11 +125,18 @@ PENTER
 			{
 				// this is a function definition. set the return type
 				state = lParenSeen;
+				pushSymTbl( ST_Type::FUNCTION, name.str() );
 			}
 			else if( token.id() == ID::ASSIGN )
+			{
 				state = assSeen;
+				Variable * var = new Variable( returnType, name.str() );
+				currSymTbl->addVariable( var );
+			}
 			else if( token.id() == ID::SCOLON )
 			{
+				Variable * var = new Variable( returnType, name.str() );
+				currSymTbl->addVariable( var );
 				*def = new VarDef ( s, s, returnType, name.str() );
 				return true;
 			}
@@ -157,8 +167,7 @@ PENTER
 		case lParenSeen:
 			if( token.isTypeDecl() )
 			{
-				Type	* pArgs;
-				if(!parseType( token, &pArgs, ETC::COMMA_ID_ASSIGN, false ))
+				if(!parseType( token, &argT, ETC::COMMA_ID_ASSIGN, false ))
 				{
 					dumpToken( __FILE__, __LINE__, token );
 					TODO
@@ -179,6 +188,10 @@ PENTER
 			if( token.isId() )
 			{
 				pName = std::move(token);
+
+				Variable * var = new Variable( argT, pName.str() );
+				currSymTbl->addVariable( var );
+
 				state = pIdSeen;
 			}
 			else
@@ -193,7 +206,9 @@ PENTER
 			if( token.id() == ID::COMMA )
 				state = lParenSeen;
 			else if( token.id() == ID::RPAREN )
+			{
 				state = rParenSeen;
+			}
 			else if( token.id() == ID::DOT_DOT_DOT )
 				state = dotDotDotSeen;
 			else
@@ -233,7 +248,8 @@ PENTER
 				}
 				else
 				{
-					*def = new FunctionDef(  s, -1, 0, returnType, name.str(), args,  body );
+					*def = new FunctionDef(  s, -1, 0, returnType, name.str(), args, currSymTbl, body );
+					popSymTbl();
 					return true;
 				}
 			}

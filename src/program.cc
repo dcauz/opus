@@ -29,12 +29,12 @@ Program::~Program( )
 {
 }
 
-bool Program::semCheck() const
+bool Program::semCheck( SymbolTable * globSymTbl ) const
 {
 	auto i = statements_.begin();
 	auto e = statements_.end();
 	
-	SemCheckContext	context;
+	SemCheckContext	context( globSymTbl );
 
 	while( i != e )
 	{

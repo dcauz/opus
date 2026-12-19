@@ -16,6 +16,8 @@ PENTER
 	Token	lval;
 	lex( lval );
 
+	SymTblStacker sts( this, ST_Type::CATCH );
+
 	if( lval.id() != ID::LPAREN )
 	{
 		parserError( "catch is not followed by ( character" );
@@ -52,8 +54,7 @@ PENTER
     bool rc = parseStatement( &statement );
 
 	if(rc)
-		*cb = new CatchBlock( 0, 0, varDef, statement );
+		*cb = new CatchBlock( 0, 0, varDef, statement, currSymTbl );
 
 	return rc;
 }
-

@@ -19,9 +19,9 @@ public:
 	bool genCode( GenCodeContext & gcc ) const override;
 	const Type * semCheck( SemCheckContext & scc ) const override;
 
-	SymbolTable & symbolTable() { return symbolTable_; }
+	SymbolTable * symbolTable() { return symbolTable_; }
 
 private:
 	std::vector<std::pair<std::string,Value *> *> * value_;
-	SymbolTable symbolTable_;
+	SymbolTable * symbolTable_;
 };

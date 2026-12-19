@@ -27,30 +27,49 @@ PENTER
 	scc.pushBlockOwner(BlockOwner::Atomic);
 
 	if( !scc.validBlockNesting() )
-		return errorType;
-
-	auto i = block_->begin();
-	auto e = block_->end();
-
-	while( i != e )
 	{
-		if( (*i)->semCheck( scc ) == errorType )
-			return errorType;
-		++i;
+		scc.popBlockOwner();
+		return errorType;
+	}
+
+	if( Block * block = dynamic_cast<Block *>(block_))
+	{
+		auto i = block->begin();
+		auto e = block->end();
+
+		while( i != e )
+		{
+			if( (*i)->semCheck( scc ) == errorType )
+			{
+				scc.popBlockOwner();
+				return errorType;
+			}
+			++i;
+		}
+	}
+	else
+	{
+			if( block_->semCheck( scc ) == errorType )
+			{
+				scc.popBlockOwner();
+				return errorType;
+			}
 	}
 
 	scc.popBlockOwner();
-
 	return voidType;
 }
 
 const Type * Block::semCheck( SemCheckContext & scc ) const 
 {
 PENTER
+	SC_SymTblStk sts( scc, symtbl_  );
+
 	scc.pushBlockOwner(BlockOwner::None);
 
 	if( !scc.validBlockNesting() )
 	{
+		scc.popBlockOwner();
 		return errorType;
 	}
 
@@ -59,7 +78,10 @@ PENTER
 	while( i != e )
 	{
 		if( (*i)->semCheck( scc ) == errorType )
+		{
+			scc.popBlockOwner();
 			return errorType;
+		}
 		++i;
 	}
 
@@ -77,20 +99,38 @@ PENTER
 	scc.pushBlockOwner(BlockOwner::Catch);
 
 	if( !scc.validBlockNesting() )
-		return errorType;
-
-	auto i = block_->begin();
-	auto e = block_->end();
-
-	while( i != e )
 	{
-		Statement * s = *i;
-
-		if( s->semCheck( scc ) == errorType )
-			return errorType;
-
-		++i;
+		scc.popBlockOwner();
+		return errorType;
 	}
+
+	if( Block * block = dynamic_cast<Block *>(block_))
+	{
+		auto i = block->begin();
+		auto e = block->end();
+
+		while( i != e )
+		{
+			Statement * s = *i;
+
+			if( s->semCheck( scc ) == errorType )
+			{
+				scc.popBlockOwner();
+				return errorType;
+			}
+
+			++i;
+		}
+	}
+	else
+	{
+		if( block_->semCheck( scc ) == errorType )
+		{
+			scc.popBlockOwner();
+			return errorType;
+		}
+	}
+
 	scc.popBlockOwner();
 
 	return voidType;
@@ -102,16 +142,33 @@ PENTER
 	scc.pushBlockOwner(BlockOwner::Try);
 
 	if( !scc.validBlockNesting() )
-		return errorType;
-
-	auto i = block_->begin();
-	auto e = block_->end();
-
-	while( i != e )
 	{
-		if( (*i)->semCheck( scc ) == errorType )
-			return errorType;
-		++i;
+		scc.popBlockOwner();
+		return errorType;
+	}
+
+	if( Block * block = dynamic_cast<Block *>(block_))
+	{
+		auto i = block->begin();
+		auto e = block->end();
+
+		while( i != e )
+		{
+			if( (*i)->semCheck( scc ) == errorType )
+			{
+				scc.popBlockOwner();
+				return errorType;
+			}
+			++i;
+		}
+	}
+	else
+	{
+			if( block_->semCheck( scc ) == errorType )
+			{
+				scc.popBlockOwner();
+				return errorType;
+			}
 	}
 
 	scc.popBlockOwner();
@@ -124,7 +181,9 @@ PENTER
 		CatchBlock * cb = *ci;
 
 		if( cb->semCheck( scc ) == errorType )
+		{
 			return errorType;
+		}
 		++ci;
 	}
 
@@ -158,7 +217,10 @@ PENTER
 	scc.pushBlockOwner(BlockOwner::Class);
 
 	if( !scc.validBlockNesting() )
+	{
+		scc.popBlockOwner();
 		return errorType;
+	}
 
 	TODO // semCheck
 
@@ -174,7 +236,10 @@ PENTER
 	scc.pushBlockOwner(BlockOwner::Interface);
 
 	if( !scc.validBlockNesting() )
+	{
+		scc.popBlockOwner();
 		return errorType;
+	}
 
 	TODO // semCheck
 
@@ -202,7 +267,10 @@ PENTER
 	scc.pushBlockOwner(BlockOwner::Operator);
 
 	if( !scc.validBlockNesting() )
+	{
+		scc.popBlockOwner();
 		return errorType;
+	}
 
 	TODO // semCheck
 	scc.popBlockOwner();
@@ -217,11 +285,15 @@ const Type * FunctionDef::semCheck( SemCheckContext & scc ) const
 {
 PENTER
 	scc.pushBlockOwner(BlockOwner::Routine);
+	SC_SymTblStk sts( scc, symtbl_  );
 
 	scc.returnType( returnType() );
 
 	if( !scc.validBlockNesting() )
+	{
+		scc.popBlockOwner();
 		return errorType;
+	}
 
 	Block * block = dynamic_cast<Block *>(body_);
 	const Type * stype = errorType;
@@ -245,7 +317,10 @@ PENTER
 	scc.pushBlockOwner(BlockOwner::Ctor);
 
 	if( !scc.validBlockNesting() )
+	{
+		scc.popBlockOwner();
 		return errorType;
+	}
 
 	TODO // semCheck
 	scc.popBlockOwner();
@@ -271,13 +346,6 @@ SNAT
 	return voidType;
 }
 
-const Type * Alias::semCheck( SemCheckContext & ) const 
-{
-PENTER
-	TODO // semCheck
-	return errorType;
-}
-
 const Type * If::semCheck( SemCheckContext & scc ) const 
 {
 PENTER
@@ -292,7 +360,10 @@ PENTER
 		scc.pushBlockOwner(BlockOwner::If);
 
 		if( !scc.validBlockNesting() )
+		{
+			scc.popBlockOwner();
 			return errorType;
+		}
 
 		TODO // semCheck
 
@@ -311,7 +382,10 @@ PENTER
 			scc.pushBlockOwner(BlockOwner::Else);
 
 			if( !scc.validBlockNesting() )
+			{
+				scc.popBlockOwner();
 				return errorType;
+			}
 
 			TODO // semCheck
 
@@ -332,7 +406,10 @@ PENTER
 	scc.pushBlockOwner(BlockOwner::For);
 
 	if( !scc.validBlockNesting() )
+	{
+		scc.popBlockOwner();
 		return errorType;
+	}
 
 	TODO // semCheck
 
@@ -350,7 +427,10 @@ PENTER
 		scc.pushBlockOwner(BlockOwner::While);
 
 		if( !scc.validBlockNesting() )
+		{
+			scc.popBlockOwner();
 			return errorType;
+		}
 
 		TODO // semCheck
 
@@ -370,7 +450,10 @@ PENTER
 	scc.pushBlockOwner(BlockOwner::Until);
 
 	if( !scc.validBlockNesting() )
+	{
+		scc.popBlockOwner();
 		return errorType;
+	}
 
 	TODO // semCheck
 
@@ -453,7 +536,10 @@ PENTER
 	scc.pushBlockOwner(BlockOwner::Switch);
 
 	if( !scc.validBlockNesting() )
+	{
+		scc.popBlockOwner(); 
 		return errorType;
+	}
 
 	if( cond_ )
 	{
@@ -463,7 +549,10 @@ PENTER
 			scc.pushSwitchCondType( ct );
 		}
 		else
+		{
+			scc.popBlockOwner();
 			return errorType;
+		}
 	}
 	else
 	{
@@ -476,7 +565,10 @@ PENTER
 			scc.pushSwitchCondType( ct );
 		}
 		else
+		{
+			scc.popBlockOwner();
 			return errorType;
+		}
 	}
 
 	auto rc = statement_->semCheck( scc );
@@ -599,12 +691,6 @@ bool OperatorDef::genCode( GenCodeContext & ) const
 }
 
 bool CtorDef::genCode( GenCodeContext & ) const 
-{
-	TODO // genCode
-	return false;
-}
-
-bool Alias::genCode( GenCodeContext & ) const 
 {
 	TODO // genCode
 	return false;

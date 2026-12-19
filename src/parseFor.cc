@@ -48,13 +48,17 @@ PENTER
 
 	bool rc = true;
 
+	SymTblStacker sts( this, ST_Type::FOR );
+
 	// Cases 5-13
 	if( lval.id() != ID::SCOLON )
 	{
 
 		rc = parseVarDefOrExpr( lval, ETC::SCOLON, &varDef, &expr1 );
 		if( !rc )
+		{
 			return false;
+		}
 	}
 
 	// Cases 1-12
@@ -68,7 +72,9 @@ PENTER
 			rc = parseExpr( &expr2, ETC::SCOLON, STR::NONE, lval, 0, 0 );
 
 			if(!rc)
+			{
 				return false;
+			}
 		}
 
 		lex( lval );
@@ -79,7 +85,9 @@ PENTER
 			rc = parseExpr( &expr3, ETC::RPAREN, STR::NONE, lval, 0, 0 );
 
 			if(!rc)
+			{
 				return false;
+			}
 
 			if( lval.id() != ID::RPAREN )
 			{
@@ -95,7 +103,9 @@ PENTER
 		rc = parseExpr( &cExpr, ETC::RPAREN, STR::NONE, lval, 0, 0 );
 
 		if(!rc)
+		{
 			return false;
+		}
 		if( lval.id() != ID::RPAREN )
 		{
 			parserError( "for statement missing ) character" );
@@ -114,9 +124,9 @@ PENTER
 	if(rc)
 	{
 		if( expr1 )
-			*f = new For( 0, 0, expr1, expr2, expr3, statement );
+			*f = new For( 0, 0, expr1, expr2, expr3, statement, currSymTbl );
 		else
-			*f = new For( 0, 0, varDef, expr2, expr3, statement );
+			*f = new For( 0, 0, varDef, expr2, expr3, statement, currSymTbl );
 	}
 
 	return rc;

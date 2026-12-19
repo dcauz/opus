@@ -12,7 +12,7 @@ void Parser::populateGlobalSymTbl()
 
 	auto fd = new FunctionDef( 0, 0, 0, new VoidType(), "puts", args, nullptr );
 
-	globalSymTbl_.addFunction( fd );
+	globalSymTbl_->addFunction( fd );
 }
 
 

@@ -9,6 +9,9 @@ PENTER
   lex( token );
   if( token.id() == ID::LPAREN )
   {
+
+		SymTblStacker sts( this, ST_Type::WHILE );
+
     VarDef * vDef = nullptr;
     Expr  * expr = nullptr;
 
@@ -19,9 +22,9 @@ PENTER
 		  if(parseStatement( &stmt ))
       {
         if(expr )
-          *wStat = new While( token.line(), token.column(), expr, stmt );
+          *wStat = new While( token.line(), token.column(), expr, stmt, currSymTbl );
 				else
-          *wStat = new While( token.line(), token.column(), vDef, stmt );
+          *wStat = new While( token.line(), token.column(), vDef, stmt, currSymTbl );
       }
       else
 	  	{

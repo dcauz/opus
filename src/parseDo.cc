@@ -14,6 +14,8 @@ bool Parser::parseDo( Do ** un )
 PENTER
 	Token lval;
 
+	SymTblStacker sts( this, ST_Type::TRY );
+
 	// get block
 	Statement * statement;
 	bool rc = parseStatement( &statement );
@@ -49,7 +51,7 @@ PENTER
 				return false;
 			}
 
-			*un = new Do( 0, 0, ex, statement );
+			*un = new Do( 0, 0, ex, statement, currSymTbl );
 		}
 		else
 			return rc;
@@ -57,4 +59,3 @@ PENTER
 
 	return true;
 }
-

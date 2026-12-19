@@ -25,21 +25,21 @@ i32 main( i32 argc, final string [] argv )
 	i--;
 	i++;
 
-    i = i ^ 1111;
+  i = i ^ 1111;
 	i ^= i;
-    i = i ^^ 1111;
+  i = i ^^ 1111;
 	i ^^= i;
 
-    i = i & 2321;
+  i = i & 2321;
 	i &= i;
 
-    i = i && 2321;
+  i = i && 2321;
 	i &&= i;
 
-	v = v | nv;
+	i = i | i;
 	i |= i;
 
-	v = v || nv;
+	i = i || i;
 	i ||= i;
 
 	i = i!;
@@ -50,9 +50,9 @@ i32 main( i32 argc, final string [] argv )
 	bool neq = i != j;
 	bool nneq = !neq;
 	bool ge = i >= j;
-	bool ge = i <= j;
-	bool ge = i < j;
-	bool ge = i > j;
+	bool le = i <= j;
+	bool lt = i < j;
+	bool gt = i > j;
 
 	i32 cmp = i <=> j;
 
@@ -61,9 +61,9 @@ i32 main( i32 argc, final string [] argv )
 	s1 <<= 2;
 	s3 >>= 2;
 
-	bool nv =  !v;
-	nv =  ~v;
-	nv ~=  v;
+	bool nv =  !i;
+	nv =  ~i;
+	nv ~=  i;
 	
 	set s = {1,2,3};
 	bool isin = i <- s;
@@ -88,8 +88,8 @@ i32 main( i32 argc, final string [] argv )
 
 	auto x = v [*] v;
 
-	i8 ? x;
-	bool v = is_void x;
+	i8 ? y;
+	bool v2 = is_void y;
 
 	x = (x+y)*(((a)));
 	x = (x+y)*(a+a);

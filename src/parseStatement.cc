@@ -156,11 +156,13 @@ PENTER
 		case ID::PQUEUE:	// pqueue
 		case ID::Q:				// Q
 		case ID::QUEUE:		// queue
-		case ID::R:			// R
+		case ID::R:				// R
 		case ID::REGEXP:	// regexp
-		case ID::SET:		// set
+		case ID::SET:			// set
 		case ID::STACK:		// stack
 		case ID::TIME:		// time
+
+		case ID::sTYPE_NAME:// type-name
 		case ID::TYPE_NAME:	// type-name
 
 		case ID::VOID:		// void

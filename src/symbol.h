@@ -18,13 +18,20 @@ private:
 	std::string name_;
 };
 
+class Type;
+
 class Variable: public Symbol
 {
 public:
-	Variable( const char * n ):Symbol(n) {}
+	Variable( const Type * t, const char * n ):Symbol(n), type_(t) {}
 	Variable( const std::string & n ):Symbol(n) {}
 
 	virtual ~Variable() {}
+
+	const Type	* type() const { return type_; }
+
+private:
+	const Type	* type_;
 };
 
 class Module: public Symbol

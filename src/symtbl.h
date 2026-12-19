@@ -2,6 +2,7 @@
 
 #include <map>
 #include <string>
+#include <vector>
 
 #include "opus.h"
 #include "symbol.h"
@@ -10,7 +11,6 @@
 class Type;					// builtin types, UDT (type, interface, union, enum)
 class Variable;			// variables, arguments, template parameters
 class FunctionType;	// functions, pure functions, operators, ctors, dtors
-class Alias;				// alias type, alias func type
 class Module;				// module
 class EnumMember;		// enum member
 
@@ -24,61 +24,99 @@ class EnumMember;		// enum member
 //
 //  atomic              No      ALL - Global
 //	block								No			ALL - Global
-//  ctor                No      Class
-//  do                  No      ALL - Global
-//  dtor                No      Class
+//
+//  class               Yes     ALL
 //  enum                Yes     ALL
-//  for                 No      ALL - Global
-//  function            No      ALL
-//  if - else           No      ALL - Global
 //  interface           Yes     ALL
-//  namespace           Yes     Global namespace
-//  operator            No      ALL
-//  pure function       No      ALL
-//  select              No      ALL
-//  switch              No      ALL - Global
-//  try - catch         No      ALL - Global
 //  type                Yes     ALL
 //  union               Yes     ALL
-//	where								No			ALL
+//
+//  function            No      ALL
+//  pure function       No      ALL
+//  operator            No      ALL
+//  ctor                No      Class
+//  dtor                No      Class
+//
+//  select              No      ALL
+//
+//  for                 No      ALL - Global
+//  if - else           No      ALL - Global
+//  switch              No      ALL - Global
+//  try - catch         No      ALL - Global
 //  while               No      ALL - Global
+
+enum class ST_Type
+{
+	BLOCK,
+	CATCH,
+	CTOR,
+	DTOR,
+	ENUM,
+	FOR,
+	FUNCTION,
+	GLOBAL,
+	IF,
+	SELECT,
+	SWITCH,
+	TRY,
+	TYPE,
+	WHILE,
+};
 
 class SymbolTable
 {
-public:
-	SymbolTable( SymbolTable * p = nullptr, const std::string & n  = "" ):parent_(p),scopeName_(n)
+private:
+	const char * st2s( ST_Type st )
 	{
+		switch(st)
+		{
+		default:								return "error";
+		case ST_Type::BLOCK:		return "block";
+		case ST_Type::CATCH:		return "catch";
+		case ST_Type::CTOR:			return "ctor";
+		case ST_Type::DTOR:			return "dtor";
+		case ST_Type::ENUM:			return "enum";
+		case ST_Type::FOR:			return "for";
+		case ST_Type::FUNCTION:	return "function";
+		case ST_Type::GLOBAL:		return "global";
+		case ST_Type::IF:				return "if";
+		case ST_Type::SELECT:		return "select";
+		case ST_Type::SWITCH:		return "switch";
+		case ST_Type::TRY:			return "try";
+		case ST_Type::TYPE:			return "type";
+		case ST_Type::WHILE:		return "while";
+		}
+	}
+
+public:
+	SymbolTable( ST_Type t, SymbolTable * p = nullptr, const std::string & n  = "" ):type_(t), parent_(p), scopeName_(n)
+	{
+printf( "%s:%d ctor %p parent %p type %s name %s\n", __FILE__, __LINE__, this, p, st2s(t), n.c_str() );
 	}
 	~SymbolTable();
 
-	void	addType( Type * );
-	void	addVariable( Variable * );
-	void	addFunction( FunctionType  * );
-	void	addAlias( Alias * );
-	void	addModule( Module * );
-	void	addEnumMember( EnumMember * );
+	bool	addType( Type * );
+	bool	addVariable( Variable * );
+	bool	addFunction( FunctionType  * );
+	bool	addModule( Module * );
+	bool	addEnumMember( EnumMember * );
 
-	Symbol	* find( const std::string & );
+	Symbol			* find( const std::string &, bool searchParents=true );
 
-	Type		* findType( const char * );
-	Variable	* findVariable( const char * );
-	FunctionType* findFunction( const char * );
-	Alias		* findAlias( const char * );
-	Module	* findModule( const char * );
-	EnumMember	* findEnumMember( const char * );
+	Type				* findType( const std::string & );
+	Variable		* findVariable( const std::string & );
+	Module			* findModule( const std::string & );
+	EnumMember	* findEnumMember( const std::string &);
 
-	SymbolTable	* parent()	{ return parent_; }
+	std::vector<FunctionType*>	findFunction( const std::string & );
+
+	SymbolTable	* parent()		{ return parent_; }
 
 private:
-
 	SymbolTable	* parent_;
 	
-	std::map<std::string, Type *> 		types_;
-	std::map<std::string, Variable *>	variables_;
-	std::map<std::string, FunctionType *>	functions_;	
-	std::map<std::string, Alias *>			alias_;
-	std::map<std::string, Module *>		modules_;
-	std::map<std::string, EnumMember *>		enumMembers_;
+	std::map<std::string, Symbol *>	symbols_;
 
 	std::string	scopeName_;	// module / type name
+	ST_Type	type_;
 };

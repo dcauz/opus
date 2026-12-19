@@ -20,6 +20,8 @@ PENTER
 		return false;
 	}
 
+	SymTblStacker sts( this, ST_Type::SWITCH );
+
 	// Get expr or varDef
 	VarDef * varDef;
 	Expr * expr;
@@ -27,7 +29,9 @@ PENTER
 	bool rc = parseVarDefOrExpr( val, ETC::RPAREN, &varDef, &expr );
 
 	if( !rc )
+	{
 		return false;
+	}
 
 	// ensure terminator is )
 	if( val.id() != ID::RPAREN )
@@ -40,12 +44,14 @@ PENTER
 	Statement * statement;
 	rc = parseStatement( &statement );
 	if(!rc)
+	{
 		return false;
+	}
 
 	if(varDef)
-		*sw = new Switch( 0, 0, varDef, statement );
+		*sw = new Switch( 0, 0, varDef, statement, currSymTbl );
 	else
-		*sw = new Switch( 0, 0, expr, statement );
+		*sw = new Switch( 0, 0, expr, statement, currSymTbl );
 
 	return rc;
 }

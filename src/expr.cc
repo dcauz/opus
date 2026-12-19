@@ -1,10 +1,12 @@
-#include "expr.h"
 #include "opus.h"
-#include "type.h"
+#include "expr.h"
 #include "integer.h"
-#include "vector.h"
-#include "set.h"
 #include "mset.h"
+#include "semchkcontext.h"
+#include "set.h"
+#include "symtbl.h"
+#include "type.h"
+#include "vector.h"
 
 
 Select::Select( 
@@ -277,10 +279,13 @@ const Type * FuncCall::semCheck( SemCheckContext & ) const
   return errorType;
 }
 
-const Type * Name::semCheck( SemCheckContext & ) const 
+const Type * Name::semCheck( SemCheckContext & scc ) const 
 {
-  TODO // semCheck
-  return errorType;
+	SymbolTable * symtbl = scc.currSymTbl;
+
+	Variable * var = symtbl->findVariable( name_ );
+
+  return var->type();
 }
 
 const Type * Distinct::semCheck( SemCheckContext & ) const 
@@ -295,10 +300,17 @@ const Type * OrderBy::semCheck( SemCheckContext & ) const
   return errorType;
 }
 
-const Type * Assign::semCheck( SemCheckContext & ) const 
+const Type * Assign::semCheck( SemCheckContext & scc ) const 
 {
-  TODO // semCheck
-  return errorType;
+	const Type	* dst = left_->semCheck( scc );
+	const Type	* src = right_->semCheck( scc );
+
+	if( !src->assignableTo( dst ) )
+	{
+  	TODO // semCheck
+	  return errorType;
+	}
+	return dst;
 }
 
 const Type * Add::semCheck( SemCheckContext & ) const 
