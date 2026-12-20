@@ -36,6 +36,9 @@ public:
 
 	const static int RANK = 1000;
 
+	TID tid() const	{ return TID::C; }
 private:
 	const Type	*	base_;
 };
+
+extern ComplexType	* complexType;

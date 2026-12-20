@@ -33,6 +33,8 @@ public:
 	const std::vector<Expr *>	& dims() const	{ return dims_; }
 	const Type	* eleType() const							{ return eleType_; }
 
+	TID tid() const	{ return TID::VECTOR; }
+
 private:
 	const Type	* eleType_;
 	std::vector<Expr *>	dims_;

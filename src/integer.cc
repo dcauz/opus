@@ -7,8 +7,24 @@
 #include "real.h"
 
 
-IntegerType	* integerType { new IntegerType()};
-NaturalType	* naturalType { new NaturalType()};
+IntegerType	* integerType { new IntegerType() };
+NaturalType	* naturalType { new NaturalType() };
+
+InType<32>	*	i32Type		{ new InType<32>() };
+InType<64>	*	i64Type		{ new InType<64>() };
+InType<128>	*	i128Type	{ new InType<128>() };
+
+NnType<32>	*	n32Type		{ new NnType<32>() };
+NnType<64>	*	n64Type		{ new NnType<64>() };
+NnType<128>	*	n128Type	{ new NnType<128>() };
+
+UnType<32>	*	u32Type		{ new UnType<32>() };
+UnType<64>	*	u64Type		{ new UnType<64>() };
+UnType<128>	*	u128Type	{ new UnType<128>() };
+
+ZnType<32>	*	z32Type		{ new ZnType<32>() };
+ZnType<64>	*	z64Type		{ new ZnType<64>() };
+ZnType<128>	*	z128Type	{ new ZnType<128>() };
 
 
 ////////////////////////////////////////////

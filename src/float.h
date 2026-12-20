@@ -67,6 +67,8 @@ public:
     bool assignableTo( const Type * ) const override;
 
 		bool isNumeric() const final { return true; }
+
+		TID tid() const { return TID::F32; }
 };
 
 extern Float32Type * float32Type;
@@ -80,6 +82,7 @@ public:
     bool assignableTo( const Type * ) const override;
 
 		bool isNumeric() const final { return true; }
+		TID tid() const { return TID::F64; }
 };
 
 extern Float64Type * float64Type;
@@ -93,6 +96,7 @@ public:
     bool assignableTo( const Type * ) const override;
 
 		bool isNumeric() const final { return true; }
+		TID tid() const { return TID::F80; }
 };
 
 extern Float80Type * float80Type;

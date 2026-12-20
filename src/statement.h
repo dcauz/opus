@@ -247,6 +247,8 @@ public:
 	bool compareTo( const Type * ) const final;
 	bool assignableTo( const Type * ) const final;
 
+	TID tid() const { return TID::ENUM; }
+
 private:
 	Type	* base_;
 	std::vector<Statement * > * sts_;
@@ -278,6 +280,15 @@ public:
 
 	CType	ctype() const				{ return ctype_; }
 	void 	ctype( CType ct ) 	{ ctype_ = ct; }
+
+	TID tid() const	
+	{ 
+		return ctype_ == isClass ? 
+			TID::CLASS : 
+			( ctype_ == isInterface ? 
+				TID::INTERFACE : 
+				TID::UNION ); 
+	}
 
 private:
 	

@@ -8,7 +8,7 @@
 #include "real.h"
 
 
-RationalType	rationalType;
+RationalType	* rationalType;
 
 
 Rational::Rational()

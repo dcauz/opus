@@ -181,7 +181,7 @@ i32 main( i32 argc, final string [] argv )
 
 	object obj = "aas";
 
-	date     d   = d"2026-08-05";
+	date     dt  = d"2026-08-05";
 	datetime dt1 = d"2026-08-05 10:10:10";
 	datetime dt2 = d"2026-08-05 10:10:10.123";
 	datetime dt3 = d"2026-08-05 10:10:10.123456";

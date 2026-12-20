@@ -13,6 +13,8 @@ public:
     bool assignableTo( const Type * ) const override;
 
 		bool isNumeric() const final { return true; }
+
+		TID tid() const { return TID::OBJECT; }
 };
 
 class Object: public Value

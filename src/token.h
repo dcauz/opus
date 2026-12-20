@@ -132,7 +132,7 @@ enum class ID : unsigned int
 	I10, I11, I12, I13, I14, I15, I16, I17, I18, I19, 
 	I20, I21, I22, I23, I24, I25, I26, I27, I28, I29, 
 	I30, I31, I32, 
-	I64, I128,
+	I64 = I0 + 64, I128 = I0 + 128,
 
 	LIST,
 	LSTRING,
@@ -145,7 +145,7 @@ enum class ID : unsigned int
 	N10, N11, N12, N13, N14, N15, N16, N17, N18, N19, 
 	N20, N21, N22, N23, N24, N25, N26, N27, N28, N29, 
 	N30, N31, N32, 
-	N64, N128,
+	N64 = N0 + 64, N128 = N0 + 128,
 	OBJECT,
 	PQUEUE,
 	Q,
@@ -162,7 +162,7 @@ enum class ID : unsigned int
 	U10, U11, U12, U13, U14, U15, U16, U17, U18, U19, 
 	U20, U21, U22, U23, U24, U25, U26, U27, U28, U29, 
 	U30, U31, U32, 
-	U64, U128,
+	U64 = U0 + 64, U128 = U0 + 128,
 
 	VOID,
 
@@ -171,7 +171,7 @@ enum class ID : unsigned int
 	Z10, Z11, Z12, Z13, Z14, Z15, Z16, Z17, Z18, Z19, 
 	Z20, Z21, Z22, Z23, Z24, Z25, Z26, Z27, Z28, Z29, 
 	Z30, Z31, Z32, 
-	Z64, Z128,
+	Z64 = Z0 + 64, Z128 = Z0 + 128,
 
 	BUILT_IN_TYPES_LAST,
 

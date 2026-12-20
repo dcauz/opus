@@ -12,6 +12,8 @@ public:
   bool eqCompareTo( const Type * ) const override;
   bool compareTo( const Type * ) const override;
   bool assignableTo( const Type * ) const override;
+
+	TID tid() const	{ return TID::MMAP; }
 };
 
 class MMap: public Value

@@ -42,6 +42,8 @@ public:
     bool assignableTo( const Type * ) const override;
 
 		bool	isString() const final	{ return true; }
+
+		TID tid() const { return TID::STRING; }
 };
 
 
@@ -85,6 +87,8 @@ public:
     bool assignableTo( const Type * ) const override;
 
 		bool	isString() const final	{ return true; }
+
+		TID tid() const { return TID::LSTRING; }
 };
 
 
@@ -128,4 +132,6 @@ public:
     bool assignableTo( const Type * ) const override;
 
 		bool	isString() const final	{ return true; }
+
+		TID tid() const { return TID::LTSTRING; }
 };

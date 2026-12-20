@@ -31,7 +31,9 @@ public:
 		static const int RANK = 800;
 
 		int rank() const final { return RANK; }
+
+		TID tid() const { return TID::Q; }
 };
 
 
-extern RationalType rationalType;
+extern RationalType * rationalType;

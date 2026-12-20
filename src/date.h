@@ -39,6 +39,8 @@ public:
 	bool compareTo( const Type * ) const override;
 	bool assignableTo( const Type * ) const override;
 	bool isDate() const final { return true; }
+
+	TID	tid() const	{ return TID::DATE; }
 };
 
 extern DateType	* dateType;

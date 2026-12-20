@@ -1,12 +1,141 @@
 #include "opus.h"
 #include "expr.h"
+#include "complex.h"
+#include "float.h"
 #include "integer.h"
 #include "mset.h"
+#include "rational.h"
 #include "semchkcontext.h"
 #include "set.h"
 #include "symtbl.h"
 #include "type.h"
 #include "vector.h"
+
+
+static const Type 	* binOpResultType( const Type * lhs, const Type * rhs, ID op )
+{
+	if( lhs->isNumeric() )
+	{
+			if( rhs->isNumeric() )
+			{
+				if( lhs->tid() == TID::C || rhs->tid() == TID::C )
+					return complexType;
+				else if( lhs->tid() == TID::R || rhs->tid() == TID::R )
+					return realType;
+				else if( lhs->tid() == TID::Q || rhs->tid() == TID::Q )
+					return rationalType;
+				else if( lhs->tid() == TID::Z || rhs->tid() == TID::Z )
+					return integerType;
+				else if( lhs->tid() == TID::F80 || rhs->tid() == TID::F80 )
+					return float80Type;
+				else if( lhs->tid() == TID::F64 || rhs->tid() == TID::F64 )
+					return float64Type;
+				else if( lhs->tid() == TID::F32 || rhs->tid() == TID::F32 )
+					return float32Type;
+				else if( lhs->tid() == TID::N || rhs->tid() == TID::N )
+					return naturalType;
+				else if(lhs->tid() == TID::I128 || rhs->tid() == TID::I128 || 
+								lhs->tid() == TID::I128 || rhs->tid() == TID::I128 )
+					return i128Type;
+				else if(lhs->tid() == TID::U128 || rhs->tid() == TID::U128 || 
+								lhs->tid() == TID::N128 || rhs->tid() == TID::N128 )
+					return u128Type;
+				else if(lhs->tid() == TID::I64 || rhs->tid() == TID::I64 || 
+								lhs->tid() == TID::I64 || rhs->tid() == TID::I64 )
+					return i64Type;
+				else if(lhs->tid() == TID::U64 || rhs->tid() == TID::U64 || 
+								lhs->tid() == TID::N64 || rhs->tid() == TID::N64 )
+					return u64Type;
+				else if((lhs->tid() >= TID::U0 && lhs->tid() <= TID::U32 ) ||
+								(lhs->tid() >= TID::N0 && lhs->tid() <= TID::N32 ) ||
+								(rhs->tid() >= TID::U0 && rhs->tid() <= TID::U32 ) ||
+								(rhs->tid() >= TID::N0 && rhs->tid() <= TID::N32 ))
+					return u32Type;
+				else
+					return i32Type;
+			}
+			else
+			{
+TODO
+			}
+	}
+	else
+	{
+TODO
+	}
+
+	return errorType;
+
+/*
+	switch(op)
+	{
+	default:
+	case ID::CRS_PROD:
+	case ID::DOT_PROD:
+	case ID::AND:
+	case ID::EQ:
+	case ID::EXP:
+	case ID::GE:
+	case ID::LE:
+	case ID::M_DIV:
+	case ID::M_EXP:
+	case ID::NE:
+	case ID::OR:
+	case ID::SS:
+	case ID::SLFT:
+	case ID::SRGHT:
+	case ID::MOD:
+	case ID::BAND:
+	case ID::MUL:
+	case ID::ADD:
+	case ID::COMMA:
+	case ID::SUB:
+	case ID::DOT:
+	case ID::DIV:
+	case ID::IN:
+	case ID::LT:
+	case ID::GT:
+	case ID::XOR:
+	case ID::BNOT:
+	case ID::BXOR:
+	case ID::BOR:
+  case ID::RE_MATCH:
+		break;
+	}
+
+	return errorType;
+
+	BOOL
+	CHAR
+	DATE
+	DATETIME
+	DLIST
+	DQUEUE
+	DURATION
+	GRAPH,         
+	HEAP,
+	LIST,
+	LSTRING,
+	LTSTRING,
+	MAP, MMAP,
+	MSET,
+	MUTEX,
+	OBJECT,
+	PQUEUE,
+	QUEUE,
+	REGEXP,
+	SEMAPHORE,
+	STACK,
+	STRING,
+	SET,
+	TIME,
+	CLASS,
+	ENUM,
+	INTERFACE, 
+	RELATION,
+	UNION,
+*/
+}
 
 
 Select::Select( 
@@ -313,10 +442,13 @@ const Type * Assign::semCheck( SemCheckContext & scc ) const
 	return dst;
 }
 
-const Type * Add::semCheck( SemCheckContext & ) const 
+const Type * Add::semCheck( SemCheckContext & scc ) const 
 {
-  TODO // semCheck
-  return errorType;
+	const Type	* lhs = left_->semCheck( scc );
+	const Type	* rhs = right_->semCheck( scc );
+
+	const Type	* rt = binOpResultType( lhs, rhs, ID::ADD );
+	return rt;
 }
 
 const Type * ShiftL::semCheck( SemCheckContext & ) const 
@@ -331,16 +463,22 @@ const Type * ShiftR::semCheck( SemCheckContext & ) const
   return errorType;
 }
 
-const Type * Sub::semCheck( SemCheckContext & ) const 
+const Type * Sub::semCheck( SemCheckContext & scc ) const 
 {
-  TODO // semCheck
-  return errorType;
+	const Type	* lhs = left_->semCheck( scc );
+	const Type	* rhs = right_->semCheck( scc );
+
+	const Type	* rt = binOpResultType( lhs, rhs, ID::SUB );
+	return rt;
 }
 
-const Type * Mul::semCheck( SemCheckContext & ) const 
+const Type * Mul::semCheck( SemCheckContext & scc ) const 
 {
-  TODO // semCheck
-  return errorType;
+	const Type	* lhs = left_->semCheck( scc );
+	const Type	* rhs = right_->semCheck( scc );
+
+	const Type	* rt = binOpResultType( lhs, rhs, ID::MUL );
+	return rt;
 }
 
 const Type * Exponent::semCheck( SemCheckContext & ) const 
@@ -379,10 +517,13 @@ const Type * SpaceShip::semCheck( SemCheckContext & ) const
   return errorType;
 }
 
-const Type * Div::semCheck( SemCheckContext & ) const 
+const Type * Div::semCheck( SemCheckContext & scc ) const 
 {
-  TODO // semCheck
-  return errorType;
+	const Type	* lhs = left_->semCheck( scc );
+	const Type	* rhs = right_->semCheck( scc );
+
+	const Type	* rt = binOpResultType( lhs, rhs, ID::DIV );
+	return rt;
 }
 
 const Type * MDiv::semCheck( SemCheckContext & ) const 
@@ -409,10 +550,13 @@ const Type * SRghtAssign::semCheck( SemCheckContext & ) const
   return errorType;
 }
 
-const Type * Mod::semCheck( SemCheckContext & ) const 
+const Type * Mod::semCheck( SemCheckContext & scc ) const 
 {
-  TODO // semCheck
-  return errorType;
+	const Type	* lhs = left_->semCheck( scc );
+	const Type	* rhs = right_->semCheck( scc );
+
+	const Type	* rt = binOpResultType( lhs, rhs, ID::MOD );
+	return rt;
 }
 
 const Type * NotEq::semCheck( SemCheckContext & ) const 

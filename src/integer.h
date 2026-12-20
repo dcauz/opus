@@ -181,7 +181,13 @@ public:
 
 	int rank() const final { return B; }
 	bool isSigned() const final { return true; }
+
+	TID tid() const { return static_cast<TID>(static_cast<int>(TID::I0) + B); }
 };
+
+extern InType<32>	* i32Type;
+extern InType<64>	* i64Type;
+extern InType<128>	* i128Type;
 
 template <int B> class UnType : public Type
 {
@@ -208,7 +214,12 @@ public:
 	bool isNumeric() const final { return true; }
 
 	int rank() const final { return B; }
+	TID tid() const { return static_cast<TID>(static_cast<int>(TID::U0) + B); }
 };
+
+extern UnType<32>	* u32Type;
+extern UnType<64>	* u64Type;
+extern UnType<128>	* u128Type;
 
 template <int B> class NnType : public Type
 {
@@ -235,7 +246,12 @@ public:
 	bool isNumeric() const final { return true; }
 
 	int rank() const final { return B; }
+	TID tid() const { return static_cast<TID>(static_cast<int>(TID::N0) + B); }
 };
+
+extern NnType<32>	* n32Type;
+extern NnType<64>	* n64Type;
+extern NnType<128>	* n128Type;
 
 template <int B> class ZnType : public Type
 {
@@ -263,7 +279,12 @@ public:
 
 	int rank() const final { return B; }
 	bool isSigned() const final { return true; }
+	TID tid() const { return static_cast<TID>(static_cast<int>(TID::Z0) + B); }
 };
+
+extern ZnType<32>	* z32Type;
+extern ZnType<64>	* z64Type;
+extern ZnType<128>	* z128Type;
 
 class IntegerType : public Type
 {
@@ -282,6 +303,7 @@ public:
 	static const int RANK = 500;
 	int rank() const final { return RANK; }
 	bool isSigned() const final { return true; }
+	TID tid() const { return TID::Z; }
 };
 
 extern IntegerType * integerType;
@@ -302,6 +324,7 @@ public:
 
 	static const int RANK = 500;
 	int rank() const final { return RANK; }
+	TID tid() const { return TID::N; }
 };
 
 extern NaturalType * naturalType;
