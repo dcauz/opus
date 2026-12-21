@@ -101,6 +101,8 @@ public:
 
 	virtual bool eqCompareTo( const Type * ) const = 0;
 	virtual bool compareTo( const Type * ) const = 0;
+
+	// Is the parameter type assignable to this
 	virtual bool assignableTo( const Type * ) const = 0;
 
 	virtual bool isNumeric() const	{ return false; }

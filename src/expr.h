@@ -320,12 +320,12 @@ public:
 };
 
 // expr ** expr
-class Exponent: public Binary
+class Pow: public Binary
 {
 public:
-	Exponent( unsigned short l, unsigned short c, Expr * lf, Expr * r ):Binary(l,c,lf,r) {}
+	Pow( unsigned short l, unsigned short c, Expr * lf, Expr * r ):Binary(l,c,lf,r) {}
 
-	const char * id() const final { return "Exponent"; }
+	const char * id() const final { return "Pow"; }
 
 	bool genCode( GenCodeContext & gcc ) const final;
 	const Type * semCheck( SemCheckContext & scc ) const final;

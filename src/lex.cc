@@ -807,7 +807,7 @@ bool Parser::nextToken( Token & tok )
           char n3 = nextChar( this );
 		  		if( n3 == ']' )
 		  		{
-						tok.set( lineNo, columnNo, ID::M_EXP );
+						tok.set( lineNo, columnNo, ID::M_POW );
 				  }
 		 			else
 		  		{
@@ -875,12 +875,12 @@ bool Parser::nextToken( Token & tok )
 
         if( n2 == '=' )
         {
-          tok.set( lineNo, columnNo, ID::EXP_ASS );
+          tok.set( lineNo, columnNo, ID::POW_ASS );
         }
         else
         {
           charLookahead[0] = n2;
-          tok.set( lineNo, columnNo, ID::EXP );
+          tok.set( lineNo, columnNo, ID::POW );
         }
         return true;
       }

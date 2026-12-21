@@ -454,8 +454,8 @@ void dumpToken( const char * f, int l, const Token & token )
   case ID::DOT_PROD:  		ss << "[.]";	break;
 	case ID::EQ: 						ss << "==";		break;
 	case ID::RE_MATCH: 			ss << "~";		break;
-	case ID::EXP: 					ss << "**";		break;
-	case ID::EXP_ASS:   		ss << "**=";	break;
+	case ID::POW: 					ss << "**";		break;
+	case ID::POW_ASS:   		ss << "**=";	break;
 	case ID::FACTORIAL: 		ss << ".!";		break;
 	case ID::GE: 						ss << ">=";		break;
 	case ID::INC: 					ss << "++";		break;
@@ -463,7 +463,7 @@ void dumpToken( const char * f, int l, const Token & token )
   case ID::M_DIV:      		ss << "[/]";	break;
 	case ID::MOD_ASS: 			ss << "%=";		break;
 	case ID::MUL_ASS: 			ss << "*=";		break;
-  case ID::M_EXP:      		ss << "[**]";	break;
+  case ID::M_POW:      		ss << "[**]";	break;
   case ID::MPTR:       		ss << "->*";	break;
 	case ID::NE: 						ss << "!=";		break;
 	case ID::OR: 						ss << "||";		break;

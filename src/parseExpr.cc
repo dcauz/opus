@@ -44,7 +44,7 @@ static std::map<ID, Operator> ops =
 	{ ID::DOT,         {Assoc::LEFT,  1 }}, // .     Member access
 	{ ID::PTR,         {Assoc::LEFT,  1 }}, // ->    Pointer member access
 
-	{ ID::EXP,         {Assoc::RIGHT, 2 }}, // **    Exponent
+	{ ID::POW,         {Assoc::RIGHT, 2 }}, // **    Pow
 	{ ID::CRS_PROD,    {Assoc::RIGHT, 2 }}, // [**]    Matrix exponent
 
 	{ ID::NOT,         {Assoc::NON,   3 }}, // !     Logical not
@@ -114,7 +114,7 @@ static std::map<ID, Operator> ops =
 	{ ID::BOR_ASS,     {Assoc::RIGHT, 19}}, // |=    And assign
 	{ ID::ADD_ASS,     {Assoc::RIGHT, 19}}, // +=    Plus assign
 	{ ID::DIV_ASS,     {Assoc::RIGHT, 19}}, // /=     Divide assign
-	{ ID::EXP_ASS,     {Assoc::RIGHT, 19}}, // **=    Exponent assign
+	{ ID::POW_ASS,     {Assoc::RIGHT, 19}}, // **=    Pow assign
 	{ ID::SUB_ASS,     {Assoc::RIGHT, 19}}, // -=     Subtract assign
 	{ ID::BNOT_ASS,    {Assoc::RIGHT, 19}}, // ~=     Binary not assign
 	{ ID::XOR_ASS,     {Assoc::RIGHT, 19}}, // ^^=     Xor assign
@@ -431,8 +431,8 @@ static Expr * createBinOpExpr( const Token & token, Expr * left, Expr * right )
 
 	case ID::EQ:        return new Eq( token.line(), token.column(), left, right );
 	case ID::RE_MATCH:  return new RegExpMatch( token.line(), token.column(), left, right );
-	case ID::EXP:       return new Exponent( token.line(), token.column(), left, right );
-	case ID::EXP_ASS:   return new PowAssign( token.line(), token.column(), left, right );
+	case ID::POW:       return new Pow( token.line(), token.column(), left, right );
+	case ID::POW_ASS:   return new PowAssign( token.line(), token.column(), left, right );
 
 	case ID::GE:        return new GreaterEq( token.line(), token.column(), left, right );
 	case ID::GT:        return new Greater( token.line(), token.column(), left, right );
@@ -443,7 +443,7 @@ static Expr * createBinOpExpr( const Token & token, Expr * left, Expr * right )
 	case ID::LT:        return new Less( token.line(), token.column(), left, right );
 
 	case ID::M_DIV:     return new MDiv( token.line(), token.column(), left, right );
-	case ID::M_EXP:     return new MPow( token.line(), token.column(), left, right );
+	case ID::M_POW:     return new MPow( token.line(), token.column(), left, right );
 	case ID::MOD:       return new Mod( token.line(), token.column(), left, right );
 	case ID::MOD_ASS:   return new ModAssign( token.line(), token.column(), left, right );
 	case ID::MPTR:      return new PtrMem( token.line(), token.column(), left, right );
@@ -587,7 +587,7 @@ static bool isBinaryOp( ID id )
 		ID::MOD_ASS,
 		ID::MUL_ASS,
 		ID::DIV_ASS,
-		ID::EXP_ASS,
+		ID::POW_ASS,
 		ID::AND_ASS,
 		ID::BAND_ASS,
 		ID::OR_ASS,
@@ -596,7 +596,7 @@ static bool isBinaryOp( ID id )
 		ID::BXOR_ASS,
 		ID::SLFT_ASS,
 		ID::SRGHT_ASS,
-		ID::EXP,
+		ID::POW,
 		ID::DOT_ASK,
 		ID::PTR,
 		ID::MPTR,
@@ -615,7 +615,7 @@ static bool isBinaryOp( ID id )
 		ID::DOT_PROD,
 		ID::CRS_PROD,
 		ID::M_DIV,
-		ID::M_EXP,
+		ID::M_POW,
 		ID::IN,
 	};
 

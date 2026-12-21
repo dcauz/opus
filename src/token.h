@@ -31,8 +31,8 @@ enum class ID : unsigned int
 	// 10
 	AND,				// &&
 	EQ, 				// ==
-	EXP,		 		// **
-	EXP_ASS,	 	// **=
+	POW,		 		// **
+	POW_ASS,	 	// **=
 	FACTORIAL,  // .!
 	GE,			 		// >=
 	INC,		 		// ++
@@ -42,7 +42,7 @@ enum class ID : unsigned int
 
 	// 20
 	MUL_ASS,	 	// *=
-	M_EXP,		 	// [**]
+	M_POW,		 	// [**]
 	MPTR,		 		// ->*
 	NE,			 		// !=
 	OR,			 		// ||

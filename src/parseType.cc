@@ -436,7 +436,7 @@ PENTER
 		isUPtr = true;
 		lex(token);
 	}
-	else if( token.id() == ID::EXP )
+	else if( token.id() == ID::POW )
 	{
    	dumpToken( __FILE__, __LINE__, token );
    	TODO
