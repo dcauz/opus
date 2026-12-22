@@ -1,5 +1,6 @@
 #include "opus.h"
 #include "expr.h"
+#include "bool.h"
 #include "complex.h"
 #include "float.h"
 #include "integer.h"
@@ -941,12 +942,6 @@ const Type * XorAssign::semCheck( SemCheckContext & ) const
   return errorType;
 }
 
-const Type * BXorAssign::semCheck( SemCheckContext & ) const 
-{
-  TODO // semCheck
-  return errorType;
-}
-
 const Type * In::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
@@ -965,16 +960,87 @@ const Type * Lor::semCheck( SemCheckContext & ) const
   return errorType;
 }
 
-const Type * Xor::semCheck( SemCheckContext & ) const 
+const Type * Xor::semCheck( SemCheckContext & scc ) const 
 {
-  TODO // semCheck
+	const Type	* lhs = left_->semCheck( scc );
+	const Type	* rhs = right_->semCheck( scc );
+
+	if( lhs->tid() == TID::BOOL && rhs->tid() == TID::BOOL )
+		return boolType;
+
+TODO
   return errorType;
 }
 
-const Type * BXor::semCheck( SemCheckContext & ) const 
+
+static const Type * bxorType( const Type * lhs, const Type * rhs )
 {
-  TODO // semCheck
+	if( (int)lhs->tid() >= (int)TID::I0 && (int)lhs->tid() <= (int)TID::U32 ) 
+	{
+		if( (int)rhs->tid() >= (int)TID::I0 && (int)rhs->tid() <= (int)TID::U32 ) 
+		{
+			return u32Type;
+		}
+		else if( (int)rhs->tid() >= (int)TID::I64 && (int)rhs->tid() <= (int)TID::U64 ) 
+		{
+			return u64Type;
+		}
+		else if( (int)rhs->tid() >= (int)TID::I128 && (int)rhs->tid() <= (int)TID::U128 ) 
+		{
+			return u128Type;
+		}
+		else
+		{
+ 		 	TODO // semCheck
+		}
+	}
+	else if( (int)rhs->tid() >= (int)TID::I0 && (int)rhs->tid() <= (int)TID::I32 ) 
+	{
+		if( (int)lhs->tid() >= (int)TID::I0 && (int)lhs->tid() <= (int)TID::U32 ) 
+		{
+			return u32Type;
+		}
+		else if( (int)lhs->tid() >= (int)TID::I64 && (int)lhs->tid() <= (int)TID::U64 ) 
+		{
+			return u64Type;
+		}
+		else if( (int)lhs->tid() >= (int)TID::I128 && (int)lhs->tid() <= (int)TID::U128 ) 
+		{
+			return u128Type;
+		}
+		else
+		{
+ 		 	TODO // semCheck
+		}
+	}
+	else
+	{
+  	TODO // semCheck
+	}
   return errorType;
+}
+
+const Type * BXor::semCheck( SemCheckContext & scc ) const 
+{
+	const Type	* lhs = left_->semCheck( scc );
+	const Type	* rhs = right_->semCheck( scc );
+
+	return bxorType( lhs, rhs );
+}
+
+const Type * BXorAssign::semCheck( SemCheckContext & scc ) const 
+{
+	const Type	* lhs = left_->semCheck( scc );
+	const Type	* rhs = right_->semCheck( scc );
+
+	const Type * rt = bxorType( lhs, rhs );
+
+	if( !lhs->assignableTo( rt ) )
+	{
+  	TODO // semCheck
+	  return errorType;
+	}
+	return lhs;
 }
 
 const Type * And::semCheck( SemCheckContext & ) const 
@@ -1001,28 +1067,32 @@ const Type * Factorial::semCheck( SemCheckContext & ) const
   return errorType;
 }
 
-const Type * Inc::semCheck( SemCheckContext & ) const 
+const Type * Inc::semCheck( SemCheckContext & scc ) const 
 {
-  TODO // semCheck
-  return errorType;
+	const Type * oper = operand_->semCheck(scc);
+	
+	return uniOpResultType( oper, ID::INC );
 }
 
-const Type * Dec::semCheck( SemCheckContext & ) const 
+const Type * Dec::semCheck( SemCheckContext & scc ) const 
 {
-  TODO // semCheck
-  return errorType;
+	const Type * oper = operand_->semCheck(scc);
+	
+	return uniOpResultType( oper, ID::DEC );
 }
 
-const Type * PostInc::semCheck( SemCheckContext & ) const 
+const Type * PostInc::semCheck( SemCheckContext & scc ) const 
 {
-  TODO // semCheck
-  return errorType;
+	const Type * oper = operand_->semCheck(scc);
+	
+	return uniOpResultType( oper, ID::POST_INC );
 }
 
-const Type * PostDec::semCheck( SemCheckContext & ) const 
+const Type * PostDec::semCheck( SemCheckContext & scc ) const 
 {
-  TODO // semCheck
-  return errorType;
+	const Type * oper = operand_->semCheck(scc);
+	
+	return uniOpResultType( oper, ID::POST_DEC );
 }
 
 const Type * Lnot::semCheck( SemCheckContext & ) const 

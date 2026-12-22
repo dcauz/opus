@@ -27,20 +27,21 @@ i32 main( i32 argc, final string [] argv )
 
   i = i ^ 1111;
 	i ^= i;
-  i = i ^^ 1111;
-	i ^^= i;
+	bool b = true;
+  b = b ^^ false;
+	b ^^= b;
 
   i = i & 2321;
 	i &= i;
 
-  i = i && 2321;
-	i &&= i;
+  b = b && 2321;
+	b &&= b;
 
 	i = i | i;
 	i |= i;
 
-	i = i || i;
-	i ||= i;
+	b = b || b;
+	b ||= b;
 
 	i = i!;
 

@@ -102,16 +102,16 @@ PENTER
 		//
 		case ID::AUTO:		// auto
 		case ID::BOOL:		// bool
-		case ID::C:			// C
+		case ID::C:				// C
 		case ID::CHAR:		// char
 		case ID::DATE:		// date
-		case ID::DATETIME:	// datetime
+		case ID::DATETIME:// datetime
 		case ID::DLIST:		// dlist
 		case ID::DQUEUE:	// dqueue
-		case ID::DURATION:	// duration
-		case ID::F32:		// f32
-		case ID::F64:		// f64
-		case ID::F80:		// f80
+		case ID::DURATION:// duration
+		case ID::F32:			// f32
+		case ID::F64:			// f64
+		case ID::F80:			// f80
 
 		case ID::I0: case ID::I1: case ID::I2: case ID::I3: case ID::I4: 
 		case ID::I5: case ID::I6: case ID::I7: case ID::I8: case ID::I9:		

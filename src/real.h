@@ -76,7 +76,7 @@ public:
 
 		int	rank() const override { return RANK; }
 
-		TID tid() const { return TID::REAL; }
+		TID tid() const { return TID::R; }
 
 private:
 	//Expr * value_;	
