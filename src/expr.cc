@@ -918,12 +918,6 @@ const Type * AndAssign::semCheck( SemCheckContext & ) const
   return errorType;
 }
 
-const Type * BAndAssign::semCheck( SemCheckContext & ) const 
-{
-  TODO // semCheck
-  return errorType;
-}
-
 const Type * OrAssign::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
@@ -936,10 +930,18 @@ const Type * BOrAssign::semCheck( SemCheckContext & ) const
   return errorType;
 }
 
-const Type * XorAssign::semCheck( SemCheckContext & ) const 
+const Type * XorAssign::semCheck( SemCheckContext & scc ) const 
 {
-  TODO // semCheck
-  return errorType;
+	const Type	* lhs = left_->semCheck( scc );
+	const Type	* rhs = right_->semCheck( scc );
+
+	if( lhs->tid() == TID::BOOL && rhs->tid() == TID::BOOL )
+		return boolType;
+	else
+	{
+  	TODO // semCheck
+	  return errorType;
+	}
 }
 
 const Type * In::semCheck( SemCheckContext & ) const 
@@ -949,12 +951,6 @@ const Type * In::semCheck( SemCheckContext & ) const
 }
 
 const Type * Or::semCheck( SemCheckContext & ) const 
-{
-  TODO // semCheck
-  return errorType;
-}
-
-const Type * Lor::semCheck( SemCheckContext & ) const 
 {
   TODO // semCheck
   return errorType;
@@ -973,7 +969,7 @@ TODO
 }
 
 
-static const Type * bxorType( const Type * lhs, const Type * rhs )
+static const Type * blogicType( const Type * lhs, const Type * rhs )
 {
 	if( (int)lhs->tid() >= (int)TID::I0 && (int)lhs->tid() <= (int)TID::U32 ) 
 	{
@@ -1020,12 +1016,33 @@ static const Type * bxorType( const Type * lhs, const Type * rhs )
   return errorType;
 }
 
+const Type * BAndAssign::semCheck( SemCheckContext & scc ) const 
+{
+	const Type	* lhs = left_->semCheck( scc );
+	const Type	* rhs = right_->semCheck( scc );
+
+	const Type * rt =  blogicType( lhs, rhs );
+
+  if( lhs->assignableTo( rt ) )
+		return lhs;
+	else
+		return errorType;
+}
+
+const Type * BOr::semCheck( SemCheckContext & scc ) const 
+{
+	const Type	* lhs = left_->semCheck( scc );
+	const Type	* rhs = right_->semCheck( scc );
+
+	return blogicType( lhs, rhs );
+}
+
 const Type * BXor::semCheck( SemCheckContext & scc ) const 
 {
 	const Type	* lhs = left_->semCheck( scc );
 	const Type	* rhs = right_->semCheck( scc );
 
-	return bxorType( lhs, rhs );
+	return blogicType( lhs, rhs );
 }
 
 const Type * BXorAssign::semCheck( SemCheckContext & scc ) const 
@@ -1033,7 +1050,7 @@ const Type * BXorAssign::semCheck( SemCheckContext & scc ) const
 	const Type	* lhs = left_->semCheck( scc );
 	const Type	* rhs = right_->semCheck( scc );
 
-	const Type * rt = bxorType( lhs, rhs );
+	const Type * rt = blogicType( lhs, rhs );
 
 	if( !lhs->assignableTo( rt ) )
 	{
@@ -1043,16 +1060,26 @@ const Type * BXorAssign::semCheck( SemCheckContext & scc ) const
 	return lhs;
 }
 
-const Type * And::semCheck( SemCheckContext & ) const 
+const Type * And::semCheck( SemCheckContext & scc ) const 
 {
-  TODO // semCheck
-  return errorType;
+	const Type	* lhs = left_->semCheck( scc );
+	const Type	* rhs = right_->semCheck( scc );
+
+	if( lhs->tid() == TID::BOOL && rhs->tid() == TID::BOOL )
+		return boolType;
+	else
+	{
+  	TODO // semCheck
+	  return errorType;
+	}
 }
 
-const Type * Land::semCheck( SemCheckContext & ) const 
+const Type * BAnd::semCheck( SemCheckContext & scc ) const 
 {
-  TODO // semCheck
-  return errorType;
+	const Type	* lhs = left_->semCheck( scc );
+	const Type	* rhs = right_->semCheck( scc );
+
+	return blogicType( lhs, rhs );
 }
 
 const Type * Index::semCheck( SemCheckContext & ) const 
@@ -1497,13 +1524,13 @@ bool In::genCode( GenCodeContext & ) const
   return false;
 }
 
-bool Or::genCode( GenCodeContext & ) const 
+bool BOr::genCode( GenCodeContext & ) const 
 {
   TODO // genCode
   return false;
 }
 
-bool Lor::genCode( GenCodeContext & ) const 
+bool Or::genCode( GenCodeContext & ) const 
 {
   TODO // genCode
   return false;
@@ -1521,13 +1548,13 @@ bool BXor::genCode( GenCodeContext & ) const
   return false;
 }
 
-bool And::genCode( GenCodeContext & ) const 
+bool BAnd::genCode( GenCodeContext & ) const 
 {
   TODO // genCode
   return false;
 }
 
-bool Land::genCode( GenCodeContext & ) const 
+bool And::genCode( GenCodeContext & ) const 
 {
   TODO // genCode
   return false;

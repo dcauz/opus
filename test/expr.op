@@ -34,7 +34,7 @@ i32 main( i32 argc, final string [] argv )
   i = i & 2321;
 	i &= i;
 
-  b = b && 2321;
+  b = b && true;
 	b &&= b;
 
 	i = i | i;

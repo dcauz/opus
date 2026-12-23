@@ -108,21 +108,21 @@ static std::map<ID, Operator> ops =
 	{ ID::ASSIGN,      {Assoc::RIGHT, 19}}, // =     Assign
 	{ ID::MOD_ASS,     {Assoc::RIGHT, 19}}, // %=    Modulus assign
 	{ ID::MUL_ASS,     {Assoc::RIGHT, 19}}, // *=    Multiply assign
-	{ ID::AND_ASS,     {Assoc::RIGHT, 19}}, // &&=     And assign
+	{ ID::AND_ASS,     {Assoc::RIGHT, 19}}, // &&=   And assign
 	{ ID::BAND_ASS,    {Assoc::RIGHT, 19}}, // &=    And assign
-	{ ID::OR_ASS,      {Assoc::RIGHT, 19}}, // ||=     And assign
+	{ ID::OR_ASS,      {Assoc::RIGHT, 19}}, // ||=   And assign
 	{ ID::BOR_ASS,     {Assoc::RIGHT, 19}}, // |=    And assign
 	{ ID::ADD_ASS,     {Assoc::RIGHT, 19}}, // +=    Plus assign
-	{ ID::DIV_ASS,     {Assoc::RIGHT, 19}}, // /=     Divide assign
-	{ ID::POW_ASS,     {Assoc::RIGHT, 19}}, // **=    Pow assign
-	{ ID::SUB_ASS,     {Assoc::RIGHT, 19}}, // -=     Subtract assign
-	{ ID::BNOT_ASS,    {Assoc::RIGHT, 19}}, // ~=     Binary not assign
-	{ ID::XOR_ASS,     {Assoc::RIGHT, 19}}, // ^^=     Xor assign
-	{ ID::BXOR_ASS,    {Assoc::RIGHT, 19}}, // ^=     BXor assign
-	{ ID::SLFT_ASS,    {Assoc::RIGHT, 19}}, // <<=    Shift left assign
-	{ ID::SRGHT_ASS,   {Assoc::RIGHT, 19}}, // >>=    Shift right assign
-	{ ID::OR_ASS,      {Assoc::RIGHT, 19}}, // ||=    Or assign
-	{ ID::BOR_ASS,     {Assoc::RIGHT, 19}}, // |=     Binary or assign
+	{ ID::DIV_ASS,     {Assoc::RIGHT, 19}}, // /=    Divide assign
+	{ ID::POW_ASS,     {Assoc::RIGHT, 19}}, // **=   Pow assign
+	{ ID::SUB_ASS,     {Assoc::RIGHT, 19}}, // -=    Subtract assign
+	{ ID::BNOT_ASS,    {Assoc::RIGHT, 19}}, // ~=    Binary not assign
+	{ ID::XOR_ASS,     {Assoc::RIGHT, 19}}, // ^^=   Xor assign
+	{ ID::BXOR_ASS,    {Assoc::RIGHT, 19}}, // ^=    BXor assign
+	{ ID::SLFT_ASS,    {Assoc::RIGHT, 19}}, // <<=   Shift left assign
+	{ ID::SRGHT_ASS,   {Assoc::RIGHT, 19}}, // >>=   Shift right assign
+	{ ID::OR_ASS,      {Assoc::RIGHT, 19}}, // ||=   Or assign
+	{ ID::BOR_ASS,     {Assoc::RIGHT, 19}}, // |=    Binary or assign
 	{ ID::CO_YIELD,    {Assoc::NON,   19}}, // co_yield Yield expression
 	{ ID::THROW,       {Assoc::NON,   19}}, // throw  Throw exception
 	{ ID::ASYNC,       {Assoc::NON,   19}}, // async  Execute function asynchronously
@@ -409,13 +409,13 @@ static Expr * createBinOpExpr( const Token & token, Expr * left, Expr * right )
 
 	case ID::ADD:       return new Add( token.line(), token.column(), left, right );
 	case ID::ADD_ASS:   return new AddAssign( token.line(), token.column(), left, right );
-	case ID::AND:       return new Land( token.line(), token.column(), left, right );
+	case ID::AND:       return new And( token.line(), token.column(), left, right );
 	case ID::AND_ASS:   return new AndAssign( token.line(), token.column(), left, right );
 	case ID::ASSIGN:    return new Assign( token.line(), token.column(), left, right );
 
-	case ID::BAND:      return new And( token.line(), token.column(), left, right );
+	case ID::BAND:      return new BAnd( token.line(), token.column(), left, right );
 	case ID::BAND_ASS:  return new BAndAssign( token.line(), token.column(), left, right );
-	case ID::BOR:       return new Or( token.line(), token.column(), left, right );
+	case ID::BOR:       return new BOr( token.line(), token.column(), left, right );
 	case ID::BOR_ASS:   return new BOrAssign( token.line(), token.column(), left, right );
 	case ID::BXOR:      return new BXor( token.line(), token.column(), left, right );
 	case ID::BXOR_ASS:  return new BXorAssign( token.line(), token.column(), left, right );
@@ -452,7 +452,7 @@ static Expr * createBinOpExpr( const Token & token, Expr * left, Expr * right )
 
 	case ID::NE:        return new NotEq( token.line(), token.column(), left, right );
 
-	case ID::OR:        return new Lor( token.line(), token.column(), left, right );
+	case ID::OR:        return new Or( token.line(), token.column(), left, right );
 	case ID::OR_ASS:    return new OrAssign( token.line(), token.column(), left, right );
 
 	case ID::PARAM_ASS: return new ParamAssign( token.line(), token.column(), left, right );

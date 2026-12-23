@@ -620,22 +620,22 @@ public:
 };
 
 // expr &= expr
-class AndAssign: public Binary
+class BAndAssign: public Binary
 {
 public:
-	AndAssign( unsigned short l, unsigned short c, Expr * lf, Expr * r ):Binary(l,c,lf,r) {}
+	BAndAssign( unsigned short l, unsigned short c, Expr * lf, Expr * r ):Binary(l,c,lf,r) {}
 
-	const char * id() const final { return "AndAssign"; }
+	const char * id() const final { return "BAndAssign"; }
 
 	bool genCode( GenCodeContext & gcc ) const final;
 	const Type * semCheck( SemCheckContext & scc ) const final;
 };
 
 // expr &&= expr
-class BAndAssign: public Binary
+class AndAssign: public Binary
 {
 public:
-	BAndAssign( unsigned short l, unsigned short c, Expr * lf, Expr * r ):Binary(l,c,lf,r) {}
+	AndAssign( unsigned short l, unsigned short c, Expr * lf, Expr * r ):Binary(l,c,lf,r) {}
 
 	const char * id() const final { return "BAndAssign"; }
 
@@ -800,22 +800,22 @@ public:
 };
 
 // expr || expr
-class Or: public Binary
+class BOr: public Binary
 {
 public:
-	Or( unsigned short l, unsigned short c, Expr * lf, Expr * r ):Binary(l,c,lf,r) {}
+	BOr( unsigned short l, unsigned short c, Expr * lf, Expr * r ):Binary(l,c,lf,r) {}
 
-	const char * id() const final { return "Or"; }
+	const char * id() const final { return "BOr"; }
 
 	bool genCode( GenCodeContext & gcc ) const final;
 	const Type * semCheck( SemCheckContext & scc ) const final;
 };
 
 // expr | expr
-class Lor: public Binary
+class Or: public Binary
 {
 public:
-	Lor( unsigned short l, unsigned short c, Expr * lf, Expr * r ):Binary(l,c,lf,r) {}
+	Or( unsigned short l, unsigned short c, Expr * lf, Expr * r ):Binary(l,c,lf,r) {}
 
 	const char * id() const final { return "Lor"; }
 
@@ -860,12 +860,12 @@ public:
 };
 
 // expr & expr
-class Land: public Binary
+class BAnd: public Binary
 {
 public:
-	Land( unsigned short l, unsigned short c, Expr * lf, Expr * r ):Binary(l,c,lf,r) {}
+	BAnd( unsigned short l, unsigned short c, Expr * lf, Expr * r ):Binary(l,c,lf,r) {}
 
-	const char * id() const final { return "Land"; }
+	const char * id() const final { return "Band"; }
 
 	bool genCode( GenCodeContext & gcc ) const final;
 	const Type * semCheck( SemCheckContext & scc ) const final;
