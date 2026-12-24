@@ -45,21 +45,6 @@ TODO
 
 ///////////////////////////////////////////////////////////////////////////////
 
-bool MSetType::eqCompareTo( const Type * t ) const
-{
-  const SetType * st = dynamic_cast<const SetType *>(t); 
-  const Type * ele;
-  
-  if( st != nullptr )
-    ele = st->templArgs()[0].first;
-  else if( const MSetType * mt = dynamic_cast<const MSetType *>(t))
-    ele = mt->templArgs()[0].first;
-  else
-    return false;
-
-  return templArgs()[0].first->eqCompareTo( ele );
-}
-
 bool MSetType::compareTo( const Type * t )  const
 {
   const SetType * st = dynamic_cast<const SetType *>(t);

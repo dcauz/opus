@@ -26,11 +26,6 @@ const Type * Complex::semCheck( SemCheckContext & ) const
 	return complexType;
 }
 
-bool ComplexType::eqCompareTo( const Type * t ) const
-{
-	return t->isNumeric() || (nullptr != dynamic_cast<const ComplexType *>(t) );
-}
-
 bool ComplexType::compareTo( const Type * t ) const
 {
 	return t->isNumeric() || (nullptr != dynamic_cast<const ComplexType *>(t) );

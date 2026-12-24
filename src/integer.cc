@@ -239,11 +239,6 @@ const Type * Uint128::semCheck( SemCheckContext & ) const
 
 ///////////////////////////////////////////////////////////////////
 
-bool IntegerType::eqCompareTo( const Type * t ) const
-{
-	return t->isNumeric();
-}
-
 bool IntegerType::compareTo( const Type * t )  const
 {
 	return t->isNumeric();
@@ -255,11 +250,6 @@ bool IntegerType::assignableTo( const Type * t ) const
 }
 
 ///////////////////////////////////////////////////////////////////
-
-bool NaturalType::eqCompareTo( const Type * t ) const
-{
-	return t->isNumeric();
-}
 
 bool NaturalType::compareTo( const Type * t )  const
 {

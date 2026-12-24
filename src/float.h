@@ -62,7 +62,7 @@ class Float32Type: public Type
 {
 public:
 
-    bool eqCompareTo( const Type * ) const override;
+		bool ordered( ) const override 	{ return true; }
     bool compareTo( const Type * ) const override;
     bool assignableTo( const Type * ) const override;
 
@@ -77,7 +77,7 @@ class Float64Type: public Type
 {
 public:
 
-    bool eqCompareTo( const Type * ) const override;
+		bool ordered( ) const override 	{ return true; }
     bool compareTo( const Type * ) const override;
     bool assignableTo( const Type * ) const override;
 
@@ -91,7 +91,7 @@ class Float80Type: public Type
 {
 public:
 
-    bool eqCompareTo( const Type * ) const override;
+		bool ordered( ) const override 	{ return true; }
     bool compareTo( const Type * ) const override;
     bool assignableTo( const Type * ) const override;
 

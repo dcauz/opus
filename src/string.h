@@ -37,7 +37,7 @@ class StringType: public Type
 {
 public:
 
-    bool eqCompareTo( const Type * ) const override;
+		bool ordered( ) const override 	{ return true; }
     bool compareTo( const Type * ) const override;
     bool assignableTo( const Type * ) const override;
 
@@ -82,7 +82,7 @@ class LStringType: public Type
 {
 public:
 
-    bool eqCompareTo( const Type * ) const override;
+		bool ordered( ) const override 	{ return true; }
     bool compareTo( const Type * ) const override;
     bool assignableTo( const Type * ) const override;
 
@@ -127,7 +127,7 @@ class LTStringType: public Type
 {
 public:
 
-    bool eqCompareTo( const Type * ) const override;
+		bool ordered( ) const override 	{ return true; }
     bool compareTo( const Type * ) const override;
     bool assignableTo( const Type * ) const override;
 

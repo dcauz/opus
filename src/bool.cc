@@ -18,11 +18,6 @@ const Type * Bool::semCheck( SemCheckContext & ) const
 	return boolType;
 }
 
-bool BoolType::eqCompareTo( const Type * t ) const
-{
-	return dynamic_cast<const BoolType *>(t) != nullptr;
-}
-
 bool BoolType::compareTo( const Type * )  const
 {
 	return false;

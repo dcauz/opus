@@ -10,12 +10,6 @@ ErrorType *	errorType(new ErrorType);
 
 ///////////////////////////////////////////////////////////////////////////////
 
-bool Nullable::eqCompareTo( const Type * ) const
-{	
-	TODO // comp/assign
-	return false;
-}
-
 bool Nullable::compareTo( const Type * ) const
 {	
 	TODO // comp/assign
@@ -30,11 +24,6 @@ bool Nullable::assignableTo( const Type * ) const
 
 ///////////////////////////////////////////////////////////////////////////////
 
-bool UnknownType::eqCompareTo( const Type * ) const
-{	
-	return false;
-}
-
 bool UnknownType::compareTo( const Type * ) const
 {	
 	return false;
@@ -46,11 +35,6 @@ bool UnknownType::assignableTo( const Type * ) const
 }
 
 ///////////////////////////////////////////////////////////////////////////////
-
-bool ErrorType::eqCompareTo( const Type * ) const
-{	
-	return false;
-}
 
 bool ErrorType::compareTo( const Type * ) const
 {	
@@ -74,12 +58,6 @@ FunctionType::FunctionType(
 
 FunctionType::~FunctionType()
 {
-}
-
-bool FunctionType::eqCompareTo( const Type * ) const
-{
-	TODO
-	return false;
 }
 
 bool FunctionType::compareTo( const Type * ) const
@@ -107,12 +85,6 @@ void	TypeSum::add( const Type * t )
 	TODO
 }
 
-bool TypeSum::eqCompareTo( const Type * ) const
-{
-	TODO
-	return false;
-}
-
 bool TypeSum::compareTo( const Type * ) const
 {
 	TODO
@@ -126,12 +98,6 @@ bool TypeSum::assignableTo( const Type * ) const
 }
 
 ///////////////////////////////////////////////////////////////////////////////
-
-bool KeyValueType::eqCompareTo( const Type * ) const
-{
-	TODO
-	return false;
-}
 
 bool KeyValueType::compareTo( const Type * ) const
 {

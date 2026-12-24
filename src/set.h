@@ -9,7 +9,7 @@ class SetType: public CollectionType
 public:
 	SetType():CollectionType() {}
 
-	bool eqCompareTo( const Type * ) const override;
+	bool ordered( ) const override 	{ return true; }
 	bool compareTo( const Type * ) const override;
 	bool assignableTo( const Type * ) const override;
 

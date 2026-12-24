@@ -243,7 +243,7 @@ public:
 	bool genCode( GenCodeContext & ) const final;
 	const Type * semCheck( SemCheckContext & ) const final;
 
-	bool eqCompareTo( const Type * ) const final;
+	bool ordered() const override { return false; }
 	bool compareTo( const Type * ) const final;
 	bool assignableTo( const Type * ) const final;
 
@@ -269,10 +269,10 @@ public:
 			ctype_(isClass)
 	{}
 
+	bool ordered() const override;
 	bool genCode( GenCodeContext & ) const final;
 	const Type * semCheck( SemCheckContext & ) const final;
 
-	bool eqCompareTo( const Type * ) const final;
 	bool compareTo( const Type * ) const final;
 	bool assignableTo( const Type * ) const final;
 
@@ -311,7 +311,6 @@ public:
 	bool genCode( GenCodeContext & ) const final;
 	const Type * semCheck( SemCheckContext & ) const final;
 
-	bool eqCompareTo( const Type * ) const final;
 	bool compareTo( const Type * ) const final;
 	bool assignableTo( const Type * ) const final;
 

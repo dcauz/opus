@@ -38,15 +38,6 @@ const Type * Real::semCheck( SemCheckContext & ) const
 	return realType;
 }
 
-bool RealType::eqCompareTo( const Type * t ) const
-{
-	return (nullptr != dynamic_cast<const ComplexType *>(t) ) ||
-		(nullptr != dynamic_cast<const Float64Type *>(t) ) ||
-		(nullptr != dynamic_cast<const IntegerType *>(t) ) ||
-		(nullptr != dynamic_cast<const RationalType *>(t) ) ||
-		(nullptr != dynamic_cast<const RealType *>(t) );
-}
-
 bool RealType::compareTo( const Type * t ) const
 {
 	return (nullptr != dynamic_cast<const ComplexType *>(t) ) ||

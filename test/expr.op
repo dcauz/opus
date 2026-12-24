@@ -62,11 +62,12 @@ i32 main( i32 argc, final string [] argv )
 	s1 <<= 2;
 	s3 >>= 2;
 
-	bool nv =  !i;
-	nv =  ~i;
-	nv ~=  i;
+	bool nv =  !eq;
+
+	i =  ~i;
+	i ~=  i;
 	
-	set s = {1,2,3};
+	set<i32> s = {1,2,3};
 	bool isin = i <- s;
 
 	i16 a = -10;

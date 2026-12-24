@@ -96,7 +96,7 @@ public:
 	}
 	virtual ~Type() {}
 
-	virtual bool eqCompareTo( const Type * ) const = 0;
+	virtual bool ordered( ) const = 0;
 	virtual bool compareTo( const Type * ) const = 0;
 
 	// Is the parameter type assignable to this
@@ -150,7 +150,7 @@ public:
 	bool	contains( const Type * );
 	void	add( const Type * );
 
-	bool eqCompareTo( const Type * ) const override;
+	bool ordered( ) const override;
 	bool compareTo( const Type * ) const override;
 	bool assignableTo( const Type * ) const override;
 
@@ -165,7 +165,7 @@ public:
 	{
 	}
 
-	bool eqCompareTo( const Type * ) const override;
+	bool ordered( ) const override { return false; }
 	bool compareTo( const Type * ) const override;
 	bool assignableTo( const Type * ) const override;
 
@@ -178,7 +178,7 @@ class UnknownType: public Type
 public:
 	UnknownType( const std::string & n ): Type( n ) {}
 
-	bool eqCompareTo( const Type * ) const override;
+	bool ordered( ) const override { return false; }
 	bool compareTo( const Type * ) const override;
 	bool assignableTo( const Type * ) const override;
 
@@ -191,7 +191,7 @@ class ErrorType: public Type
 {
 public:
 
-	bool eqCompareTo( const Type * ) const override;
+	bool ordered( ) const override { return false; }
 	bool compareTo( const Type * ) const override;
 	bool assignableTo( const Type * ) const override;
 
@@ -208,7 +208,7 @@ public:
 	FunctionType( int decls, const char * name, const Type * rt, std::vector<Arg *> * args );
 	~FunctionType();
 
-	bool eqCompareTo( const Type * ) const final;
+	bool ordered( ) const override { return false; }
 	bool compareTo( const Type * ) const final;
 	bool assignableTo( const Type * ) const final;
 
@@ -226,10 +226,10 @@ class KeyValueType : public Type
 public:
 	KeyValueType( const Type * kt, const Type * vt ): keyType_(kt), valueType_(vt) {}
 
-	const Type * keyType() const		{ return keyType_; }
-	const Type * valueType() const	{ return valueType_; }
+	bool ordered( ) const override { return false; }
+	const Type * keyType() const								{ return keyType_; }
+	const Type * valueType() const							{ return valueType_; }
 
-	bool eqCompareTo( const Type * ) const final;
 	bool compareTo( const Type * ) const final;
 	bool assignableTo( const Type * ) const final;
 

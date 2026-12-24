@@ -18,13 +18,6 @@ uint64_t Duration::toUint64() const
 	return (((d_*24 + h_)*60 + m_)*60 + s_)*1000000 + ms_;
 }
 
-
-bool DurationType::eqCompareTo( const Type * ) const
-{
-	TODO
-	return false;
-}
-
 bool DurationType::compareTo( const Type * ) const
 {
 	TODO

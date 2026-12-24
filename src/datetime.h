@@ -29,7 +29,7 @@ class DatetimeType : public Type
 {
 public:
 
-	bool eqCompareTo( const Type * ) const override;
+	bool ordered( ) const override 	{ return true; }
 	bool compareTo( const Type * ) const override;
 	bool assignableTo( const Type * ) const override;
 

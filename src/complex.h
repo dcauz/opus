@@ -28,7 +28,7 @@ public:
 
 	ComplexType( const Type * base = nullptr ): base_(base) {}
 
-	bool eqCompareTo( const Type * ) const override;
+	bool ordered( ) const override 	{ return false; }
 	bool compareTo( const Type * ) const override;
 	bool assignableTo( const Type * ) const override;
 

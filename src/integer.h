@@ -162,10 +162,7 @@ template <int B> class InType : public Type
 public:
 	InType() {}
 
-	bool eqCompareTo( const Type * rhs ) const override
-	{
-		return rhs->isNumeric();
-	}
+	bool ordered( ) const override 	{ return true; }
 	bool compareTo( const Type * rhs ) const override
 	{
 		return rhs->isNumeric();
@@ -194,11 +191,7 @@ template <int B> class UnType : public Type
 public:
 	UnType() {}
 
-	bool eqCompareTo( const Type * ) const override
-	{
-		TODO
-		return false;
-	}
+	bool ordered( ) const override 	{ return true; }
 	bool compareTo( const Type * ) const override
 	{
 		TODO
@@ -226,11 +219,7 @@ template <int B> class NnType : public Type
 public:
 	NnType() {}
 
-	bool eqCompareTo( const Type * ) const override
-	{
-		TODO
-		return false;
-	}
+	bool ordered( ) const override 	{ return true; }
 	bool compareTo( const Type * ) const override
 	{
 		TODO
@@ -258,11 +247,7 @@ template <int B> class ZnType : public Type
 public:
 	ZnType() {}
 
-	bool eqCompareTo( const Type * ) const override
-	{
-		TODO
-		return false;
-	}
+	bool ordered( ) const override 	{ return true; }
 	bool compareTo( const Type * ) const override
 	{
 		TODO
@@ -294,7 +279,7 @@ public:
 	IntegerType( int64_t );
 	IntegerType( const Integer & );
 
-	bool eqCompareTo( const Type * ) const override;
+	bool ordered( ) const override 	{ return true; }
 	bool compareTo( const Type * ) const override;
 	bool assignableTo( const Type * ) const override;
 
@@ -316,7 +301,7 @@ public:
 	NaturalType( int64_t );
 	NaturalType( const Integer & );
 
-	bool eqCompareTo( const Type * ) const override;
+	bool ordered( ) const override 	{ return true; }
 	bool compareTo( const Type * ) const override;
 	bool assignableTo( const Type * ) const override;
 

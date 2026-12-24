@@ -350,8 +350,11 @@ const Type * UnknownRef::semCheck( SemCheckContext & ) const
 }
 
 
-const Type * Range::semCheck( SemCheckContext & ) const 
+const Type * Range::semCheck( SemCheckContext & scc ) const 
 {
+	const Type	* lhs = left_->semCheck( scc );
+	const Type	* rhs = right_->semCheck( scc );
+
   TODO // semCheck
   return errorType;
 }
@@ -420,8 +423,11 @@ bool Alignof::genCode( GenCodeContext & ) const
 
 ////////////////////////////////////////////////////////
 
-const Type * Apply::semCheck( SemCheckContext & ) const 
+const Type * Apply::semCheck( SemCheckContext & scc ) const 
 {
+	const Type	* lhs = left_->semCheck( scc );
+	const Type	* rhs = right_->semCheck( scc );
+
   TODO // semCheck
   return errorType;
 }
@@ -434,7 +440,7 @@ bool Apply::genCode( GenCodeContext & ) const
 
 ////////////////////////////////////////////////////////
 
-const Type * Async::semCheck( SemCheckContext & ) const 
+const Type * Async::semCheck( SemCheckContext & scc ) const 
 {
   TODO // semCheck
   return errorType;
@@ -490,8 +496,11 @@ bool Eval::genCode( GenCodeContext & ) const
 
 ////////////////////////////////////////////////////////
 
-const Type * Filter::semCheck( SemCheckContext & ) const 
+const Type * Filter::semCheck( SemCheckContext & scc ) const 
 {
+	const Type	* lhs = left_->semCheck( scc );
+	const Type	* rhs = right_->semCheck( scc );
+
   TODO // semCheck
   return errorType;
 }
@@ -532,7 +541,7 @@ bool Lazy::genCode( GenCodeContext & ) const
 
 ////////////////////////////////////////////////////////
 
-const Type * New::semCheck( SemCheckContext & ) const 
+const Type * New::semCheck( SemCheckContext & scc ) const 
 {
   TODO // semCheck
   return errorType;
@@ -546,7 +555,7 @@ bool New::genCode( GenCodeContext & ) const
 
 ////////////////////////////////////////////////////////
 
-const Type * Reduce::semCheck( SemCheckContext & ) const 
+const Type * Reduce::semCheck( SemCheckContext & scc ) const 
 {
   TODO // semCheck
   return errorType;
@@ -560,7 +569,7 @@ bool Reduce::genCode( GenCodeContext & ) const
 
 ////////////////////////////////////////////////////////
 
-const Type * Where::semCheck( SemCheckContext & ) const 
+const Type * Where::semCheck( SemCheckContext & scc ) const 
 {
   TODO // semCheck
   return errorType;
@@ -574,13 +583,13 @@ bool Where::genCode( GenCodeContext & ) const
 
 ////////////////////////////////////////////////////////
 
-const Type * Select::semCheck( SemCheckContext & ) const 
+const Type * Select::semCheck( SemCheckContext & scc ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-const Type * FuncCall::semCheck( SemCheckContext & ) const 
+const Type * FuncCall::semCheck( SemCheckContext & scc ) const 
 {
   TODO // semCheck
   return errorType;
@@ -595,13 +604,13 @@ const Type * Name::semCheck( SemCheckContext & scc ) const
   return var->type();
 }
 
-const Type * Distinct::semCheck( SemCheckContext & ) const 
+const Type * Distinct::semCheck( SemCheckContext & scc ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-const Type * OrderBy::semCheck( SemCheckContext & ) const 
+const Type * OrderBy::semCheck( SemCheckContext & scc ) const 
 {
   TODO // semCheck
   return errorType;
@@ -629,14 +638,44 @@ const Type * Add::semCheck( SemCheckContext & scc ) const
 	return rt;
 }
 
-const Type * ShiftL::semCheck( SemCheckContext & ) const 
+const Type * ShiftL::semCheck( SemCheckContext & scc ) const 
 {
+	const Type	* lhs = left_->semCheck( scc );
+	const Type	* rhs = right_->semCheck( scc );
+
+	if( rhs->tid() == TID::I32 || rhs->tid() == TID::N32 ||
+			rhs->tid() == TID::U32 || rhs->tid() == TID::Z32 )
+	{
+		if( ( lhs->tid() >= TID::I32 && lhs->tid() <= TID::I128 ) ||
+			  ( lhs->tid() >= TID::N32 && lhs->tid() <= TID::N128 ) ||
+				( lhs->tid() >= TID::U32 && lhs->tid() <= TID::U128 ) ||
+				( lhs->tid() >= TID::Z32 && lhs->tid() <= TID::Z128 ) )
+		{
+			return lhs;
+		}
+	}
   TODO // semCheck
+
   return errorType;
 }
 
-const Type * ShiftR::semCheck( SemCheckContext & ) const 
+const Type * ShiftR::semCheck( SemCheckContext & scc ) const 
 {
+PENTER
+	const Type	* lhs = left_->semCheck( scc );
+	const Type	* rhs = right_->semCheck( scc );
+
+	if( rhs->tid() == TID::I32 || rhs->tid() == TID::N32 ||
+			rhs->tid() == TID::U32 || rhs->tid() == TID::Z32 )
+	{
+		if( ( lhs->tid() >= TID::I32 && lhs->tid() <= TID::I128 ) ||
+			  ( lhs->tid() >= TID::N32 && lhs->tid() <= TID::N128 ) ||
+				( lhs->tid() >= TID::U32 && lhs->tid() <= TID::U128 ) ||
+				( lhs->tid() >= TID::Z32 && lhs->tid() <= TID::Z128 ) )
+		{
+			return lhs;
+		}
+	}
   TODO // semCheck
   return errorType;
 }
@@ -672,8 +711,11 @@ const Type * Pow::semCheck( SemCheckContext & scc ) const
 		return errorType;
 }
 
-const Type * MPow::semCheck( SemCheckContext & ) const 
+const Type * MPow::semCheck( SemCheckContext & scc ) const 
 {
+	const Type	* lhs = left_->semCheck( scc );
+	const Type	* rhs = right_->semCheck( scc );
+
   TODO // semCheck
   return errorType;
 }
@@ -691,22 +733,30 @@ const Type * PowAssign::semCheck( SemCheckContext & scc ) const
 		return errorType;
 }
 
-const Type * MPowAssign::semCheck( SemCheckContext & ) const 
+const Type * MPowAssign::semCheck( SemCheckContext & scc ) const 
+{
+	const Type	* lhs = left_->semCheck( scc );
+	const Type	* rhs = right_->semCheck( scc );
+
+  TODO // semCheck
+  return errorType;
+}
+
+const Type * ParamAssign::semCheck( SemCheckContext & scc ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-const Type * ParamAssign::semCheck( SemCheckContext & ) const 
+const Type * SpaceShip::semCheck( SemCheckContext & scc ) const 
 {
-  TODO // semCheck
-  return errorType;
-}
+	const Type	* lhs = left_->semCheck( scc );
+	const Type	* rhs = right_->semCheck( scc );
 
-const Type * SpaceShip::semCheck( SemCheckContext & ) const 
-{
-  TODO // semCheck
-  return errorType;
+	if( lhs->compareTo( rhs ) && lhs->ordered() && rhs->ordered() )
+		return i32Type;
+	else
+  	return errorType;
 }
 
 const Type * Div::semCheck( SemCheckContext & scc ) const 
@@ -718,26 +768,62 @@ const Type * Div::semCheck( SemCheckContext & scc ) const
 	return rt;
 }
 
-const Type * MDiv::semCheck( SemCheckContext & ) const 
+const Type * MDiv::semCheck( SemCheckContext & scc ) const 
 {
+	const Type	* lhs = left_->semCheck( scc );
+	const Type	* rhs = right_->semCheck( scc );
+
   TODO // semCheck
   return errorType;
 }
 
-const Type * MDivAssign::semCheck( SemCheckContext & ) const 
+const Type * MDivAssign::semCheck( SemCheckContext & scc ) const 
 {
+	const Type	* lhs = left_->semCheck( scc );
+	const Type	* rhs = right_->semCheck( scc );
+
   TODO // semCheck
   return errorType;
 }
 
-const Type * SLftAssign::semCheck( SemCheckContext & ) const 
+const Type * SLftAssign::semCheck( SemCheckContext & scc ) const 
 {
+PENTER
+	const Type	* lhs = left_->semCheck( scc );
+	const Type	* rhs = right_->semCheck( scc );
+
+	if( rhs->tid() == TID::I32 || rhs->tid() == TID::N32 ||
+			rhs->tid() == TID::U32 || rhs->tid() == TID::Z32 )
+	{
+		if( ( lhs->tid() >= TID::I32 && lhs->tid() <= TID::I128 ) ||
+			  ( lhs->tid() >= TID::N32 && lhs->tid() <= TID::N128 ) ||
+				( lhs->tid() >= TID::U32 && lhs->tid() <= TID::U128 ) ||
+				( lhs->tid() >= TID::Z32 && lhs->tid() <= TID::Z128 ) )
+		{
+			return lhs;
+		}
+	}
   TODO // semCheck
   return errorType;
 }
 
-const Type * SRghtAssign::semCheck( SemCheckContext & ) const 
+const Type * SRghtAssign::semCheck( SemCheckContext & scc ) const 
 {
+PENTER
+	const Type	* lhs = left_->semCheck( scc );
+	const Type	* rhs = right_->semCheck( scc );
+
+	if( rhs->tid() == TID::I32 || rhs->tid() == TID::N32 ||
+			rhs->tid() == TID::U32 || rhs->tid() == TID::Z32 )
+	{
+		if( ( lhs->tid() >= TID::I32 && lhs->tid() <= TID::I128 ) ||
+			  ( lhs->tid() >= TID::N32 && lhs->tid() <= TID::N128 ) ||
+				( lhs->tid() >= TID::U32 && lhs->tid() <= TID::U128 ) ||
+				( lhs->tid() >= TID::Z32 && lhs->tid() <= TID::Z128 ) )
+		{
+			return lhs;
+		}
+	}
   TODO // semCheck
   return errorType;
 }
@@ -751,68 +837,113 @@ const Type * Mod::semCheck( SemCheckContext & scc ) const
 	return rt;
 }
 
-const Type * NotEq::semCheck( SemCheckContext & ) const 
+const Type * NotEq::semCheck( SemCheckContext & scc ) const 
 {
+	const Type	* lhs = left_->semCheck( scc );
+	const Type	* rhs = right_->semCheck( scc );
+
+	if( lhs->compareTo( rhs ))
+		return boolType;
+	else
+		return errorType;
+}
+
+const Type * Eq::semCheck( SemCheckContext & scc ) const 
+{
+	const Type	* lhs = left_->semCheck( scc );
+	const Type	* rhs = right_->semCheck( scc );
+
+	if( lhs->compareTo( rhs ))
+		return boolType;
+	else
+		return errorType;
+}
+
+const Type * RegExpMatch::semCheck( SemCheckContext & scc ) const 
+{
+	const Type	* lhs = left_->semCheck( scc );
+	const Type	* rhs = right_->semCheck( scc );
+
   TODO // semCheck
   return errorType;
 }
 
-const Type * Eq::semCheck( SemCheckContext & ) const 
+const Type * GreaterEq::semCheck( SemCheckContext & scc ) const 
 {
+	const Type	* lhs = left_->semCheck( scc );
+	const Type	* rhs = right_->semCheck( scc );
+
+	if( lhs->compareTo( rhs ) && lhs->ordered() && rhs->ordered() )
+		return boolType;
+	else
+  	return errorType;
+}
+
+const Type * Greater::semCheck( SemCheckContext & scc ) const 
+{
+	const Type	* lhs = left_->semCheck( scc );
+	const Type	* rhs = right_->semCheck( scc );
+
+	if( lhs->compareTo( rhs ) && lhs->ordered() && rhs->ordered() )
+		return boolType;
+	else
+  	return errorType;
+}
+
+const Type * LessEq::semCheck( SemCheckContext & scc ) const 
+{
+	const Type	* lhs = left_->semCheck( scc );
+	const Type	* rhs = right_->semCheck( scc );
+
+	if( lhs->compareTo( rhs ) && lhs->ordered() && rhs->ordered() )
+		return boolType;
+	else
+  	return errorType;
+}
+
+const Type * Less::semCheck( SemCheckContext & scc ) const 
+{
+	const Type	* lhs = left_->semCheck( scc );
+	const Type	* rhs = right_->semCheck( scc );
+
+	if( lhs->compareTo( rhs ) && lhs->ordered() && rhs->ordered() )
+		return boolType;
+	else
+  	return errorType;
+}
+
+const Type * Dot::semCheck( SemCheckContext & scc ) const 
+{
+	const Type	* lhs = left_->semCheck( scc );
+	const Type	* rhs = right_->semCheck( scc );
+
   TODO // semCheck
   return errorType;
 }
 
-const Type * RegExpMatch::semCheck( SemCheckContext & ) const 
+const Type * Ptr::semCheck( SemCheckContext & scc ) const 
 {
+	const Type	* lhs = left_->semCheck( scc );
+	const Type	* rhs = right_->semCheck( scc );
+
   TODO // semCheck
   return errorType;
 }
 
-const Type * GreaterEq::semCheck( SemCheckContext & ) const 
+const Type * PtrMem::semCheck( SemCheckContext & scc ) const 
 {
+	const Type	* lhs = left_->semCheck( scc );
+	const Type	* rhs = right_->semCheck( scc );
+
   TODO // semCheck
   return errorType;
 }
 
-const Type * Greater::semCheck( SemCheckContext & ) const 
+const Type * DotMem::semCheck( SemCheckContext & scc ) const 
 {
-  TODO // semCheck
-  return errorType;
-}
+	const Type	* lhs = left_->semCheck( scc );
+	const Type	* rhs = right_->semCheck( scc );
 
-const Type * LessEq::semCheck( SemCheckContext & ) const 
-{
-  TODO // semCheck
-  return errorType;
-}
-
-const Type * Less::semCheck( SemCheckContext & ) const 
-{
-  TODO // semCheck
-  return errorType;
-}
-
-const Type * Dot::semCheck( SemCheckContext & ) const 
-{
-  TODO // semCheck
-  return errorType;
-}
-
-const Type * Ptr::semCheck( SemCheckContext & ) const 
-{
-  TODO // semCheck
-  return errorType;
-}
-
-const Type * PtrMem::semCheck( SemCheckContext & ) const 
-{
-  TODO // semCheck
-  return errorType;
-}
-
-const Type * DotMem::semCheck( SemCheckContext & ) const 
-{
   TODO // semCheck
   return errorType;
 }
@@ -856,32 +987,56 @@ const Type * MulAssign::semCheck( SemCheckContext & scc ) const
 		return errorType;
 }
 
-const Type * XPrdAssign::semCheck( SemCheckContext & ) const 
+const Type * XPrdAssign::semCheck( SemCheckContext & scc ) const 
 {
+	const Type	* lhs = left_->semCheck( scc );
+	const Type	* rhs = right_->semCheck( scc );
+
   TODO // semCheck
   return errorType;
 }
 
-const Type * DPrdAssign::semCheck( SemCheckContext & ) const 
+const Type * DPrdAssign::semCheck( SemCheckContext & scc ) const 
 {
+	const Type	* lhs = left_->semCheck( scc );
+	const Type	* rhs = right_->semCheck( scc );
+
   TODO // semCheck
   return errorType;
 }
 
-const Type * BNotAssign::semCheck( SemCheckContext & ) const 
+const Type * BNotAssign::semCheck( SemCheckContext & scc ) const 
 {
+	const Type	* lhs = left_->semCheck( scc );
+	const Type	* rhs = right_->semCheck( scc );
+
+	if( ( rhs->tid() >= TID::I32 && rhs->tid() <= TID::I128 ) ||
+		  ( rhs->tid() >= TID::N32 && rhs->tid() <= TID::N128 ) ||
+			( rhs->tid() >= TID::U32 && rhs->tid() <= TID::U128 ) ||
+			( rhs->tid() >= TID::Z32 && rhs->tid() <= TID::Z128 ) )
+	{
+		if( lhs->tid() == rhs->tid() )
+			return lhs;
+	}
+
   TODO // semCheck
   return errorType;
 }
 
-const Type * CrossProd::semCheck( SemCheckContext & ) const 
+const Type * CrossProd::semCheck( SemCheckContext & scc ) const 
 {
+	const Type	* lhs = left_->semCheck( scc );
+	const Type	* rhs = right_->semCheck( scc );
+
   TODO // semCheck
   return errorType;
 }
 
-const Type * DotProd::semCheck( SemCheckContext & ) const 
+const Type * DotProd::semCheck( SemCheckContext & scc ) const 
 {
+	const Type	* lhs = left_->semCheck( scc );
+	const Type	* rhs = right_->semCheck( scc );
+
   TODO // semCheck
   return errorType;
 }
@@ -912,22 +1067,32 @@ const Type * ModAssign::semCheck( SemCheckContext & scc ) const
 		return errorType;
 }
 
-const Type * AndAssign::semCheck( SemCheckContext & ) const 
+const Type * AndAssign::semCheck( SemCheckContext & scc ) const 
 {
-  TODO // semCheck
-  return errorType;
+	const Type	* lhs = left_->semCheck( scc );
+	const Type	* rhs = right_->semCheck( scc );
+
+	if( lhs->tid() == TID::BOOL && rhs->tid() == TID::BOOL )
+		return boolType;
+	else
+	{
+  	TODO // semCheck
+	  return errorType;
+	}
 }
 
-const Type * OrAssign::semCheck( SemCheckContext & ) const 
+const Type * OrAssign::semCheck( SemCheckContext & scc ) const 
 {
-  TODO // semCheck
-  return errorType;
-}
+	const Type	* lhs = left_->semCheck( scc );
+	const Type	* rhs = right_->semCheck( scc );
 
-const Type * BOrAssign::semCheck( SemCheckContext & ) const 
-{
-  TODO // semCheck
-  return errorType;
+	if( lhs->tid() == TID::BOOL && rhs->tid() == TID::BOOL )
+		return boolType;
+	else
+	{
+  	TODO // semCheck
+	  return errorType;
+	}
 }
 
 const Type * XorAssign::semCheck( SemCheckContext & scc ) const 
@@ -944,15 +1109,29 @@ const Type * XorAssign::semCheck( SemCheckContext & scc ) const
 	}
 }
 
-const Type * In::semCheck( SemCheckContext & ) const 
+const Type * In::semCheck( SemCheckContext & scc ) const 
 {
-  TODO // semCheck
+	const Type	* lhs = left_->semCheck( scc );
+	const Type	* rhs = right_->semCheck( scc );
+
+	if(( rhs->tid() == TID::SET ||  rhs->tid() == TID::MSET ) ||
+	( rhs->tid() == TID::MAP ||  rhs->tid() == TID::MMAP ))
+	{
+TODO // semCheck
+	}
+TODO // semCheck
   return errorType;
 }
 
-const Type * Or::semCheck( SemCheckContext & ) const 
+const Type * Or::semCheck( SemCheckContext & scc ) const 
 {
-  TODO // semCheck
+	const Type	* lhs = left_->semCheck( scc );
+	const Type	* rhs = right_->semCheck( scc );
+
+	if( lhs->tid() == TID::BOOL && rhs->tid() == TID::BOOL )
+		return boolType;
+
+TODO
   return errorType;
 }
 
@@ -1014,6 +1193,19 @@ static const Type * blogicType( const Type * lhs, const Type * rhs )
   	TODO // semCheck
 	}
   return errorType;
+}
+
+const Type * BOrAssign::semCheck( SemCheckContext & scc ) const 
+{
+	const Type	* lhs = left_->semCheck( scc );
+	const Type	* rhs = right_->semCheck( scc );
+
+	const Type * rt =  blogicType( lhs, rhs );
+
+  if( lhs->assignableTo( rt ) )
+		return lhs;
+	else
+		return errorType;
 }
 
 const Type * BAndAssign::semCheck( SemCheckContext & scc ) const 
@@ -1082,13 +1274,13 @@ const Type * BAnd::semCheck( SemCheckContext & scc ) const
 	return blogicType( lhs, rhs );
 }
 
-const Type * Index::semCheck( SemCheckContext & ) const 
+const Type * Index::semCheck( SemCheckContext & scc ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-const Type * Factorial::semCheck( SemCheckContext & ) const 
+const Type * Factorial::semCheck( SemCheckContext & scc ) const 
 {
   TODO // semCheck
   return errorType;
@@ -1122,7 +1314,7 @@ const Type * PostDec::semCheck( SemCheckContext & scc ) const
 	return uniOpResultType( oper, ID::POST_DEC );
 }
 
-const Type * Lnot::semCheck( SemCheckContext & ) const 
+const Type * Lnot::semCheck( SemCheckContext & scc ) const 
 {
   TODO // semCheck
   return errorType;
@@ -1133,13 +1325,17 @@ const Type * Throw::semCheck( SemCheckContext & scc ) const
   return operand_->semCheck( scc );
 }
 
-const Type * Not::semCheck( SemCheckContext & ) const 
+const Type * Not::semCheck( SemCheckContext & scc ) const 
 {
-  TODO // semCheck
-  return errorType;
+  const Type * opt = operand_->semCheck( scc );
+
+	if( opt->tid() == TID::BOOL )
+		return boolType;
+	else
+	  return errorType;
 }
 
-const Type * Deref::semCheck( SemCheckContext & ) const 
+const Type * Deref::semCheck( SemCheckContext & scc ) const 
 {
   TODO // semCheck
   return errorType;
@@ -1162,55 +1358,55 @@ const Type * Plus::semCheck( SemCheckContext & scc ) const
 	return uniOpResultType( oper, ID::UNIARY_PLUS );
 }
 
-const Type * Conditional::semCheck( SemCheckContext & ) const 
+const Type * Conditional::semCheck( SemCheckContext & scc ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-const Type * Join::semCheck( SemCheckContext & ) const 
+const Type * Join::semCheck( SemCheckContext & scc ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-const Type * LeftJoin::semCheck( SemCheckContext & ) const 
+const Type * LeftJoin::semCheck( SemCheckContext & scc ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-const Type * RightJoin::semCheck( SemCheckContext & ) const 
+const Type * RightJoin::semCheck( SemCheckContext & scc ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-const Type * OuterJoin::semCheck( SemCheckContext & ) const 
+const Type * OuterJoin::semCheck( SemCheckContext & scc ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-const Type * IsVoid::semCheck( SemCheckContext & ) const 
+const Type * IsVoid::semCheck( SemCheckContext & scc ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-const Type * CtorCall::semCheck( SemCheckContext & ) const 
+const Type * CtorCall::semCheck( SemCheckContext & scc ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-const Type * Delete::semCheck( SemCheckContext & ) const 
+const Type * Delete::semCheck( SemCheckContext & scc ) const 
 {
   TODO // semCheck
   return errorType;
 }
 
-const Type * Sizeof::semCheck( SemCheckContext & ) const 
+const Type * Sizeof::semCheck( SemCheckContext & scc ) const 
 {
   TODO // semCheck
   return errorType;
@@ -1745,8 +1941,18 @@ bool BNot::genCode( GenCodeContext & ) const
     return false;
 }
 
-const Type * BNot::semCheck( SemCheckContext & ) const
+const Type * BNot::semCheck( SemCheckContext & scc ) const
 {
+		const Type * opt = operand_->semCheck( scc );
+
+		if( ( opt->tid() >= TID::I32 && opt->tid() <= TID::I128 ) ||
+			  ( opt->tid() >= TID::N32 && opt->tid() <= TID::N128 ) ||
+				( opt->tid() >= TID::U32 && opt->tid() <= TID::U128 ) ||
+				( opt->tid() >= TID::Z32 && opt->tid() <= TID::Z128 ) )
+		{
+			return opt;
+		}
+
     TODO // semCheck
     return errorType;
 }
@@ -1759,7 +1965,7 @@ bool Abs::genCode( GenCodeContext & ) const
     return false;
 }
 
-const Type * Abs::semCheck( SemCheckContext & ) const
+const Type * Abs::semCheck( SemCheckContext & scc ) const
 {
     TODO // semCheck
     return errorType;

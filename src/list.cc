@@ -1,13 +1,6 @@
 #include "list.h"
 
 
-bool ListType::eqCompareTo( const Type * ) const 
-{
-PENTER
-	TODO
-	return false;
-}
-
 bool ListType::compareTo( const Type * ) const
 {
 PENTER

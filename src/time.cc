@@ -21,12 +21,6 @@ const Type * Time::semCheck( SemCheckContext & ) const
 
 ///////////////////////////////////////////////////////////
 
-bool TimeType::eqCompareTo( const Type * ) const
-{
-	TODO
-	return false;
-}
-
 bool TimeType::compareTo( const Type * ) const
 {
 	TODO

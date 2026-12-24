@@ -51,13 +51,6 @@ TODO
 
 //////////////////////////////////////////////////////////
 
-bool VectorType::eqCompareTo( const Type * ) const
-{
-PENTER
-  TODO
-  return false;
-}
-
 bool VectorType::compareTo( const Type * ) const
 {
 PENTER

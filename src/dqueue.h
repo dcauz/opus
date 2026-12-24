@@ -8,7 +8,7 @@ class DQueueType: public CollectionType
 public:
 	DQueueType( ):CollectionType() {}
 
-    bool eqCompareTo( const Type * ) const override;
-    bool compareTo( const Type * ) const override;
-    bool assignableTo( const Type * ) const override;
+	bool ordered( ) const override 	{ return false; }
+	bool compareTo( const Type * ) const override;
+	bool assignableTo( const Type * ) const override;
 };

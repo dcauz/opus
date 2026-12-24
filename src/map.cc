@@ -18,28 +18,6 @@ TODO // semCheck
 	return nullptr;
 }
 
-bool MapType::eqCompareTo( const Type * t ) const
-{
-	const Type * key;
-	const Type * val;
-	
-	if( const MapType * st = dynamic_cast<const MapType *>(t))
-	{
-		key = st->templArgs()[0].first;
-		val = st->templArgs()[1].first;
-	}
-	else if( const MSetType * mt = dynamic_cast<const MSetType *>(t))
-	{
-		key = mt->templArgs()[0].first;
-		val = mt->templArgs()[1].first;
-	}
-	else
-		return false;
-
-	return	templArgs()[0].first->eqCompareTo( key ) && 
-					templArgs()[1].first->eqCompareTo( val );
-}
-
 bool MapType::compareTo( const Type * t )  const
 {
 	const Type * key;

@@ -53,11 +53,6 @@ TODO // semCheck
 	return errorType;
 }
 
-bool RationalType::eqCompareTo( const Type * t ) const
-{
-	return t->isNumeric();
-}
-
 bool RationalType::compareTo( const Type * t ) const
 {
 	return t->isNumeric();

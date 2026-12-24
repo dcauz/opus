@@ -19,11 +19,6 @@ const Type * Null::semCheck( SemCheckContext & ) const
 	return voidType;
 }
 
-bool VoidType::eqCompareTo( const Type * ) const
-{
-	return false;
-}
-
 bool VoidType::compareTo( const Type * )  const
 {
 	return false;

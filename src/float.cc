@@ -24,15 +24,6 @@ const Type * Float32::semCheck( SemCheckContext & ) const
 	return float32Type;
 }
 
-bool Float32Type::eqCompareTo( const Type * t ) const
-{
-	return (nullptr != dynamic_cast<const ComplexType *>(t) ) ||
-		(nullptr != dynamic_cast<const Float32Type *>(t) ) ||
-		(nullptr != dynamic_cast<const IntegerType *>(t) ) ||
-		(nullptr != dynamic_cast<const RationalType *>(t) ) ||
-		(nullptr != dynamic_cast<const RealType *>(t) );
-}
-
 bool Float32Type::compareTo( const Type * t ) const
 {
 	return (nullptr != dynamic_cast<const ComplexType *>(t) ) ||
@@ -64,15 +55,6 @@ const Type * Float64::semCheck( SemCheckContext & ) const
 	return float64Type;
 }
 
-bool Float64Type::eqCompareTo( const Type * t ) const
-{
-	return (nullptr != dynamic_cast<const ComplexType *>(t) ) ||
-		(nullptr != dynamic_cast<const Float64Type *>(t) ) ||
-		(nullptr != dynamic_cast<const IntegerType *>(t) ) ||
-		(nullptr != dynamic_cast<const RationalType *>(t) ) ||
-		(nullptr != dynamic_cast<const RealType *>(t) );
-}
-
 bool Float64Type::compareTo( const Type * t ) const
 {
 	return (nullptr != dynamic_cast<const ComplexType *>(t) ) ||
@@ -102,15 +84,6 @@ bool Float80::genCode( GenCodeContext & ) const
 const Type * Float80::semCheck( SemCheckContext & ) const
 {
 	return float80Type;
-}
-
-bool Float80Type::eqCompareTo( const Type * t ) const
-{
-	return (nullptr != dynamic_cast<const ComplexType *>(t) ) ||
-		(nullptr != dynamic_cast<const Float80Type *>(t) ) ||
-		(nullptr != dynamic_cast<const IntegerType *>(t) ) ||
-		(nullptr != dynamic_cast<const RationalType *>(t) ) ||
-		(nullptr != dynamic_cast<const RealType *>(t) );
 }
 
 bool Float80Type::compareTo( const Type * t ) const

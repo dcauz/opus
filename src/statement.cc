@@ -230,6 +230,12 @@ PENTER
 }
 */
 
+bool Class::ordered() const
+{
+	TODO
+	return true;
+}
+
 const Type * Class::semCheck( SemCheckContext & scc ) const 
 {
 PENTER
@@ -763,12 +769,6 @@ bool EnumMember::genCode( GenCodeContext & ) const
 	return false;
 }
 
-bool Class::eqCompareTo( const Type*) const
-{
-	TODO
-	return false;
-}
-
 bool Class::compareTo( const Type*) const
 {
 	TODO
@@ -781,12 +781,6 @@ bool Class::assignableTo( const Type*) const
 	return false;
 }
 
-bool Type::eqCompareTo( const Type*) const
-{
-	TODO
-	return false;
-}
-
 bool Type::compareTo( const Type*) const
 {
 	TODO
@@ -794,12 +788,6 @@ bool Type::compareTo( const Type*) const
 }
 
 bool Type::assignableTo( const Type*) const
-{
-	TODO
-	return false;
-}
-
-bool Enum::eqCompareTo( const Type*) const
 {
 	TODO
 	return false;

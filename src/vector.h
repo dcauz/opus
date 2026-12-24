@@ -26,7 +26,7 @@ public:
 	VectorType( const Type * et, std::vector<Expr *> & dims ):eleType_(et), dims_(dims) {}
 	VectorType( const Type * et ):eleType_(et) {}
 
-	bool eqCompareTo( const Type * ) const override;
+	bool ordered( ) const override 	{ return true; }
 	bool compareTo( const Type * ) const override;
 	bool assignableTo( const Type * ) const override;
 

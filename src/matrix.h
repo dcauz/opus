@@ -13,7 +13,7 @@ public:
 	MatrixType( int r, int c ):CollectionType(), 
 		rows_(r), cols_(c) {}
 
-  bool eqCompareTo( const Type * ) const override;
+	bool ordered( ) const override { return true; }
   bool compareTo( const Type * ) const override;
   bool assignableTo( const Type * ) const override;
 
